@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碧玲のAI命理研究室｜命理排盤</title>
+<meta name="claude:search" content="命理排盤工具「碧玲のAI命理研究室」的首頁橫幅。深墨色星空背景上，一座緩緩轉動的命盤羅盤，外圈是十二地支與生肖，內圈是八卦與星圖，中央是朱砂印章。下方並列八字命盤、紫微斗數、姓名五格、星座血型、生肖太歲與 AI 推演六項功能，附一顆開始排盤的按鈕。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* 碧玲のAI命理研究室 hero banner — 單檔 HTML，可直接嵌入網站 */
+:root{
+  color-scheme:dark;
+  --ink:#0c1517;        /* 墨色夜空 */
+  --ink2:#132226;
+  --paper:#f1e9d6;      /* 宣紙白 */
+  --mute:#b9b2a1;
+  --line:rgba(241,233,214,.16);
+  --red:#d2452f;        /* 朱砂 */
+  --red2:#e8604a;
+  --jade:#6fb3a3;       /* 玉青 */
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ink);color:var(--paper)}
+body{font:16px/1.6 var(--sans);overflow-x:clip}
+
+.hero{position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(60% 70% at 78% 40%,rgba(111,179,163,.14),transparent 70%),
+    radial-gradient(50% 60% at 10% 100%,rgba(210,69,47,.12),transparent 70%),
+    var(--ink)}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);
+  align-items:center;padding-block:clamp(28px,5vw,64px) clamp(20px,3vw,40px)}
+
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:clamp(20px,3vw,36px)}
+.seal{width:44px;height:44px;flex:none;display:grid;place-items:center;background:var(--red);color:var(--paper);
+  font:900 26px/1 var(--serif);border-radius:6px;box-shadow:inset 0 0 0 2px rgba(241,233,214,.35)}
+.brand b{font:900 clamp(20px,2.6vw,26px)/1.2 var(--serif);letter-spacing:.04em}
+.brand span{display:block;font-size:13px;color:var(--mute);margin-top:6px;letter-spacing:.04em}
+
+h1{font:900 clamp(32px,4.8vw,54px)/1.18 var(--serif);margin:0 0 18px;letter-spacing:.02em;text-wrap:balance}
+.lead{font-size:clamp(16px,1.6vw,18px);color:var(--mute);max-width:34em;margin:0 0 28px}
+.lead strong{color:var(--paper);font-weight:500}
+
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;
+  background:var(--red);color:var(--paper);font:700 17px/1 var(--sans);text-decoration:none;letter-spacing:.06em;
+  box-shadow:0 10px 30px -10px rgba(210,69,47,.8);transition:background .2s,transform .2s}
+.cta:hover{background:var(--red2);transform:translateY(-1px)}
+.cta:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.cta svg{width:18px;height:18px}
+.note{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
+
+.dial{width:100%;max-width:520px;justify-self:center;aspect-ratio:1}
+.dial svg{width:100%;height:100%;overflow:visible}
+.spin{transform-origin:0 0;animation:turn 160s linear infinite}
+.spin.rev{animation-duration:220s;animation-direction:reverse}
+.spin.slow{animation-duration:300s}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  border-top:1px solid var(--line)}
+.feats li{padding:22px 18px 30px;border-inline-start:1px solid var(--line);transition:background .25s}
+.feats li:first-child{border-inline-start:0;padding-inline-start:0}
+.feats li:hover{background:rgba(241,233,214,.04)}
+.ic{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;margin-bottom:12px;
+  border:1px solid rgba(210,69,47,.55);color:var(--red2)}
+.ic svg{width:22px;height:22px}
+.feats h3{font:600 18px/1.3 var(--serif);margin:0 0 6px;letter-spacing:.04em}
+.feats p{margin:0;font-size:14px;line-height:1.55;color:var(--mute)}
+.feats li.ai .ic{border-color:rgba(111,179,163,.7);color:var(--jade)}
+.feats li.ai h3{color:var(--jade)}
+
+@media(max-width:1000px){
+  .feats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feats li{border-top:1px solid var(--line)}
+  .feats li:nth-child(-n+3){border-top:0}
+  .feats li:nth-child(3n+1){border-inline-start:0;padding-inline-start:0}
+}
+@media(max-width:760px){
+  .top{grid-template-columns:minmax(0,1fr)}
+  .dial{order:-1;max-width:340px;margin:-8px auto -12px}
+  .brand{justify-content:center}
+  .copy{text-align:center}
+  .lead{margin-inline:auto}
+}
+@media(max-width:520px){
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feats li{padding:18px 12px 22px;border-top:1px solid var(--line)}
+  .feats li:nth-child(-n+3){border-top:1px solid var(--line)}
+  .feats li:nth-child(-n+2){border-top:0}
+  .feats li:nth-child(3n+1){border-inline-start:1px solid var(--line);padding-inline-start:12px}
+  .feats li:nth-child(odd){border-inline-start:0;padding-inline-start:0}
+}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.cta{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero" aria-label="碧玲のAI命理研究室">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="top">
+      <div class="copy">
+        <div class="brand">
+          <div class="seal" aria-hidden="true">碧</div>
+          <div><b>碧玲のAI命理研究室</b><span>東方命理 × 西洋星象 × AI 推演</span></div>
+        </div>
+        <h1>一張命盤，<br>讀懂你的來處與方向</h1>
+        <p class="lead">輸入生辰與姓名，<strong>八字、紫微、姓名學、星座與生肖</strong>同時排盤，再由 AI 把六套系統交叉比對，用白話告訴你性格、時運與該留意的轉折。</p>
+        <!-- 把 href 換成你的排盤頁網址 -->
+        <a class="cta" href="#start">開始排盤
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <span class="note">只需出生年月日時與姓名，約一分鐘完成</span>
+      </div>
+      <div class="dial" aria-hidden="true"><svg id="wheel" viewBox="-210 -210 420 420"></svg></div>
+    </div>
+
+    <ul class="feats">
+      <li>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4v16M9.7 4v16M14.3 4v16M19 4v16M3 4h18M3 20h18"/></svg></div>
+        <h3>八字命盤</h3><p>四柱十神、五行強弱，大運流年一目了然</p>
+      </li>
+      <li>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.4 5.3 5.6.6-4.2 3.8 1.2 5.6L12 15.4l-5 2.9 1.2-5.6L4 8.9l5.6-.6z"/></svg></div>
+        <h3>紫微斗數</h3><p>十二宮位與主星四化，看懂人生各面向</p>
+      </li>
+      <li>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/><rect x="15.5" y="9" width="6" height="6" rx="1"/><rect x="9" y="15.5" width="6" height="6" rx="1"/></svg></div>
+        <h3>姓名五格</h3><p>天人地外總五格與三才配置，評析名字能量</p>
+      </li>
+      <li>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10 3.5a7 7 0 1 0 6.5 9.6A5.5 5.5 0 0 1 10 3.5z"/><path d="M18 3.5s-3 3.4-3 5.5a3 3 0 0 0 6 0c0-2.1-3-5.5-3-5.5z"/></svg></div>
+        <h3>星座血型</h3><p>太陽月亮上升與血型，描繪性格與相處之道</p>
+      </li>
+      <li>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg></div>
+        <h3>生肖太歲</h3><p>年度沖犯太歲提醒，掌握一整年的起伏節奏</p>
+      </li>
+      <li class="ai">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18.5" r="2.2"/><path d="M7 7.2l3.6 9.3M17 7.2l-3.6 9.3M7.2 6h9.6"/><path d="M12 9.5v3M10.5 11h3"/></svg></div>
+        <h3>AI 推演</h3><p>多套命理交叉解讀，白話說清楚你的關鍵課題</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+{
+  /* ---------- 命盤羅盤 ---------- */
+  const NS='http://www.w3.org/2000/svg';
+  const zhi='子丑寅卯辰巳午未申酉戌亥'.split('');
+  const sx='鼠牛虎兔龍蛇馬羊猴雞狗豬'.split('');
+  const gua=['111','110','101','100','011','010','001','000']; // 乾兌離震巽坎艮坤（1=陽爻）
+  const P='#f1e9d6',R='#d2452f',J='#6fb3a3';
+  const pt=(r,a)=>[(r*Math.sin(a)).toFixed(2),(-r*Math.cos(a)).toFixed(2)];
+  const ring=(r,o,w,d)=>`<circle r="${r}" fill="none" stroke="${P}" stroke-opacity="${o}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+
+  let outer=ring(200,.35,1)+ring(168,.35,1)+ring(196,.15,.6,'1 5');
+  outer+=zhi.map((z,i)=>{
+    const a=i/12*Math.PI*2, b=a+Math.PI/12;
+    const [x1,y1]=pt(168,b),[x2,y2]=pt(200,b),[tx,ty]=pt(184,a);
+    const deg=i*30;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${P}" stroke-opacity=".3"/>`+
+      `<text x="${tx}" y="${ty}" transform="rotate(${deg} ${tx} ${ty})" fill="${i%3===0?R:P}" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC,serif">${z}</text>`;
+  }).join('');
+
+  let mid=ring(158,.25,.8)+ring(126,.25,.8);
+  mid+=sx.map((s,i)=>{
+    const a=i/12*Math.PI*2,[tx,ty]=pt(142,a);
+    return `<text x="${tx}" y="${ty}" transform="rotate(${i*30} ${tx} ${ty})" fill="${P}" fill-opacity=".7" font-size="13" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans TC,sans-serif">${s}</text>`;
+  }).join('');
+  for(let i=0;i<60;i++){const a=i/60*Math.PI*2,[x1,y1]=pt(126,a),[x2,y2]=pt(i%5?130:134,a);
+    mid+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${P}" stroke-opacity=".35"/>`;}
+
+  let bag=ring(116,.18,.8);
+  bag+=gua.map((g,i)=>{
+    const a=i/8*Math.PI*2;
+    const lines=g.split('').map((v,k)=>{
+      const y=-104+k*7;
+      return v==='1'?`<rect x="-11" y="${y}" width="22" height="4" rx="1"/>`
+                    :`<rect x="-11" y="${y}" width="9" height="4" rx="1"/><rect x="2" y="${y}" width="9" height="4" rx="1"/>`;
+    }).join('');
+    return `<g transform="rotate(${i*45})" fill="${i%2?P:R}" fill-opacity="${i%2?.75:.95}">${lines}</g>`;
+  }).join('');
+  bag+=ring(78,.25,.8);
+
+  /* 內圈星圖：北斗七星 + 散星 */
+  const stars=[[-52,-18],[-36,-30],[-18,-26],[-4,-14],[4,6],[26,2],[34,22]];
+  let sky=`<polyline points="${stars.map(s=>s.join(',')).join(' ')}" fill="none" stroke="${J}" stroke-opacity=".7" stroke-width="1"/>`;
+  sky+=stars.map((s,i)=>`<circle cx="${s[0]}" cy="${s[1]}" r="${i===0?3.2:2.4}" fill="${P}"/>`).join('');
+  [[-30,40],[-56,20],[50,-36],[18,-52],[-10,58],[56,48],[44,-8]].forEach(([x,y])=>sky+=`<circle cx="${x}" cy="${y}" r="1.2" fill="${P}" fill-opacity=".6"/>`);
+
+  const seal=`<rect x="-24" y="-24" width="48" height="48" rx="5" fill="${R}"/>`+
+    `<rect x="-20" y="-20" width="40" height="40" rx="3" fill="none" stroke="${P}" stroke-opacity=".45"/>`+
+    `<text y="2" fill="${P}" font-size="28" font-weight="900" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC,serif">命</text>`;
+
+  document.getElementById('wheel').innerHTML=
+    `<circle r="205" fill="${'#132226'}" fill-opacity=".55"/>`+
+    `<g class="spin">${outer}</g><g class="spin rev">${mid}</g><g class="spin slow">${bag}</g>`+
+    `<g class="spin rev slow">${sky}</g>${seal}`;
+
+  /* ---------- 星空背景 ---------- */
+  const cv=document.getElementById('sky'),cx=cv.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let st=[],w=0,h=0,raf=0;
+  const build=()=>{
+    const d=Math.min(devicePixelRatio||1,2);
+    w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
+    const n=Math.round(w*h/2600);
+    st=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.3+.2,p:Math.random()*6.28,s:Math.random()*.02+.004,red:Math.random()<.05}));
+    draw(0);
+  };
+  const draw=t=>{
+    cx.clearRect(0,0,w,h);
+    for(const s of st){
+      const a=still?.7:.35+.65*Math.abs(Math.sin(s.p+t*s.s*.06));
+      cx.globalAlpha=a;cx.fillStyle=s.red?'#e8604a':'#f1e9d6';
+      cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();
+    }
+    cx.globalAlpha=1;
+  };
+  const loop=t=>{draw(t);raf=requestAnimationFrame(loop)};
+  const ro=new ResizeObserver(build);ro.observe(cv);
+  if(!still)raf=requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

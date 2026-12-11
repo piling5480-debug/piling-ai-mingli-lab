@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碧玲のAI命理研究室｜命理排盤</title>
+<meta name="claude:search" content="命理排盤工具「碧玲のAI命理研究室」。輸入姓名、性別與國曆生日時間，即時排出八字四柱與大運、紫微斗數十二宮、姓名五格、星座血型與生肖太歲，並附整合各系統的白話解讀。深墨色星空搭配朱砂紅與轉動的命盤羅盤，手機與電腦都能用。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* 碧玲のAI命理研究室 hero banner — 單檔 HTML，可直接嵌入網站 */
+:root{
+  color-scheme:dark;
+  --ink:#0c1517;        /* 墨色夜空 */
+  --ink2:#132226;
+  --paper:#f1e9d6;      /* 宣紙白 */
+  --mute:#b9b2a1;
+  --line:rgba(241,233,214,.16);
+  --red:#d2452f;        /* 朱砂 */
+  --red2:#e8604a;
+  --jade:#6fb3a3;       /* 玉青 */
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ink);color:var(--paper)}
+body{font:16px/1.6 var(--sans);overflow-x:clip}
+
+.hero{position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(60% 70% at 78% 40%,rgba(111,179,163,.14),transparent 70%),
+    radial-gradient(50% 60% at 10% 100%,rgba(210,69,47,.12),transparent 70%),
+    var(--ink)}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);
+  align-items:center;padding-block:clamp(28px,5vw,64px) clamp(20px,3vw,40px)}
+
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:clamp(20px,3vw,36px)}
+.seal{width:44px;height:44px;flex:none;display:grid;place-items:center;background:var(--red);color:var(--paper);
+  font:900 26px/1 var(--serif);border-radius:6px;box-shadow:inset 0 0 0 2px rgba(241,233,214,.35)}
+.brand b{font:900 clamp(20px,2.6vw,26px)/1.2 var(--serif);letter-spacing:.04em}
+.brand span{display:block;font-size:13px;color:var(--mute);margin-top:6px;letter-spacing:.04em}
+
+h1{font:900 clamp(32px,4.8vw,54px)/1.18 var(--serif);margin:0 0 18px;letter-spacing:.02em;text-wrap:balance}
+.lead{font-size:clamp(16px,1.6vw,18px);color:var(--mute);max-width:34em;margin:0 0 28px}
+.lead strong{color:var(--paper);font-weight:500}
+
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;
+  background:var(--red);color:var(--paper);font:700 17px/1 var(--sans);text-decoration:none;letter-spacing:.06em;
+  box-shadow:0 10px 30px -10px rgba(210,69,47,.8);transition:background .2s,transform .2s}
+.cta:hover{background:var(--red2);transform:translateY(-1px)}
+.cta:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.cta svg{width:18px;height:18px}
+.note{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
+
+.dial{width:100%;max-width:520px;justify-self:center;aspect-ratio:1}
+.dial svg{width:100%;height:100%;overflow:visible}
+.spin{transform-origin:0 0;animation:turn 160s linear infinite}
+.spin.rev{animation-duration:220s;animation-direction:reverse}
+.spin.slow{animation-duration:300s}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  border-top:1px solid var(--line)}
+.feats li{padding:22px 18px 30px;border-inline-start:1px solid var(--line);transition:background .25s}
+.feats li:first-child{border-inline-start:0;padding-inline-start:0}
+.feats li:hover{background:rgba(241,233,214,.04)}
+.ic{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;margin-bottom:12px;
+  border:1px solid rgba(210,69,47,.55);color:var(--red2)}
+.ic svg{width:22px;height:22px}
+.feats h3{font:600 18px/1.3 var(--serif);margin:0 0 6px;letter-spacing:.04em}
+.feats p{margin:0;font-size:14px;line-height:1.55;color:var(--mute)}
+.feats li.ai .ic{border-color:rgba(111,179,163,.7);color:var(--jade)}
+.feats li.ai h3{color:var(--jade)}
+
+@media(max-width:1000px){
+  .feats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feats li{border-top:1px solid var(--line)}
+  .feats li:nth-child(-n+3){border-top:0}
+  .feats li:nth-child(3n+1){border-inline-start:0;padding-inline-start:0}
+}
+@media(max-width:760px){
+  .top{grid-template-columns:minmax(0,1fr)}
+  .dial{order:-1;max-width:340px;margin:-8px auto -12px}
+  .brand{justify-content:center}
+  .copy{text-align:center}
+  .lead{margin-inline:auto}
+}
+@media(max-width:520px){
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feats li{padding:18px 12px 22px;border-top:1px solid var(--line)}
+  .feats li:nth-child(-n+3){border-top:1px solid var(--line)}
+  .feats li:nth-child(-n+2){border-top:0}
+  .feats li:nth-child(3n+1){border-inline-start:1px solid var(--line);padding-inline-start:12px}
+  .feats li:nth-child(odd){border-inline-start:0;padding-inline-start:0}
+}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.cta{transition:none}}
+
+.band{padding-block:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.band h2{font:900 clamp(28px,3.6vw,40px)/1.2 var(--serif);margin:0 0 10px;letter-spacing:.02em}
+.band>.wrap>p{color:var(--mute);margin:0 0 24px;max-width:40em}
+form{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+label.f{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,select{font:16px var(--sans);color:var(--paper);background:var(--ink2);border:1px solid rgba(241,233,214,.25);border-radius:10px;min-height:46px;padding:0 12px;width:100%}
+input:focus-visible,select:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--red2);outline-offset:2px}
+input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:var(--red);flex:none}
+input:disabled{opacity:.4}
+.seg{display:flex;border:1px solid rgba(241,233,214,.25);border-radius:10px;overflow:hidden;min-height:46px}
+.seg label{flex:1;display:grid;place-items:center;cursor:pointer;font-size:16px;color:var(--paper)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--red)}
+.seg label:has(input:focus-visible){outline:3px solid var(--paper);outline-offset:-3px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+details{border:1px solid var(--line);border-radius:12px;padding:0 16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:500}
+details .row{padding-bottom:16px}
+.hint{font-size:13px;color:var(--mute);margin:0}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+button.cta{border:0;cursor:pointer}
+#err{color:var(--red2);font-weight:500;margin:0}
+.res-nav{display:flex;gap:8px;margin:18px 0 8px;padding-bottom:4px}
+.res-nav a{flex:none;color:var(--paper);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15px}
+.res-nav a:hover{border-color:var(--red2)}
+@media(min-width:900px){.res-nav{position:sticky;top:0;background:var(--ink);z-index:2;padding-block:10px}}
+#rhead h2{margin-bottom:6px}#rhead p{margin:4px 0}
+.card{background:rgba(19,34,38,.7);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-top:20px;scroll-margin-top:80px}
+.card h3{font:900 24px/1.3 var(--serif);margin:0 0 14px;letter-spacing:.04em}
+.card h4{font:600 17px/1.4 var(--serif);margin:22px 0 10px}
+.card p{margin:8px 0}
+.sub{font-size:14px;color:var(--mute)}
+.warn{font-size:14px;color:#f3c3a8;background:rgba(210,69,47,.15);border-radius:8px;padding:10px 12px}
+.big{font:900 22px/1.3 var(--serif)}.big small{font:400 14px var(--sans);color:var(--mute);margin-inline-start:10px}
+.w0{color:#7fc79a}.w1{color:#f07a62}.w2{color:#d9b56f}.w3{color:#e6e2d6}.w4{color:#73a9e6}
+.pil{width:100%;min-width:420px;border-collapse:collapse;text-align:center}
+.pil th{font-size:14px;color:var(--mute);font-weight:400;padding:6px;border-bottom:1px solid var(--line)}
+.pil td{padding:10px 6px;vertical-align:top;border-inline-start:1px solid var(--line)}
+.pil td:first-child{border:0}
+.pil td>b{display:block;font:900 clamp(30px,4vw,40px)/1.15 var(--serif)}
+.pil .god{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.pil .cang{display:flex;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pil .cang i{font-style:normal;font-size:16px;display:block}.pil .cang small{font-size:13px;color:var(--mute);display:block;margin-top:-2px}
+.pil .cang i+small{margin-inline-end:2px}
+.pil .ny{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.pil .na{color:var(--mute);font-size:14px;vertical-align:middle}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 32px}
+.bar{display:grid;grid-template-columns:28px minmax(0,1fr) 24px;align-items:center;gap:10px;margin:8px 0}
+.bar span{font:900 18px var(--serif)}.bar div{height:10px;background:rgba(241,233,214,.08);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px}.bar em{font-style:normal;text-align:end;color:var(--mute)}
+.b0{background:#7fc79a}.b1{background:#f07a62}.b2{background:#d9b56f}.b3{background:#e6e2d6}.b4{background:#73a9e6}
+.luck{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.luck li{flex:none;width:84px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 4px}
+.luck li.on{border-color:var(--red2);background:rgba(210,69,47,.15)}
+.luck b{display:block;font:900 22px/1.3 var(--serif)}.luck small,.luck span{display:block;font-size:13px;color:var(--mute)}
+.zgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(150px,auto));gap:4px;min-width:560px}
+.pc{border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;background:rgba(12,21,23,.6)}
+.pc.ming{border-color:var(--red2);box-shadow:inset 0 0 0 1px var(--red2)}
+.pn{font:600 15px var(--serif);color:var(--red2)}.pn em{font:normal 13px var(--sans);color:var(--jade);margin-inline-start:6px}
+.pc ul{list-style:none;margin:6px 0;padding:0;flex:1;display:flex;flex-wrap:wrap;gap:2px 8px;align-content:flex-start}
+.pc li{font-size:13px;color:var(--mute);white-space:nowrap}
+.pc li.main{font:900 16px var(--serif);color:var(--paper);width:100%}
+.pc li.good{color:#9fd3c5}.pc li.bad{color:#d99a8e}
+.pc li i,.hl i{font-style:normal;font-size:12px;padding:0 4px;border-radius:4px;margin-inline-start:3px;color:#0c1517;font-weight:700}
+.h0{background:#7fc79a}.h1{background:#d9b56f}.h2{background:#73a9e6}.h3{background:#f07a62}
+.pf{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}.pf b{color:var(--paper);font-weight:500}
+.zc{grid-area:2/2/4/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:1px dashed var(--line);border-radius:8px;padding:12px}
+.zc b{font:900 24px var(--serif)}.zc span{font-size:14px;color:var(--mute)}
+.strk{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px}
+.strk label{display:grid;justify-items:center;gap:4px}.strk b{font:900 24px var(--serif)}.strk input{width:72px;text-align:center}
+.ge{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.ge div{border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center;display:grid;gap:2px}
+.ge div.o{border-color:rgba(127,199,154,.6)}.ge div.x{border-color:rgba(240,122,98,.6)}
+.ge small{font-size:13px;color:var(--mute)}.ge b{font:900 28px/1.2 var(--serif)}.ge span{font-size:14px}.ge em{font-style:normal;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.ge{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ts{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.tag{display:inline-block;background:var(--red);color:var(--paper);border-radius:6px;padding:0 8px;margin-inline-end:8px;font-size:14px}
+#ai p b{color:var(--jade)}
+#ai{border-color:rgba(111,179,163,.45)}
+footer{padding:28px 0 40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+pre,.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<section class="hero" aria-label="碧玲のAI命理研究室">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="top">
+      <div class="copy">
+        <div class="brand">
+          <div class="seal" aria-hidden="true">碧</div>
+          <div><b>碧玲のAI命理研究室</b><span>東方命理 × 西洋星象 × AI 推演</span></div>
+        </div>
+        <h1>一張命盤，<br>讀懂你的來處與方向</h1>
+        <p class="lead">輸入生辰與姓名，<strong>八字、紫微、姓名學、星座與生肖</strong>同時排盤，再由 AI 把六套系統交叉比對，用白話告訴你性格、時運與該留意的轉折。</p>
+        <a class="cta" href="#start">開始排盤
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <span class="note">只需姓名與出生年月日時，馬上看到完整命盤</span>
+      </div>
+      <div class="dial" aria-hidden="true"><svg id="wheel" viewBox="-210 -210 420 420"></svg></div>
+    </div>
+
+    <ul class="feats">
+      <li>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4v16M9.7 4v16M14.3 4v16M19 4v16M3 4h18M3 20h18"/></svg></div>
+        <h3>八字命盤</h3><p>四柱十神、五行強弱，大運流年一目了然</p>
+      </li>
+      <li>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.4 5.3 5.6.6-4.2 3.8 1.2 5.6L12 15.4l-5 2.9 1.2-5.6L4 8.9l5.6-.6z"/></svg></div>
+        <h3>紫微斗數</h3><p>十二宮位與主星四化，看懂人生各面向</p>
+      </li>
+      <li>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/><rect x="15.5" y="9" width="6" height="6" rx="1"/><rect x="9" y="15.5" width="6" height="6" rx="1"/></svg></div>
+        <h3>姓名五格</h3><p>天人地外總五格與三才配置，評析名字能量</p>
+      </li>
+      <li>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10 3.5a7 7 0 1 0 6.5 9.6A5.5 5.5 0 0 1 10 3.5z"/><path d="M18 3.5s-3 3.4-3 5.5a3 3 0 0 0 6 0c0-2.1-3-5.5-3-5.5z"/></svg></div>
+        <h3>星座血型</h3><p>太陽月亮上升與血型，描繪性格與相處之道</p>
+      </li>
+      <li>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg></div>
+        <h3>生肖太歲</h3><p>年度沖犯太歲提醒，掌握一整年的起伏節奏</p>
+      </li>
+      <li class="ai">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18.5" r="2.2"/><path d="M7 7.2l3.6 9.3M17 7.2l-3.6 9.3M7.2 6h9.6"/><path d="M12 9.5v3M10.5 11h3"/></svg></div>
+        <h3>AI 推演</h3><p>多套命理交叉解讀，白話說清楚你的關鍵課題</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="start"><div class="wrap">
+  <h2>輸入你的資料</h2>
+  <p>國曆生日與出生時間即可，系統會自動換算農曆、節氣與時辰。</p>
+  <form id="f" novalidate>
+    <div class="row">
+      <label class="f">姓<input id="sn" maxlength="2" autocomplete="family-name" placeholder="例如：陳"></label>
+      <label class="f">名<input id="gn" maxlength="3" autocomplete="given-name" placeholder="例如：小明"></label>
+      <div class="f" role="radiogroup" aria-label="性別"><span class="hint" style="font-size:14px">性別</span>
+        <div class="seg"><label><input type="radio" name="sex" value="m" checked>男</label><label><input type="radio" name="sex" value="f">女</label></div></div>
+    </div>
+    <div class="row">
+      <label class="f">國曆出生日期<input id="bd" type="date" min="1901-01-01" max="2099-12-31"></label>
+      <label class="f">出生時間<input id="tm" type="time"></label>
+      <label class="f">血型（選填）<select id="bt"><option value="">不提供</option><option>A</option><option>B</option><option>O</option><option>AB</option></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="nohr">不確定出生時辰（不排時柱與紫微斗數）</label>
+    <details><summary>進階設定：子時、夏令時間、真太陽時、流年</summary>
+      <div class="row">
+        <label class="f">23 點後出生的日柱<select id="zi"><option value="early">算隔天（23 點換日，傳統）</option><option value="late">算當天（0 點換日，分早晚子時）</option></select></label>
+        <label class="f">流年（看太歲與大運）<input id="fy" type="number" min="1901" max="2100" inputmode="numeric"></label>
+      </div>
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="dst">出生時正實施夏令時間（扣 1 小時）</label>
+        <label class="chk"><input type="checkbox" id="sol">以真太陽時校正</label>
+      </div>
+      <p class="hint" id="dsthint" hidden>台灣在 1945–1961、1974–1975、1979 年的夏季曾實施夏令時間，若出生在當年夏季請勾選上方選項。</p>
+      <div class="row">
+        <label class="f">出生地（真太陽時用）<select id="city"></select></label>
+        <label class="f" id="lonw" hidden>出生地經度<input id="lon" type="number" step="0.01" inputmode="decimal" placeholder="例如 121.5"></label>
+      </div>
+    </details>
+    <div class="go"><button class="cta" type="submit">排盤
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p id="err" role="alert"></p></div>
+  </form>
+</div></section>
+
+<section class="band" id="result" hidden><div class="wrap">
+  <div id="rhead"></div>
+  <nav class="res-nav scroll" aria-label="結果段落"><a href="#bz">八字命盤</a><a href="#zw">紫微斗數</a><a href="#xm">姓名五格</a><a href="#xz">星座血型</a><a href="#ts">生肖太歲</a><a href="#ai">AI 推演</a></nav>
+  <div class="card" id="bz"></div>
+  <div class="card" id="zw"></div>
+  <div class="card" id="xm"></div>
+  <div class="card" id="xz"></div>
+  <div class="card" id="ts"></div>
+  <div class="card" id="ai"></div>
+  <div class="go" style="margin-top:20px"><button class="cta" type="button" id="copy" hidden>複製文字結果</button></div>
+</div></section>
+
+<footer><div class="wrap">碧玲のAI命理研究室的排盤結果依傳統命理規則計算，解讀僅供參考與娛樂，重要決定請以自身判斷為準。節氣與農曆依天文演算法即時計算（1901–2099 年）。</div></footer>
+
+<script>
+{
+  /* ---------- 命盤羅盤 ---------- */
+  const NS='http://www.w3.org/2000/svg';
+  const zhi='子丑寅卯辰巳午未申酉戌亥'.split('');
+  const sx='鼠牛虎兔龍蛇馬羊猴雞狗豬'.split('');
+  const gua=['111','110','101','100','011','010','001','000']; // 乾兌離震巽坎艮坤（1=陽爻）
+  const P='#f1e9d6',R='#d2452f',J='#6fb3a3';
+  const pt=(r,a)=>[(r*Math.sin(a)).toFixed(2),(-r*Math.cos(a)).toFixed(2)];
+  const ring=(r,o,w,d)=>`<circle r="${r}" fill="none" stroke="${P}" stroke-opacity="${o}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+
+  let outer=ring(200,.35,1)+ring(168,.35,1)+ring(196,.15,.6,'1 5');
+  outer+=zhi.map((z,i)=>{
+    const a=i/12*Math.PI*2, b=a+Math.PI/12;
+    const [x1,y1]=pt(168,b),[x2,y2]=pt(200,b),[tx,ty]=pt(184,a);
+    const deg=i*30;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${P}" stroke-opacity=".3"/>`+
+      `<text x="${tx}" y="${ty}" transform="rotate(${deg} ${tx} ${ty})" fill="${i%3===0?R:P}" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC,serif">${z}</text>`;
+  }).join('');
+
+  let mid=ring(158,.25,.8)+ring(126,.25,.8);
+  mid+=sx.map((s,i)=>{
+    const a=i/12*Math.PI*2,[tx,ty]=pt(142,a);
+    return `<text x="${tx}" y="${ty}" transform="rotate(${i*30} ${tx} ${ty})" fill="${P}" fill-opacity=".7" font-size="13" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans TC,sans-serif">${s}</text>`;
+  }).join('');
+  for(let i=0;i<60;i++){const a=i/60*Math.PI*2,[x1,y1]=pt(126,a),[x2,y2]=pt(i%5?130:134,a);
+    mid+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${P}" stroke-opacity=".35"/>`;}
+
+  let bag=ring(116,.18,.8);
+  bag+=gua.map((g,i)=>{
+    const a=i/8*Math.PI*2;
+    const lines=g.split('').map((v,k)=>{
+      const y=-104+k*7;
+      return v==='1'?`<rect x="-11" y="${y}" width="22" height="4" rx="1"/>`
+                    :`<rect x="-11" y="${y}" width="9" height="4" rx="1"/><rect x="2" y="${y}" width="9" height="4" rx="1"/>`;
+    }).join('');
+    return `<g transform="rotate(${i*45})" fill="${i%2?P:R}" fill-opacity="${i%2?.75:.95}">${lines}</g>`;
+  }).join('');
+  bag+=ring(78,.25,.8);
+
+  /* 內圈星圖：北斗七星 + 散星 */
+  const stars=[[-52,-18],[-36,-30],[-18,-26],[-4,-14],[4,6],[26,2],[34,22]];
+  let sky=`<polyline points="${stars.map(s=>s.join(',')).join(' ')}" fill="none" stroke="${J}" stroke-opacity=".7" stroke-width="1"/>`;
+  sky+=stars.map((s,i)=>`<circle cx="${s[0]}" cy="${s[1]}" r="${i===0?3.2:2.4}" fill="${P}"/>`).join('');
+  [[-30,40],[-56,20],[50,-36],[18,-52],[-10,58],[56,48],[44,-8]].forEach(([x,y])=>sky+=`<circle cx="${x}" cy="${y}" r="1.2" fill="${P}" fill-opacity=".6"/>`);
+
+  const seal=`<rect x="-24" y="-24" width="48" height="48" rx="5" fill="${R}"/>`+
+    `<rect x="-20" y="-20" width="40" height="40" rx="3" fill="none" stroke="${P}" stroke-opacity=".45"/>`+
+    `<text y="2" fill="${P}" font-size="28" font-weight="900" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC,serif">命</text>`;
+
+  document.getElementById('wheel').innerHTML=
+    `<circle r="205" fill="${'#132226'}" fill-opacity=".55"/>`+
+    `<g class="spin">${outer}</g><g class="spin rev">${mid}</g><g class="spin slow">${bag}</g>`+
+    `<g class="spin rev slow">${sky}</g>${seal}`;
+
+  /* ---------- 星空背景 ---------- */
+  const cv=document.getElementById('sky'),cx=cv.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let st=[],w=0,h=0,raf=0;
+  const build=()=>{
+    const d=Math.min(devicePixelRatio||1,2);
+    w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
+    const n=Math.round(w*h/2600);
+    st=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.3+.2,p:Math.random()*6.28,s:Math.random()*.02+.004,red:Math.random()<.05}));
+    draw(0);
+  };
+  const draw=t=>{
+    cx.clearRect(0,0,w,h);
+    for(const s of st){
+      const a=still?.7:.35+.65*Math.abs(Math.sin(s.p+t*s.s*.06));
+      cx.globalAlpha=a;cx.fillStyle=s.red?'#e8604a':'#f1e9d6';
+      cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();
+    }
+    cx.globalAlpha=1;
+  };
+  const loop=t=>{draw(t);raf=requestAnimationFrame(loop)};
+  const ro=new ResizeObserver(build);ro.observe(cv);
+  if(!still)raf=requestAnimationFrame(loop);
+}
+</script>
+<script>
+const STROKES={"1":"一乙","2":"二厂丁匕匚卜乂人入儿几刁凵乃刀力又乜了","3":"三干亍于土士工卄下丌廾丈大万兀尢兀与才寸弋上丫口囗山巾千乇乞川彳丸久么凡勺夕亡尸己已巳弓屮也女刃小叉子孑孓","4":"壬王亓井天夫元云丐圠廿巿木支丏卅不仄冇太犬友反尤歹厄比屯匹旡戈互切牙止少尐日曰中內丰午牛手毛气升夭仁什仃化片仆仈仇仉仂仍斤爪戶今兮刈介父爻凶分公勻月氏勿欠勼丹卬勾厹及殳卞之文亢方火斗冗冘心丮尹丑夬尺弔引爿巴夃允予毌毋孔水幻四","5":"五扎玉刊未末示平丼圢巧正卉巨功去瓦甘世古本札朮丙左卌丕右石布犮夯戊可叵匝刌充匜戉北卡凸占以且旦目甲申叮冉田由只叭史囚央兄叱叼叩叫另叨叻禸帄冊皿凹屴生失矢氕乍禾刉仨丘仕仜仗付代仩仙仟仡白他仞仔斥卮瓜仝乏令仚屳乎尒用甩氐句皮匆卯外冬夗包主市庀庂立玄半宁穴它宄必永司尼尻民弗弘疋出奶奴丱加召尕孕圣弁台矛母幼氶","6":"六玊打扑扒扐扔犰犯忉汁汀汃氿氻氾幵丟舌刑刓次圩圬圭寺卍吉圪老考圳圴圮圯地耳共朼朽朾朴朳朹机朻朸再臣吏襾朿西在厊百而存有夸夼灰尥死列戌戍亙匡曳虫曲夷旨攷匠匢式至匟戎划此乩虍尖劣光早吁吐因旯吋同回吊吃吒囡吇囝吆屼屾屹帆屺屻网肉年朱耒缶氘氖牝先牞竹任伕印伝乒乓伂休伍伎伓伏优仳伅伐伢仲仵件伒仱价份伀仴仰伋仿伉伙伔伈自臼伊癿伬囟伄血向后行彴甪舟全合企弚兇汆刖朵夙危旬旭旮刎匈刐舛各名多兆奿色庄交亦衣巟亥妄羊并米灱州冱宇守宅穵安冰字聿艮异弛妀收艸奸妅如奾奷奼妁妃她奻好劦牟羽孖糸丞","7":"七肊玎成扞扜扛扙扤扣扦托扢扥扚扡扠犴犵忕忖忏忔忙汗汙污江汏汕汔汌汋汍汎汐汒汛汜池汝汊礽弄形吞坏坉址走攻圻坅坋均坁坎赤坍孝圾坊坑志劫毐汞耴杆杅杇杜杠杕杖杌材村杙杏杚杉杋杓杞杝杈杍李忑孛車甫更束吾豆酉辰奀否厏厎夾尪豕尬尨里貝見串坒匣戒求忒瓩巠忐步卣旰旱旴盯刞旲助呆困旵吱吥吠呔吰旳呃吨囤呀甹町足男吵吶吘吽呈呏吪囮呂听吟吤吩呁別囧吻囫吹吸呅吭囥吙吜吳吷呎吧邑吮吼岍岏岐岈刪岆岓岑岒岕岉岋岌帎兕帊冏劮氙氚牡告牠牣利禿秀私我每伻佞兵佢佉佤伳估体佐伾佑佈何佧佔似攸但伸佃伿佒克佚作伯伶佡佣低佝佟你住位伭伴佇佗佖皁身皂伺囪佛伽佁彸彶役彷戺佘余希含兌釆坐巫谷妥豸孚坌弅岔匉初甸免劬卵角夆彤灸刨系言亨床庋庇庉庌庍庈吝疔疕序辛杗忘判灴灶灼灺弟冹冷完宋宏牢宒宎究冶良忍罕君即屁尾局尿刡刜改忌弝壯妝岊妊妍妧妘妓妣妙妠妦妖妡妒妗妎妢妐妏妨妞努妤卲劭甬矣孜呇廷災","8":"八艼艾艽艿芀肌肋玕玗玒玔玓玖扶抏抎技抔扰扳扼批扽找扯抄抇扷折抓扲扴扮抈扺扻抑扱投抃抆抗抖抌扭抉把抁抒狂犽狆狅犿犺狄狃狁忨忮怀忳忡忤忻忴忷忪忯忺忣忭忱忸快汪汧汫沅沄沔沛沐汥汰汱汯汳沋沘沌沍沏沚沙汨汩沖汭汻汽沃沎沜沂汾汦沕汲沒汴汶汸沆沈沉沁決沇社礿祀祂祁函奉青表毒刱忝盂武坪長卦刲瓨坩坯坫坦坤坷坱劼坰坵者坼坽垀坴坻坡夌垃坢幸坨直坭坲亞坶坳耵刵其取羋昔枉枅枎杬枟林枝杯板枙枇杶枑枒杪杳枘杵杽枆枚杹析枍枔來枌松枃杴杸极构杭枋枓杰枕杺杻杷杼軋東臥事刺兩雨協厔矸矼矹矺矻矽矷厒奈刳奔奇奄奅豖殀歾歿具疌劻妻虰虮虯虭典毞亟匼到戔或叔歧些卓虎尚盰盱旺昊味杲果呯盵昃昄盳昆旽呿咁咕固呠昌昍門昇呸咘昕昈昑昐昀明昒易欥昂昅旻旼昉炅炚咑咂畀呫甽甿忠呾咀呷呻呵呺呥丳呬咒咋囷咐呱呤囹呼呧呴咚咆咇呢呡咈咄呶咖咍呣呦岠岵岸岯岩帗岢帖岨岬岫岟帙岝岶帕岭岣岥帔岦岤岮岷岪岧岰岡罔非卸制知氝氛忥牪牧物乖刮和秈秅委季昋竺竻秉侀佽佳侍佶岳佬延佴供使佰侕侑侉例臾版侇侄岱姇佌佪侗侃侏侁佸侐侜佺佮侻佾佩佹侚佫侈佻隹侂佼依侅佯併侘侒兒帛卑的佷阜卹侞侔欣征徂彾彽彼往爬彿戾所房戽舠瓝舍金侖命念肏斧爸采受爭乳攽炃忿朊朋服周剁昏兔皯匋曶忽匊咎炙妴京享店夜府底庖卒疘疝疙疚忞庚放斻於妾盲刻劾氓羌券卷並籵炑炖炒炘炂炊炆炕炎炓炄炔冽冼冾宗定宕宜宙官穻空帘穸宛穹宓剆沊冞帚虱屆居屇刷屄屈弣弧弤弦弢弨狀戕斨妹妺姃姖姏姑姒妲姐妽妯姌姎姍姓姀姊姈姁妳妵妶姅妼妮妱始帑弩孥姆承孟孤孢彔沓沀沝糽糾甾","9":"九芋芏芐芅芊芃芄芍芒芎芑芓肖肙肝肚肛肘肐肜肒肕肓玨玩玭玡玝玤玫玠玢玥玬玟玦抹抨拒抾拑抴拓抪拔拋拈抯抻押抩抽抰拐抶拖拊拍抸拎抮抵拘披抱拄拉拌抭抳抿拂拙招拚抬拇拗袢衧衫衪衩狋狜狉狘狙狚狎狌狐狑狗狖狔狒怦怔怯怙怵怲怌怖怴怗怚怛怞怏怬怳性怢怍怕怜怐怉怑怭怩怋怫怓怊怪怡怮沫沬沶泙洰法泔泄沽泍沭沰沷河泧沾沮泹油沺泅泱況泗泂泩泆泭泊泲泝泒泛泠沴泜沿泃波泖泡注泣泫泮沱泞泬泌泳泀泥泯沸泓泏沼泇治泐泑祆祉祌祅祈祄祇祋祊契奏春臿型帣咨姿垚封垣垮垤政赴赳赲垙垌壴垘垢耇垥垛垝垗垓垟垞垵垏垠哉某甚耶革巷故兙剋勀南枺柰枰柜柑枻枯柄柸柘柭柯柩枮柤查柦相柙柛枵柚柟枳柍柶柷枴柺柵柣柞柂柎柏柝柧柉柃柢枸柀柳柊枹柱柿柆柈柁柼柲柌柅柫柮枷柪怷勃軌剌柬要酊垔厙厖厘頁歪盃甭研砆砒厚砌砑砂斫砎砏砍砃砐砓泵砅面耎耐耏耍奎耷厗奓羍虺卼殂殃姴咸威殄殆則虷虹虴虼虳虻皆毖匽致剄勁韭貞呰敁虐省削眃昧眄狊眅盹是昮眇昺眊盺盻昦盼盷昜眈哇咭咾咠咡哄哎冒咺閂映禺哂星昳昨囿昤昫曷昴咧昱昡昹昵晜昲咦昢昭咥畎畈毗毘畏呲趴冑畋界畇思盅咼咢咽品哃哖咮咶咻咱咿哈咰哅咯哆咷咬咳咩咪哏哞峙峔峘峏耑峟峚炭峛峓峌峒峆峇帢峗峞峋峈峉峐帡峖峎砉耔缸拜看矨矧氠氡氟牯怎牰勂牲牬牴牳垂科秕秒香种秏秎秖秋重复竿竽笁笀段侳便俉侲俖俠俚俔牉牮俅怤牊俓俏保俜促侶俁俋侺侹俐俬俄侮俙俗俀俘俛俇係信俍皇舁帠皈侵泉禹侯侷峊帥怹俑俟俊盾垕衎待徆徊徇徉衍律很後扂扁扃舡舢釓釔剎弇俞食剉俎卻爰盆瓮朐風朏匍負斪欨勉奐甮觓觔訄訇昝怨急炰計訂訃殶哀亭亮庤度庢庛庥庣彥兗庠庰疣疪疥疧疫疢疤瓬施斿弈奕帟竑音帝衁玅美羑姜叛弮粀籿粁籺籸籹籽酋首前炡炬炳炟炴炾炯炸炩炵炮炷炫炤剃為柒染宣宦宥室突窀穿穾客宨冠軍昶建既屍屋屌咫屏屎弭敃盄欶韋牁眉芔娃姞姥姮姷姱姨姪娀姻姛帤姩姝姺姡姠姤姾媕姶姵姽姳姼姚姣姘姲姦拏怒架毠飛姭盈枲勇炱怠癸癹羾羿柔矜彖孩紆紅紂紇紃紁約紈紀紉幽巹","10":"十阞邗邘邛邙邔育辿迂迄迅迆巡迉芙芫芸芾芰芣苃芘芚芽芷芮芞芼芺芢花芹芩芥芬芴芡芟芨芶芝芠芳苀苂芯芛芵芭芧芤肯肩肴肺肢肱肫肭肵肸肣股肪肮肥玶玵玴珂珫玷珇玾珅珃珊玳珀玲珍玻珋玸玹珌玿珈珆城挂持拮拷挕拱挋拺拵挎拻拽指拭挃挏括拰挀拴拾挌拸挑挍挔拼捖挓挖按拫拹拯拶峸罘罞衽衭衼衵衶衲衿衯袀衹衱衴袂狤狫狟狨狪狦狣狡狩狠恬恃恄恅恒恓恢恆恇恞恉恍恛恫恘恤恦恮恰恂恟恪恀恌恔恲恨洼洁洘洱洪洹洒洏洊洧洿洃洌洭洩浀洟洷流泚洸洇洄洞洙洗活洑洎洢洫洉洐派洀洽洬洈洵洶洚洛洺洮洨洋洴浂洲洝津洳洠宬祛祜祏祐祓祖神祝祑祚祔祗祕祠祒栔挈恝洯秦泰烎素冓舐蚕栥恣髟恚奊埔埂馬埋貢堉赶赸起埕欯袁埁垹耆耄埒垺埆垿垶垸埌真埐恐埇盍埃栽耾毦耹耿耽恥剒拲恭兛栨桂桔栲栳桏栮栱桓栜栖栭栫栯桍栵框桋栺栻桎梳桄桐株栝栴桁栓桅栒格栘桃校核栟栚栦桉根栩索軒軑軏軓軔尃鬲豇剚栗酐酎酌配酏翅辱唇厝孬砡砰夏砝砵砳砢砸砧砠砷砟砨砭砱砥破砲砫砬砣砩砯砪恧厞原套剞豗剢烈殊殈殉肂翃財貤蚨蚖蚞蚪蚑蚘蚅蚍蚜蚎蚋蚌蚝蚚蚙蚧蚥蚡蚣蚐蚔蚊蚢蚇蚗蚓蚆哲粊哥匪貣彧晉袃鬥敊歭柴桌虔党眛眐眓哢時晅眒晒眣晇眨眕眩眝眠眧晊眙眑唗哧哮晃哱冔哺圃哽閃唔圄唒晌晑唊欭恩剔圂哤晁晏哩員唄哳唷趶趷趵畛畟畔哨骨哻哭戙哫唈哠唎哦唋唏唅盎唑哷哸唃唁圁哼唦哪唚唧唉唆崁峬峿豈峽峴峭帩峨帨峪峰峷崀峮峻剛剕眚甡耕耘耖耗耙缹缺矩毢氥毧氤毨氦氧氣氨特牷牸秣秤秬秫秠乘租秞秧盉秩秝秭秪秘秜秮笄笎笓笑笊笒笅笉笏笈笐笆俸栠倩俵恁叟倀倰倖值屔倛借倯烋倳倆倷倚俺俱倢倎倒柋俴俶倬修條倘倱個們倡候俳倭倠倪俾倫倗倜俷隼隻倞俯倅倣倍倦倓倧倌倥倇臬臭射皋躬息島鬼皊烏倨倔師衃衄徒虒徑徐垼衒殷扆扇舨舯般航舫舥瓞瓟峹針釘釙釗釚釢釕敆拿欱倉飣飢瓴衾釜夎爹舀豻豺豹奚鬯毤翁朒朓朕匎虓皰卿峱桀留眢芻訐訏訌討訕訖託訓訊記訑訒衰畝衷高亳勍庨席庫庮庬庪庭座螤效症疳疶病痁疸疽疻疾痄疺疹痀疲疼疰疿痂紊唐旆旄旂旅旃站剖竘旁欬畜玆羒羖差羔恙牶拳粄粍敉粉粅料粈粌粑益兼朔烓烤烘烡烞烜烠烔烍烅烆烇烚烙烑烗烊剡烢凊凌凍凄凅准凎凈凋酒娑垽宧宸家宵宴宮害容窉窅窄窊窆窌窇剜窋窈宰宭案朗欴冢冥冤晝書堲展屑屘屐屖弳弰弱奘牂祟蚩姬娕娠娏娌娊娙娉娖挐娟恕娛娳娥娞娩娮娣娘娜娓砮娭哿畚瓵蚤翀毣翂桑剟孫剝紝紜紑紎紌紘紕純紗納紟紒紛紙級紋紡紏紞紐紖紓邕烝","11":"阢阡阣阠阤邢邞邧邪邦邠邟邡邥那迋迗迖迍迓迕迒返近迎茉苹苣苦苯苪苤若茇茂苛茺苫苡苜苴苒苖苗苬英苲茌苻苓苶苟茍茆苳苑苞苙范苧苾苨苠茀苰茁苕茄苔茅苺苭胡背胃胄胠胚胈胂胛胑胦胜胅胙胣胕胉胏胍胗胝胊胞胘胖胇胐胎胤胥珪珥珙珔珛琉玼珖珚珠珗珩珘珨珮珣珞珧珓珜班珒珝挫捇挬捙捕挭捂振挾捚挸捄挳捗捎捍捏捆捉捌捐挹捁挺挴捈挩捋挼捊挽捔捀捃挪揤挶捅挨捘晟罡罟罝罛罜罠袪袚袒袓袖袡袟袘袙袗袛袧被袍袨袕袉袑袎狹狸狽狾狴狷猁狳狶狺猀狼狻悖悚悟悝悈悄悍悃悜悁悒悎悔悇悕悅悗悌悢悀悛浾涍洍浡浦浭涑浯浢浹浬浿涀浙淯涇涉消涆涅涃涄浞浧涓洖浥涔浻浩浰涐海浟涂浠涗浴浽浮浼浵浺涕浣浨涋浤浶浪涒浸浘涊涌涘浚祩祣祫祪祧祥祤彗舂責甜舑規瓷秶埲埥镺堵堎埴埡埬堐埼埧域埱焉赻赹赽堁堌埸堈埏堆堄埤埠埰埩堋埶堍埳赦赧教埻埣敖培執埢埮堔埽埭堀堊聇聃基聆聊勘娶聈堇靪勒帶乾兞兝梇榡埜彬梵婪桲梗梀梧梪桭桮梜梩梖梐械梂翉桱梢桿梱梬桯梠梋梣梤梆梏梃梅梔梌桸梒梲桽麥桵桴桼梑桷桻梓棬梯桫梡桹桾梛梫楖梮蚻梉桶梭紮軠軛軘軜軞斬軡軝軟軗專曹敕副敔堅婜豉票覂酕酗酚酘酖戛硎硅硈硒硫硐硃硊硌硉硍厜瓠匏奢盔爽豜豝殑殎殏殌戚殍雩雪野販敗貥患蚷蚶蛄蛃蚽蛂蚵蛅蛆蚰蚺蛈蚱蚯蚹蚸蛌蛉蚳蚼蚾蛀蚿蛇蛁蚴匿匭頂頃梊晢焎悊勓區匾棄隿救祡砦眥欳鹵虖彪處虙雀堂常眭眲唪眶眱匙圊晡晤晨眽眴眳眵眺眻眹眯晛眼眸踜啈圉啞唭唶唻閆閈勖勗閉問婁曼啢啀晦晞唵冕晚啄晥啑啪啦國晙畦畤畢異趼趺跂趾啃趿趹跁啅略唬累剮唱啡啣唌唯唲啤唳啥圇唸啋啁啕啗啍啐唹唼唴圈啖啵啶唰啒啜啊崝崋帳帾崚嵀崍崧崠崖剬崎崦崨帴眾崑崮崗崣崔帷崥崟崙崤崢崩崏崞崒崇崆崌崛崰奜婓啎耟耜耞耛缽氪毬氫牾牻牼牿觕秸秷梨犁移秺動筇笨笴笸笘笪笚笛笝笙笮符笫笭笱笣笠笵笥笢第笰笯笤笳笲笞敏偰偆偛倵偡偌偀偞做偪偠偭側貨偕偃袋偝偵倏焂悠偗偍偮偶偈偎偲偳倕偢偅偟偊偫偏偷偁偑偩您偺售偯停偣偤偽健梟鳥皉皎皏假偓偋偉徠術徛徙徜得徟徘御從徖啟扈舸舺舳舴舶舲船舷舵斜敘悆釬釪釫釭釷釱釮釴釦釳釧釤釣釩釸釹釵釨殺畣盒欷飥酓貪翎敓悉谹欲谻彩覓豽乿貧脧彫匐頄魚凰兜悐斛觙觖馗夠豚祭朘訧訰訝訬訥許訞訛訢訟設訪訣毫孰烹庱庴庶庹剫庲褎麻庵庾庳產痔痏痋痍疵痌痐痊痑痎痒痕离庸康鹿袞旌族旍旎旋旐袌章竟翊商望袬袤玈率牽羚羝羜羞羕羛瓶眷粖粔粘粗粣粕粒絭剪敝烳焐烼烒烴焊焆烶烸烯焓焀烰烽烿焍烷烺焗焌凐盓挲婆梁寇寅寄寁寂宿寀窐窒窕窔窏密焄尉屠剭屝屜屙張艴弸弶強疏焋將蛋婧婊婖媎婈婞婭娸娵娾婍婕婰婌婥婐婟娼婩婑婗婂婢婇婬婤婚婛婄婘婒婃婝婠婉婦娹婀袈恿欸翇翐習翏翑翍翋翌參務孲貫孮紶紺紲絊紱統組紳紬細紻絅紩絁紨紾絇終紸絃絆紵紽紼絀紹紿絩巢","12":"阱阮阪阰阯阨阬防阭邯邴邳邶邱邸邲邵邰迣述迠迪迥迭迮迤迫迡迢迦迨荊茨茥荖茿茸茙荁茞茦茜茬荋荐荂茢茧荑荎茈茪草茵茴茼茱荏茠茯茷茩荇荃茶荅莌荀荈茖茗茤茭荒荄荓茳茫荌茛荍茹荔茲脊胹胯胰脂胵胱胭胴胻脈脆胸胳脁胲胼胺涵脅能脀珸理珼現球琊珿珵琄琌珽琍琇珴琁琋琀琈珶琅珺盛捧掅掭掁掛掗掑掫措捱捺掎掩捷捵捯掝掯掉擄捰掍捫捑排捼挻推掜捭掀捩掮捨掄捻採授掙掤掏掐掬掠掂掖捽掊接捲掽掞掟控捥探掃捸据掘掇罣袺袹袸裗裀袾袱袷袶袼裉袽猜猗猇猓猑猖猘狿猊猈猏猞猙猝猛情悿悵悻惜惏悽悼惝惈惃惕惘悱悸惟悷惍惀惆惛惚惊惇惦悴惓惔悰悺悾惋惤惙清淡添渚淕淩涬淔淇淚淽淓淋淅淶淞涷涯渀淹涿淒淟淺淢淑淖淲淌淏淂淉混涸淐淠淛涎淮淣淭涻淦淪淆淰淫淨淜淍涽淘淊淴淗淝涼淳液淬淤涪湴淙淀涫涳涴深涺涮淈淥涾淄祳視祴祰祲蛪絜頇斑雃替粢款堯堪堞堜堛堙馭堶項堧堿堰越趄趀趁趉超趑敢賁堤場博堣堨堝堮喪尌喜彭埵堹耋堭煮堠堬堸堷堩報壹殼壺堳蛩蛓臷胾裁惡聐聑聏聒斯期欺惎棸焣黃靬靰靮斮雈蛬棻散貰戟朝辜棒棈棖楮棱植椏棋棷棤森棽棶棼焚棟椅椓椇棲極棧棫椒棹棵棍棝棞棡棑椥梴楰椎棉椑惁棆棯猌棌棦椕棇棚棴椆棔椈椋椊棜棓椄椪棪棕椗棺椌棎棣椐棳椔軯軷軻軸軮軹軦軼軵軶軱軨軫軧軥軴軺軩惠甦掔覃粟棗棘揧酣酤酠酟酢酥酡厧奡皕硭硨硬硤硥硯硜硝硱硞硪硢确硠厤雁攲敧欹厥猋尰豟殖殗殛殘裂雄殙殕殔雲雰雯雱貼貺貹貶貾貯貽蛙蛣蛨蛚蛐蛦蛭蛔蛛蛞蛜蛤蛫蛟蛘蛢蛝蛑硩朁貳臹臸惑盚雅惄胔紫覘虛虜黹敞棠牚掌晴喫量睍暑最喢敤晰褁睄睅睏睊睋睎晻睌睇睆晪啿喏喵喋喃喳閏開閑閎晶間閐閒晹閔閌閍焛悶喇喓喱晲喕暀喊晷猒景晾晬晱晼勛喈貴跘距跇跍跖跋跕跙跚跌跗跅跈跛跑跓跎跜跏跆畯喁喝喂喟喎單喦嵒喌斝喘圌唾啾喤喉啽喻喣喚喒喨喥喭喑啼噅喧喀啷喔喡圍喙喲崶嵁嵌幅剴凱崸幁嵅崴崱幀買詈崼崵帽嵎嵑崽崿嵙崲嵂崳嵕嵐嵉嵃崺崹崷嵫幄幃嵋黑棐斐悲甥無掣缿缾短智矬氰氬掱毳掰毰毯氮氯犆犄犋犅兟犉犈嵇剩稍稈程稌稀稅稃黍媝稊稂稄喬筀等筑笻策筐筘筒筅筈筏筌答筍筄筋筊筆筎傣傃傋傌傎傇備傅斞牋牌貸偨順堡傝傀傂傖傒傑傜集雋焦傚傍傞傔傢傛傕臮舄鳦皓皒皖蛗衈街衖徥衕復徨循徦徫須扉棨雇扊舼舿舽舒畬鈃鈇鈣鈦鈑鈜鈚鈍鈙鈔鈤鈉釿釽鈐鈖鈆鈅鈞欽鈒鈁鈧鈥鈄鈂鈊鈕鈌鈏鈀鈗翕瓻殽創飪飯飩飫飭飲雂敜嗢番傘舜貉貁貀貂勝颩匒象匑欿觛觚觝飧翗然貿評証詎詌詍詁訹詙訶詀詛詗詐訴詅診詆詖註詊詑詠詞詘詔詒詏就敦廂廁痚痣痡痦痘痞痝痙痟痢痗痤痧痛痠廊廄旒袲竦童敨竤竣啻羠羢翔羡善艵普粞粨粡粧奠尊孳曾焟焯焜焺焨烻焮焰焞焲焠焙敥欻焱勞焢焥馮凔惉硰盜堻寒寋富寊寔寓悹割寑窙窖窗惌窘寪寍甯寐寎覕惢尋畫塈覗犀孱弼費粥巽韌臦茻媋媒婼媌媟媩婻媔媜媞婸媢媦媧絮媏娷媬媓媥媮媛婷媄媊媯媗婽媚婿媃賀軬貵登發皴毲敪欼絫矞堥婺彘淼絘絓結絔絏絰絨絖絪絧絑絎絟給絢絳絡絞絯絣絒絕絲幾","13":"阹陃阿阽阻阼附阺陂陀邽邿郁郅邾郋郈郃郇郊郱郎迼荿迺迶迾迴迵适追逅迿逄迻逃迸送迷逆退莁荺莰莕荸莗莆荳莤莢莽荴莧莏莍莖莦莫莇莮莒荶莔莛莉莠莪莓荷莋荼莃莝荽莩荻莥莘莣莯莎莈莐莞莨莙莊荵荾菡脣脩脖脯脰脤脥脙脛脭脡脢脫脞脟脬脕脝腃脘琫琵琴琶琪琳琦琢琠琖琡琥琨琩琝琲琤琱琣琰琺琮琯琬琛琚琭揳揍插揕揶描揲揇揊揩揠揹提揚揖揭揋揌揣捶揪揰揘揗揙揜揄援換揈揝揨揓揥揯揀揂揃撝揎揮揵摡握摒揟揆揉掾罥罦補裋裖裌裡裍裎裐裞裕裙猰猢猩猲猥猧猴猵猣猦猶猳猱猭愖愅惵愊惰愐惻愜愝惿愓惺愒愄愕惴愣愀愎惶惼愉愋惾惸愔愃愘惲慨惱湊湷渠渽湛渃渮渵渶港渫湖湳渿渣湘渤湅湢湮湹湎渜減測渱湁湝湞渻湨湜渺湯湒湡湦渴渨渭渦湍湠湱湃湫湩淵湟渰渝湲湓渢渙渹湚渟湸渡湤游湆湇渧湉渼湔滋溈渲湥渾湕溉渥渳湣湋湄湑湧湀祺祼禂祹祽祿觢惷頊勣歃剺頑資楶髡肆犎填塔塨塥塛馯馵馱馲馴馰馳馻趌趔趎趏趓趍趒趐塒塤塌塭鼓塏堽塊塢嗇塉塕勢赨赩塯塙塘塝瓡塎壼嗀嗀亄塚彀塓跫載酨聘聖碁戡歁斟惹勤募靴靳靲靸靷萬靶皵輂敬幹媐兡楔楱椿椹椰楛楉楪楜楠禁楂榃楚楋楝楅楏椷楷椻楨楊想楫楬椳楒椯楞棰楸椴楩棩楻楀楯皙椼楄榆楥楓楟楌椸楴楢楦楁榔楎楗概椵樕椲楣楈楹楑楙楺椽輁輀軾輊輈輇輅較輆軿剸硻剽賈覅酯歅酮酩酪酬頍蜃毻碃碡揅碏碄硹碕碘碅碙碓碑碖碀硼碉碎碚碰碇硿碗碌綔尳豥豤感雸電雷雵零雽雹雺賄賊賂賅蜅蜄蛺蛖蜆蜌蛷蛵蛸蜎蜈蜓蜊蛾蜁蜍蛻蛶蜉蜂蜣蜋蝍蛹蜬豊農蜇裚頓肄歈盞裘匯巰督歲貲觜訾粲豦虞甝業鳪揱瓽當睛暙睹睦睖睞睚睫晸尟煚嗉暔睼暕暊睢雎睨睥睙睔睬睜睭睧睟睠睒睕鼎睩嗎嗊園嗜嗔嗑圔戢嗏嗒嗦閛毷暘閜閘暍閟閞黽嗝愚戥嗕嗄暖盟煦毼歇暆暗暄暈暉暇暐號照暌畸跬跱跴跨跩喍跠跮跐跦跣跧跲跺跪路跢跳跤跡跰跟畹畷嗩骭骫嗯圓嗣喿嗖嗅嗥嗚嗆嗲嗡嗂嗃嗟嗌嗛嗍嗙嗨嗐嗤嗋嗓嗈幊歂輋睪蜀幌嵊嵲嵬嵨嵢幍剻嵥嵧嵩嵣嵯幏嵱幎耡矮雉毸毽犑犐犍犌稑稜稙稘稓稢稞稒稛稚稗稐稔稠稕揫愁瓾筭筮筠筴筧筲筸筥筶筳筣筱筰筡筷筦筤節筩毓債賃與傿傲僅僆傳傮僄僊傸傶牒傾傴牏翛絛煲僂僈催傰傷傯傻傱僋僁傺傭傽毀舅躲鼠裊鳧粵奧僇頎衙微徯徭徬愆覛艄艇艅艀艂幋媻艉嵞鈺鉦鉅鉣鉗鈷鉥鉐鈽鈸鈳鉔銃鉞鉲鉆鉯鉏鉬鉭鉀鈾鈿鉠鉎鉌鉓鉑鈲鈴鉛鉤鈹鉚鉖鉋鉒鈰鉉鉡鉈鉍鉰鈮鈱鉊鈶鉧弒僉會毹愈飾飹飽飶飼飴爺谼禽釉愛貆貊貅貄亂頒頌朠塍媵颬詹魛雊鳩觟触觥觤觡解覜豋煞詿詩詰詴誇詼誆詣試訿詷誄誅詵話詬詮詭詢詺詻誃誂詨該詳誁詶詫詡裏亶稟裛廅廈裒廋廆廇斌剷廉斒瘏痳痲痷瘃痶痼痹痱痸痴痿痵瘐痽痺痭痻瘁瘀痰痯痾頏麀麂廌旓裔靖新戠瓿歆意竫賌雍羥羦羧義羨豢觠粳粴粯亃猷煎塑慈煤煁煂煐煠煉煙煩煃煘煬煋煜煨煟煰煓煍煄煌煸煖煥煪煔塋煢嫈煇煡煆煒煝煣凗裟塣塗碆粱塞寘寙窢窠窞窣窟寖塱慦肅群殿辟敯暋愍裝舝嫀嫊媾媽媴媶媷嫄媼媺嫂媳媿媲嫍媱媹媰嫉嫌嫁嫆嫇嫋媸嗧鳭戤戣翜剼預矠楘彙盝綍綆綀絿經綃綑絽絹綁綎絺綌綏絼綒絻綈綄綅剿勦","14":"郕陋陌陑陏陓陎降陊陔限郝郣郙郠郚郖郟郥郢郘郜郗郤郛郡連逋速逜逗逐逝逕逌逍逞造透途逛逖逢這逤通逡菶菁華菾萇著菱萁菆菻菥萊菘菫菄菣莿菴萐萋菝菗菢菈菿菽萛菋菎菖菛萌菌菵菲菞萎莚萸萑萆菂菺菳菕菜菔菟萄萏菊萉菧萃萒菮菸菩菨菤菼萍菃菏菹菠菬萣菪萓菅菀菇菰菉菑腎脹腊腌腆腓腇腴脽脾腍腋腑脺腔腕腒腏瑟瑛瑚瑊瑎瑒瑁瑆瑞瑔瑀瑜瑗瑍瑐瑄瑏瑯琿瑕瑋瑂瑑瑙搆摃搘搷搕搭搟搏搹搮搣搢摁損搨搰搵搜搗摀搥搋搧搬搶搯搖搊搞搪摬搒搐搓搤搛搠搳搾搉搌搦搚搔搡搎罫署置罧罨罭罩罪罬裱褂褚裬裲裺裸裮裼裶裨裯裷裧裾裰獉猿猼獂猾獀獅獊猺猻誠愫愩慎慌慄愲慍愷愾愯愧愴慆慀愮慉慊慏愶慅溱溙溝溤溒滇溘滒溎溹溥滆溧溽源滅溍溼溡滉溷溳溿滑溫溰溦滊溗溲溣準溴滜溾溮滄滏滔溪滃滐溜滖滈溏滂滀溠溔溢溓溯溶溛滓溟滘溺滍溞滁禊禖福禋禎禔禓禗禍禐禘禈禕禒碧靘斠舔舕鳱嫠孷覝嫢魂髦髣髧墈墐塻墆墘塼墂馹馽駇駁馺駃塽趙趕趖塿墁壾嘉臺墔塴翥覡赫墑墎墉塶墇境墊榖愨覟壽朅截墋蝁聝綦聜聚墓幕靺靾靻靼鞅鞂鞁鞄靽鞃鞀靿夢勩蒸榦斡歌熙兢嘏榛構榪槓榬榰槙榼榵榙槆榑榎榞榧榗榩榯榥榻榾榿榫榭槔槐槌蜤榹槍麧槄榽榤榣榴榱槁榳槉榶榜槎榚槏榕榨榠榷榓榐榍槂疐輒輔輕輎毄塹輍輓輐輑監朢蜸緊彯僰酵酺甄酲酷酴酹酸酳碔碪碤碟碴碩厬厭碭碣碨碢碳硾碫碥碠碲磁碬愿戫奩爾劂奪豩豨殞殟殠需雿墅賑賏賗賕賒覞駂蜻蝳蝫蜞蝆蜡蜥蜙蝀蜨蜮蜾蜴蜠蜘蜲蜒蝂蜼蜺蜱蜧蜦蜩蜪蜭蜳蜷蜿蜛蝃蜢踅誓匱匰嫛疑鳶戩裻雌鈭睿虡對嘗裳嘒瞄嘖夥瞁睡瞅瞃睮睽嘕朄嘟嗷嗼嘆暢嘜閨聞嗹閩團閥閰閤閣閡嘈嗽暟嘌嘎暡慁嘁暠暝嘔毾跿踍踂踄踃踀踇踉跼跽踊踆畽骱骰骯嘍嘓嗶碞圖嘂嗺嘄鳴嗿嘝嘛嗾嘀嘧嘐幘幙嵽嶄嶆獃敳嶀嵿嶊嶇嶁幔幗嶉嵷嵼嶂幛嵹嶈嶍嵺嵾幓蜚裴翡犕舞製耤犓犗氳搿犒甀稫馝馜種稨稱稯甃穊稦稰熏箐箸箕箖箂箑箝箍箌箋箎算箇箅箘筵箄劄箏箙箤箊箔箈管箜箛僣僥僨僖蜑僛僳僚僭牓僕跾僩僓僤僑僬僱僠像劁僦僮僯僔僧僗鼻鬾鬿魁歍僝僎睾僪瞂歋徹銜徶慇甂肇綮槃搫艋銩鉶銢銈銡銠銬鉺銔銆銌銪銙銊銕鉽銍銧銦銅銇銖銑銛銋銝銗銓鉿鉻銘鉹銚銫鉸銥鉼銤銂銨銀銣鉾戧餂餌餀蝕餇餉餃餅領勫谽貍貌颭颮翢鳳魟魠魡頗孵觨觫觩雒夤蜰誣誌誖誧語誫誡誙誚誤誥誘誨說誑誏誋認誦誒裹敲歊毃豪塾廒廑廗塺麼廎廔廙腐廓廘瘈瘔瘌瘧瘍瘑瘊瘉瘋瘓瘖瘕廜塵旗旖廖廕辣彰竭韶端颯竮齊頖精粻粿粺粼粹粽韏歉槊愬弊幣彆嫳熆熀熉熅熂熄煽熗熇煻榮犖熒滎熔熐熁凘寨搴寞賓寠窫窩窬窨窪察寧蜜寤寣寢寥實皸劃盡暨鳵屢鳲屣彄睯彃韎韍臧牄墏嫣嫨嫫嫥嫩嫖嫮嫟嫗嫕嫭嫦嫚嫘嫬嫞嫝嫙嫜嫡嫪凳熊態翟翞翠翣劀瞀愻綪緒綾緅綝緉綺緁緀緎綽緄緆綱網緋緌綖維綿綼綟綸綵綬綢綯綹綡綧綷綣緂綜綻綰綩綴綠緇","15":"陡陣陜陝陛陘陟陞除院郬都郰郴郲郪郔郳郫郩郭部郯逵逴逶進週逸逭逑逮逯萶葑蒆葚葉葫萳葙葧萰葍葽葬葴葳萴葀葝萷葺萺葃葛葨葸萵萼菙萫萩董葮葆葟葠葩萭葔葰葎萹葅萲葐葡萯葂葄葋葾葶葹萻蒂葥蒍蓅萿蒎落蓱萱葖葷蒏蔇葭葞葦葌葵葇葒葯腠腜腩腷腰腸腢腥腲腮腡腄腫腹腶腺腯腧腳朡腤腱腛腞腦瑧瑪瑱瑮瑣瑰瑲瑤瑭瑳瑢瑵摫摸搽摲摙摶摽摦撦摵摴摳撤摟摑撂摞摧摥摠摐摋摿摓摭摛摝摘摔撇摍摺摎摻摜摷罳罰鋮褉褋褔褗褙褆褐複裫褓褊褕褑褅褌褘褖獑獌獄獐獍獙慬慔慲慚慱慒慳慓慡慪慺慢慖慛慥慟慵慷慞慴憀慘慣漬漹滶漭漠漢滿滯漧漜滼漆漸漣漙漕漱漂漘漺漶漚澈滷滹滮漟漊漫漍滭潩漯潀漼漰漡滌滫漇潃漎滬漵漞漁漪漈滸滻漓滽漮漉滾漩漳滴漾潎滱演漃漥滵潳漏漲漒漻滲漷漅禡禛禢禠禚慧憃鳿靚犛氂漦鳽輦槼鳺餈髬髮髯髲髱髫髳镼墝墳駍駏駓駔駎駛駟駉駙駖駗駒駐駝駜駋駘趣趠趟趡趛趜墟墣頡墠賣墦鋆槷摰熱赭墩獒摮墥墡摯慹墫壿增瞉穀墀漀鞏墱諅聤聧璊斳暮摹歎慕鞋鞊鞈鞍鞎勱槥樁樍槻槸槿模樠樥槤槫槽標槱槬樉槭樗樞橀樝樘樓槾槶樏樦樇樅槴樧樊賚麩槲槨樆槦樟樈樀樣樑槢樛槮樄樔輤輘輛輚輠輥輞輗槧暫輪輣輖輬輟輜敷豎賢豍豌醏醋醂醃醆醀醄醇醉醅醊醁鳷厲鴀碼磌磕磊憂磑磈磃磎磔碻磄磅磋磏磍確碾磉鴈奭奫豬殣殢殤慼殦殥震霄霆霉霅霈霂賦賬賭賟賤賜賙賥賠賧賝蝧蝶蝴蝻蝠蝢蝒蝡蝛蝔蝘蝭蝪蝐蝎蝟蝸蝌蝩蝮蜵蝗蝺蝙蝓蝯蝬蝜蝏蝷蝣蝤蟡蝖螂蝦蝞蝑蝚蝝慝鴇銴敺歐毆鴄熲鴉潁鬧劌歶飺齒敹麈劇歑覤輝賞瞋瞌暯暵暪暴暷瞍瞈瞇瞎瞑暱嘵噉噴嘻噎噁嘩嘶嘲閫閭閮閱誾閬氀數嘾暰噘嘹暩影暲噆斲踛踑踙踖踦踕踐踧踔踝踢踟踒踓踚踗踩踘踮踤踣踥踡踫踠蹂踞踏畾噓噗骷骳嘬嘳圚劋嘽嘪嘿嘸嘺噈噂噌嘮噚噀噊嘰嶢幩嶡嶚嶜瞏幜幝幠嶠嶲嶕嶔嶓幡幢幟嶙嶟嶒嶗嶝墨黓輩頛耦氁靠稹稽稷稻黎稿蝵稼覣箬箱範箴篋箵箾篎箠箯篁篌篪篇箷箭篊篆箹儆儰僸儊僵價儂牖儅僶儇僽儌儉儈僾儋儃億儀僿皝甈躺鴃魅魃魆皚皞魄皛皜僻頧質衚德徵衝熧慫徲衛嬃翩艓艒艎艑艐磐盤艏舖雓銼鋕鋩鋍鋪鋉鋙鋀鋠鎒鋏鋄鋰鋇鋧錥銶鋱鋞銷銲鋤鋁鋗鋘鋯鋌鋓銹鋨鋂銵鋡銳鋊鋝鋒鋅銻鋎鋐鋃鋟鋦鋑樖頜劍劊餑餔餗餖餓餘餒餕鳹慾谾虢貏鳻滕颲颳頠魬魷魨魱魦魯魶魤魵魰魧魴敻觰觭觬鴅頫劉駌皺請諘諸諆諏諃誺諑諓諔諕課誹諉誕諛誰誽諀論諗諍調諙諂諒諄誶談誼誸誻勯熟緳廚廝廣廟犘摩麾廛褒廠廡廞鳼頝瘛瘨瘩瘞瘟瘝瘦瘜瘣瘢瘡瘠瘤瘥瘚瘙賡麃慶廢毅敵頦墯羬羯羰羭養頩糊糎糌糋糈糅翦獘憋熯熞熛熰熡熳熚熼熪熜熩熝熵覢瑩禜甇熥熠熤凜鋈賨寬戭寡寮寯寫審窴窮窳窯窲頞鼏鴆蝨犚熨慰劈屧履層彉彈韐槳獎漿嬈嬉嬅嫹嫴嫽嫻嫺嬇嬋嫵嬌嫶嬏嬔嬂嫸嫿駑嬁嫷鼐駕勰頨翨翫翭戮翪翬毿蝥敶墮嶞墜墬緙緗練緬緛緘緹緲緝緦緺綞緟緮緞緶線緱編緰緩締緪緧緷緡緯縃緣畿樂","16":"陸陼陵陬陳陭陫陴陯陰陶陷陱陪鄀鄄郾鄁郹郻鄂郵鄅鄇鄃鄬鄆郼郿鄈鄉達逽逼遉逿遇遏過遄遑遁遍逾遊遒道遂運遐違蓁蒜蓍蓋蓒蒪蒚蓛蓐蒝蒧蒱蒔蓇蒛蒩蒨蓓蒠蒐蓖蓗蒑蒰蓏蒼蓌蓊蒯蓑蒿蓆蒺蓎蒟蒡蓄蒫蓔蒹蒴蒲蒞蒤蒗蔻蓉蒙蓂蒮蒬蒻薅蒘蓀蒢蒶膆膊膈膃膍膇膌膀膉腿膏膂膋璈瑾瑹璉瑼璀璁瑽璃璇璋璆璅撓撖撕撗撒撠撢撅撩撲撐撮撋撊撌撣撫撬撟撘撳播撚撞撙撈撏摨撰撜撥撱罵罶罷褡褥褟褞褫褯褲褣褪褦褬獟獚獗獠獛獢獡獞獝憢憤憉憓憛憟憭憯憪憫憬憒憚憮憍憡憔憱憧憐憎憳憰潔澆澒澉濆澍澎澕澌潢潮潸潓潭潦澐潛潤澖澗潣澋潰潬潿潶潕潲潻潷潗潐潟澔澓潝潘灂潒潡潼潫潽潾潧澇潯澅潺潠澄潑潏禤噩靜靛憩髻髶髷髭髺髹墻駬駤駥駰駧駪駩駱駣駮駭駢趧趥壉憨歕敼歖熹墿墽墺燅赬赮熬壇壈螜縠磬聬褧斢鞘鞙鞔燕甍瞢擎螒翰頤鴣兣橈樾橄橨樹樺橫橶橭橞橝橑橛樲樸橕橖橍樻樿橇橋橁檇樵橎憖麮麭橡橪橔橠橦樴橏橉樽橧橩橯樨樼橙橘橢機輳輻輯輵輲輹磛輴輸輷輶墼輮整賴橐融翮鋻頭瓢醐醍醒醓醑攳磧磝磡磚磭磢磩磠磥磪磞磟磣靦歷曆奮頰豭殪殫觱殧霒霖霋霏霍霓霎霑霐縣賰賳賵賱螓螞螈螳螖蝹螘螑螅螝螐螄螔螇螉螏螗螃螛螟螁甌瑿穎匴鼒臻頸冀鬨錖頻韰餐叡鬳歔皻盧虥虤黺氅瞡瞙瞞瞟瞣曉曀曄瞠瞜曋瞗鴠瞛暸瞝瞕瞚曇噠噶鴨噤闍閹閾閶閺閵閿閽閻暻閼暺暹曌暾曈暽曏噥曊噸鴞踳踸蹀蹅踾噦嘴踶踼踹踿踵踽蹁踰踱蹄踴噱噳噹骻骴骼骹骸骿器戰噪圛噮圜噣噬噭噢噞噲鴦噙噯噷噫噰嘯嶱嶩嶪嶯幧嶧嶵幯嶼嶭嶮幨嶰嶬默黖黔黕橆耩耨耪鴙鴩氆犞犝頲積馞穆頹穄穋穇勳敿篝篤篢築篫篕篥篚篡篹篔篟篠篦篩篘簑篙篣篞簆篧篛篨篜舉興壆學盥儓儔儚憊儒儗鞗儑雔儕儐儜臲劓鼽躽翱毇鴥鴕儘嶴禦徼徻衡艘艙褩縏艕艖艗錆錶鋹鍺錴錂錏錤鋷錯錵錸錼錛錡錪錢錹鋿錁錕錮錩鍆錫錌鋼鋋錐錦錍錀錚錋憌錭錉鋾錎錞錓錈錟錝錠錧鋺鋸錣錳錄錒錔錙歙鴔覦餞餛餧餚餩餡餤館餟盦頷鴒貓貒貐墾貑朣縢雕鴟龜鮇魼魽鮕魾魺魻鮂鮓穌鮒鮈鮑鮀鮅鮐鴝燄毈郺頯鴛諮謀諶諾諜諵諫諨諲諴諧謔諟諿謁謂諰諤諯諈諻諞諭諡諼諷諺諳諦諠諢諱諝褭撉憝褱廧磨穈褢廥廨廩瘽瘼瘭瘱瘰瘲瘵瘯瘴瘺瘸瘳廦麆麇親辨辦氃韸鴗龍甋劑嬴壅羱羲糒糐糗糖糕糑糔導瞥燒燁熿燂燎熸燘燜燀燆燋燔燃燉熾燐燇燊燚螢罃褮縈燖燈燏憑凝凞燙褰寰憲窺窷窶窱窵窸冪橤賮頵壂壁幦嬖彊彋燛嬙嬞嬠嬛嬝嬓嬐嬡嬗嬚嬨鴐鴘螚翯氄豫縥縤縝縛縟縓緻縉縜縎縕縋縚縐縗縞縍縒縊縑縌縖縡縔鴢疀顄","17":"隋陾隇階隄陽隅隈陲隀隉隍隃隆隊鄏鄑鄖鄋鄎鄔鄒鄗鄐鄍遘遠遢遣遝遞遙遛遜蔧蔫蓺蔜蓻蓳蔕蔪蓮蓴蔌蔈蓫蓷蓲蓾蔖蔝蔞蔓蔮蓽蔂蓶蔨蔑蓧蓨蔦蔥蓰蓹蓯蔰蔱蔔蓬蔡蔎蔗蔍蔉蔟蔙蔏蔀蔽蔊蔆蔋蔩蓿蔤蔒蔚蔬蔣蓪蓼蔘蓩蔯蔭蔠膚膜膝膞膘膛膢膕膗膟膣膙膠璜璞璟璡璠璘璔璕璒璚璣撻擛擖擏撼擂擃據擋撾操擇擐擉擳撽擙拆撿擒擔擅擁擗罼罹罻罺褳褾褼褸褷褵襒襁褶襂獦獩獧獨獥獫獪獬懂憾懅憴懆懌懁憿懊憸憺懈懍憶濏澬濇澫濍澣澿濋澸澪澧濃濊澯澽澞澲澢濉濎濈澠潪潞濄澡澤澴濁澨瀄激澳澰澮澹澥澶濂澺澭濨潚澱澼澦禧禫禪禨麉覯黿虣髾鬁髽髼鬎幫壔壒壏駷駹駴駻騁駽駼駾騂駺駸駶騃駿壖趨鴶甏壎螫赯壕聱螯盩蟄縶轂豰觳螶聲罄聰聯黈懃艱鞡鞝鞞鞠鞚鞜鴱檠憼韓隸檣檉檚檒橿檦檟檑檅檔檛橾檡檌櫛檓檄檢檜麰檎檐檞檀檁檍檥檨檤檖橚懋轃轅轀轄輾檕擊臨豏翲醛醢醞醠醙醜醣醝醚醡勵磽礂磺磹壓嬮磾礄磼礁磻礅磷磳磲磴磯鴯磿鴮尷豲豱豯殭鴷鮤殮霙霜霝霠霟霘霞購賻嬰賹賺蟒螼蟆螮螹螬螵螻蟃蟈螺蟂蟌蟋蟅螭螰蟑螪蟀蟝螾螲蟉翳繄顈鮆齔壑虨戲勴虧黻瞰瞱瞫瞭謈瞨顆瞷瞶瞴瞧瞬瞳瞵瞪瞲嚇嚄嚆嚏闀闌闉闃闅闆闇闊闈闋嚂曙曒曖嚅雖蹎蹋蹌蹈蹊蹐蹓蹉蹍疄嬲嚐骾氉嚃嚎嚌噾嚓嚀嚍嚁噿幬幪覬豳嶷斁斀歜嶺嶽嶸黚點黜黝餥甒耬鴸罅矯矰鴰穘穔穗馣馡穚穛穱黏穜穖濌篲簀簊簐篿簌篻篴簎簍簂篳篾簉簃簁篽篷簅篱簏簇篰簋篸繁鵀輿歟燢澩儥鵂優儩黛儢鯈償儤儡儲儦鼾鼣鼢鼤魈皤顊鴭儠斶徽徾聳顅艜艚艛鵃鍥鍤鍖錨鍱鍣鍊顉鍷鍼鍘鍇鍞鍉鍚鍻鍡鍶鍋鍔錘鍬鍾鍑鍛鍠鍭鍎鍰鍐鍧鍍鍗鎂鎡鎃鍹鎯鍕鍵鍜鍏鍒閷龠鴿斂歛餬餪餳餲餵餭餱餰餫餯韱螸爵貔貕懇谿賸謄颶毚鮭鮚鮞鮪鮨鮛鮦鮢鮯鮠鮥鮡鮫鮮觲鵅繇螽講謓謊謜謖謏謢謝謕謆謒謑謋謠謅謞謗謎謚謙謐謘褻襄氈糜縻應螷鵁療癇癉癌癆癈癃麍麋旚齋鵧糢糟糞糙甐糠麊糨糝馘甑斃蟞燤燦燥燡燭燬燠燴燰燮燱燨燧顃醟覮營謍熽燲鴻鍙璗盪賽蹇謇顁寲豁窾竀竁窿寱鴳覭褽檗擘憵屨彌韔韕牆螿臩嬯嬦嬭嬬鴽嬤嬪嬣嬧嬥鴾翴翼翵蟊鍪孺孻螴檃績縸縺縳縹繉縷縵縪縲繀繃總繌縰縱縫縩縭縼繂縴縯縮繈繆縿繅","18":"隔隓隕隑隗隘隒鄢鄞鄚鄟鄠鄤鄙鄡鄘鄜鄣鄝鄛遶遨遳遰遭遫遷遯遮遧適蕘蕡蕔蕥蕙蕈蕀蕨蕤蕆蕓蕞蕑蕄蕢蕇蕪蕱蔾蕛蕎蕉蕮蕧蕦蕃蕣蕕蕵蕫蕖蕩蕅蕍薌蕊蕁蕠蕝蕬膮膹膨膵膫膩膴膬臇膲膰膧膱膳膦膷璱璥璨璩璫璐璪環璵璯璦璲璭戴蕭擣擭擫擩擬擱擤擨擠擯擦擰擢罽罿罾襓襋襆襉襌襐襑襏獲獮獳獯獰懤懞懥懨懦懠懧濲濤濝濭濩濛濣濫濔濡濬濧濕濮濞濦濠濟濴濱濘濜澀濯濢濰禮禬禭釐鬆鬄鬅鬈鬃翹鞤騏騋騎騍騉騆騑騅騇騊騄鼖翸瞽鼕鼀壙贅謷贄謺燾謦鼁聶聵蟴職覲鞢鞮鞨鞦鞭鞥鞫鞬鞣雚舊氋雗賾檯檮檴檬檻檶檷檽櫃櫡櫆檭櫇檺櫥檹櫅檳檸櫂鵓轋轉轍蹔轆轇轈鵏蟗盬覆醥醧醯醨醪礎礓礌礑礉礒礔蟨鵊燹豵顑蹙餮殯霣霢霤霥鵙贂蟯蟦蟢蟛蟥蟪蟫蟟蟲蟬蟔蟜蟘蟭蟠蟓蟙螣蟧蟳蟤蟣毉醫贀鬵鵛鬩齕懟叢虩題韙曚瞿矂瞼瞺瞻曘闖闐闔闒闓闑闕顒曛嚘曜歞蹖蹟蹣蹛蹥蹧蹞蹚蹕蹦蹝蹤嚙蹠蹗蹢蹜蹡壘髁髀嚗顎嚚嚜嚕鵑嚝豐幭顓奰巀巂幮黠黟罈鵠穡穠穢馥鵚穟魏簙簭簧簠簟簝簪簡簢簣簞簥簰簩簜簨簦鵝礜爂礐儮雙儭儱軀鼫鼥鼬鼪鼩鼨鵖鵌鵔魌魎魊魍魋皦歸艞艟鎷鎱鎮鎑鎝鎍鎛鎘鎖鎲鎤鎉鎧鎎懖鎪鎀鎨鎳鎴鎢鎞鎚鎗鎦鎬鎕鎊鎈鎰鎌鎙鎵鎔鎟鵗饁餺餼餿餽餾翻鵒豂貘貙貗雞朦颺颸鮿鯆鯁鯃鯉鯄鮹鯓鮽鮵鮸鯀鯇鮶鯽鵟觴甔雘雛謮謹謨謰謤譇謣謳謯謼謱謾謻謥謶謧謫謪謵謬皽髜顏斔雜癘癗癤癙癓癐癒癚癜癖麎麌旛韺韹齌甕羵羳糧翷蹩鄨燽爁燸燻爃鎣燼燿鵜懣懘鯊竄竅額蠁顐繠鵘璧甓屩屪鵋謽韘韗韖醬雟嬼嬸戳鞪彝濷嚮繞繖繐繚繓繢繟繑繙織繕繗繜繒繣繘斷雝","19":"隞隙際隡障鄭鄲鄦鄱鄮鄯鄰鄫鄩鄪鄧遼遺遻遴遵遲選邆遹薋蕻蕼薣薔薘薑薤薚薞蕶蕾薉薡蕺蕗薖薯薨薎薙薐藇薂薛薁薇薟薈薆薍薝薊薢薧薕薦薪薏蕹薠薄薀薃蕸薜藗蕷臌膿臄膼臊臅臉膾膽膻臆臃膺臀臂瓂瓁瓀璿璾璸璶璻攆擷攃擾攄擻擺擽擼擿攁擲擸襟襛襠襙襗襡襖襝襘襜襢襚獶獷獵懱懮懪懫懰懭懩瀆瀔瀎濿瀀瀦濺濾瀑濼瀊瀏瀇瀍瀌瀁瀅瀉瀋濻禱禰鶄顜斄鵡镽鬊鬍鬌鬋騕騠騔騧騞騜騙騣颿騚騝騢騛騤騥壢趬趪趫趭壚壛壝嚭鵱壞鏊顛鏧聸爇難鞳蠆鵲繭蟼櫝櫙麓櫏櫌櫚櫑櫋櫟櫍攀鶆麴櫓櫧櫠櫞轒轑轐轎鏨轓轔轏蟿罊繫鶇櫜鞷鬷覈醰醭醮釂醱麗夒礡礞礛厴礝礙颱礗願鵸鵪璽豶櫫豷殰霦霬霩霪霨霫霧贉贆甖蠈鶈蠀蟶蠂蟷蠅蠍蠌蠉蟾蟺蠊蟻翽齖齗齘鵫覷慮黼黨矇曞矄贈矉矊嚥闚曝闛關嚦曠疇蹺躇蹶蹼嚬蹪蹻蹯蹴蹸蹲蹭蹬蹳櫐鵰嚧顝髂嚪辴獸嚫嚨顗颽翾嶨巃幰矱氌犢犡犦犤贊犥犣穫馧馦穩穨鵹鯬穧簸簳簼籀簹簬簻籅簽簷簾簿簫舋牘鎥儵儳儴齀齁軂鶂鼭鶀鵿鵻鵯懲徿鵳艣艡鞶艤鵨鏏鏌鏈鏄鏗鏢鏚鏂鏀鏬鏜鏤鏝鏎鏍鏙鏦鎩鏣鏟鏞鏮鏕鏃鏇鏡鏑鏔鏹鏘銎鏐鏒龢饉饃饇饅饈豃貚覶辭鵬颼飀颾鵩劖鯖鯥鯪鯕鯫鯠鯤鯧鯡鯚鯢鯰鯛鯦鯨鯙鯜鯞鯔鵵觶蟹鵴颻譊譀譆譁譓譚譖譋譂譕譑譗譙譒譈識譜譐譔證譎譏勷鶁鶉黀靡廬龐癡癟癠離鶊麒麑鏖麔旟旝旞瓣韻壟齍蠃羸罋羷羶鯗羹類糬爆爅爌爊爍鵷寵鶋襞糪繴鶌疆韝韞韟韜嬿嬾嬽雡顙歠鵽騖繨繷繩繰繹繯繳繪繲繺繵繶繸繡鶅","20":"隢隤鄴鄳鄵鄶邁遽還遾邀邂邅避薳薹薵藄藂藍薽薾薷薿薱藈藅藉苵藒薰蘤薶藐藃薺藀薸藆薴藎藏藋薩臒臑臐臍臏璷瓃瓅瓊瓋攉攎攌攏攍攐攇羃羆羅襤襦襣獺懵懶懻戄懷瀫瀚瀨瀜瀝瀖瀕瀣瀘瀢瀩瀤瀙瀧瀛瀠瀗瀡禲鬐鬒鬑壣騲騵騴騬騪騩騸騱騮騶騷趮皾壤翿馨韾聹鞻鞹躉勸鶧顢孽警鶜鶘鶦櫮櫪櫨櫸麵櫯櫰櫬櫳鶐轖轕轗轘轙轚鶒鶝顠飄醴醲醵醳醷礣礤礥礪礧礫礩礦顣霰霺霮霯懸罌贍覹蠋蠖蠓蠕蠔蠐蠑蠙蠗鶛匷鶠齛齟齞齡齣齙齠齝鹹獻耀鶪鶗曣矍矏矎矌曤闞闠闡闟鶡曨曦嚶躂躆躁躅躈礨髆髇髊鶚嚴嚼嚵嚷巇櫱巉巆黤黥黦矲犧穭黧穬穮鶖籉籌籃籈纂籍籇籊瀪轝譽璺覺嚳觷犨鼯鼰鼮皪皫譥鶞忁忀鶣艨艦艩鐃鐼鏵鏾鏸鐔鐐鐕鐪鏷鏿鐀鏼鏶鐫鐎鐇鐌鐓鐘鐠鏻鐏鐒鐋鐨鐉鐙鏺鐍鐊鐑鐖饒饙饎饐饓饋饌饑韽釋鶢朧騰飂鰆鰈鰗鰔鰋鯷鰅鰓鰍鰒鰉鯸鰎鰇觸譪譨譝譟譯譭譣譫譠譧議嚲廮廯贇癥癢麙麚麛辮竷競龑鶙贏羺糮糯糰鶿爐爓爔寶騫竇鶟鶤鱀躄譬孀娗孅孃孈飁顟鶔鶩鶨騭鐆盭繻繾纁纀繽繼","21":"隨隩險隧鄹鄸邇邈邃藚藝藲藞藸藘藪藟藣藕藜藥藢藤藑藰藷藦藱藨藙藡藫藩藭藯藬臕臗臘瓏攖攔攕攙攘攗擴攓襭襩襪襫襮襬獽獼懺懹瀻瀳瀟灀瀴瀾灁瀱瀿瀹瀲瀸瀺瀼瀵瀯瀰瀷齧蠢鬕鬗鬘鬖顤騹驃驅驆騾驄騿騽驂趯鼚鼙鼛驁騺鷇鷏驀鞿鶾欂櫹櫺櫻欄蠜櫼欃欀欈轟轞轛覽鬺鷊鷅醹醺礭礯蠠飆殲霸霵露霹贔譻贐贓蠛蠣蠝蠩蠟觺齥齜齦鹺甗矐矓嚽囁嚾囀闥闣闤闢曩顥鷃躊躎躌躋躍罍纍髏鶻髍囂囃巏巍巋黮黫黭黯耰劗籔籐籓儺儷儸儹鷍鷎鼱鷌鶳鷈魒魑衊鰴顧鐽鐵鐷鐳鐬鐻鐺鐹鐰鐸鐶鐲鐱鑀鐮鐿鐩鏽鶬饖饘蠫鶺鶲飉鰭鰬鰣鰨鰥鰤鰩鰡鰝鰜鰫鷂鶹鶵譸護譺譴譹譅巒劘魔亹斕癩癪鶶麜麝廱辯龒礱齎羻齤糲纇蠤夔鷁鶼爛爚爝爙鶯鶱鶷饗響鶴屬蠥羼鶸韡孇蠡纈續纋纆纊纏鶭","22":"隬隰隱隮鄻鄾鄺邊邋蘁蘛藾藶藿蘀蘋蘆藺蘄蘉蘌蘅蘇藹蘑藽蘢藻蘊臙臛臚瓔瓖攝攜攛襯襱獾玁懾懽懼灄灆灌灊灈灅灃灉禴禳鬚鬙驍驊驔驉驒驕驐驎驓驏驈鼘覿鰲鷙懿聽韃韁歡鷋權欉欋麶鑋轠轢轡鷒鷘囊鑒礵贗鷞霾霽霿贖蠦蠬鷗鷖鬫顪齬齮齫齪氍鷐囈囆鷜饕鷝躚躒躓躕躔躑躖躐疊髐囅囉囋鷕巔巑糱黰罏穰犩籟籗籜籚籛籙鷑籠儻儼齂鼴鼳鼵鼲魖魕皭躗讆艫鑄鑉鑊鑑鑈鑐鎏鑆鍌鑇鑅鑌鑏顩龕饛糴飋鰿鰳鰱鱄鰽鰹鰾鱁鱈鰻鰷鰶鱆鰼贕觻觼譿讀讄讂譾讅奱彎孌孿瓤顫鷓廲癭癬癮鷛鷟聾龔蠪襲饔鷩鱉爟爞覾竊巘鷵瓕鬻韣孋鷚纑","23":"隳酀鄿邍蘣蘜蘦蘡蘙蘧蘭蘮蘩蘥蘞蘚蘘蘪蘗蘠蘟臝瓙瓘瓗攤攦攢攠攡羇襶襴襳獿玀灘灑灗灒灖灕鬞鬟鬠驖驛驗驙驌壧鼜毊鷨鷬戁韄韅鷰驚欐欏欑轣轤鷣醼靨饜奲鷢鷯蠨蠳蠱蠮蠰黳齱齰齯贙矔曬囌鷴鷳顯躘壨髒髓體髑鷤巕鷶巖黲鷡黐鷮籣籦籥籤儽讎鷦齃鼶鼷鼸鷻黴艬鑝鑢鑤鑗鑠鑕鑣鑞鷭豅鱙鱖鱋鱎鱕鱌鱔鱗鱒鱘鱍鱊觾讌讈欒曫攣變戀鷲黂爢蠯斖癰麟頀讋齏鷷蠲鼆衋彏孍鷸劙鷥纓纖纔纗纕","24":"隴酃酁酅蘵蘳蘲蘴蘶蘬臟臞瓚攩攫攥攪玃戃禶禷纛镻鬢驟驞壩鼞囍鼇矗韇韆躠欓鸉蠹鹽醽釀醾魘礸靆靂靈靃靄靇蠸蠷蠵蠶顰齵齶齲齴齷鹼鸆囓曭曮躝鷺躞躟髕囑艷鸅鸀罐籪鸒鷽鱟雥齆鸃鸄衢艭瓥鑩鑪鑫鑨鱧鱦鱢鱞鱮鱠鱣鱐觿讕詄讖讒讓讔矕鸇鷹癲癱麠贛鷾鸁爣魙鸂鷫屭鷿韥孎灛灚","25":"酄酆蘾蘻蘸蘿蘼蘺蘹蘱臢瓛攬攭羈羉襼襺襻襹灡灠灞灝灟鬣臡觀鸏欗欖欙欘欚礬礹鸍靉齻齺齸顱矘矙囔躡躤躣躥髖鼉黵犪籮籫籩籬釁黌齇鑮鑭鑰鑯鑱鑲鑳鑴饞饟鱨鱭鸑讘讙蠻臠廳麡齹爦顲鸋斸糶鸐纚纙纘","26":"酈酇邐邏虀虃攮灢灣驠驥驢趲韉釃黶蠼鬮矚躦鸓圞籯鸔鑷鑵鑶鑸龤鱴鱱鱵鱳讚鼊","27":"虈虆虇灦灤鬤驧驦驤顳顴飌釅靋蠾鸕虪蠽躪躩黷馫齈軉灥鑼鑽饡貜鱷鱸讞讜鑾鸗糷纜蠿","28":"灨驩驨欞鸚鑿躨豔钀钂钁鸙戇爧","29":"驪鸛鬱麷齾爨钃鱹讟","30":"虌驫鸝鱺鸞癵","31":"虋澂灩籧籲","32":"玂","33":"灪麤爩","36":"齉","48":"龘"};
+
+const XMP=(()=>{
+const L0=[[175347046,0,0],[3341656,4.6692568,6283.07585],[34894,4.6261,12566.1517],[3497,2.7441,5753.3849],[3418,2.8289,3.5231],[3136,3.6277,77713.7715],[2676,4.4181,7860.4194],[2343,6.1352,3930.2097],[1324,0.7425,11506.7698],[1273,2.0371,529.691],[1199,1.1096,1577.3435],[990,5.233,5884.927],[902,2.045,26.298],[857,3.508,398.149],[780,1.179,5223.694],[753,2.533,5507.553],[505,4.583,18849.228],[492,4.205,775.523],[357,2.92,0.067],[317,5.849,11790.629],[284,1.899,796.298],[271,0.315,10977.079],[243,0.345,5486.778],[206,4.806,2544.314],[205,1.869,5573.143],[202,2.458,6069.777],[156,0.833,213.299],[132,3.411,2942.463],[126,1.083,20.775],[115,0.645,0.98],[103,0.636,4694.003],[102,0.976,15720.839],[102,4.267,7.114],[99,6.21,2146.17],[98,0.68,155.42],[86,5.98,161000.69],[85,1.3,6275.96],[85,3.67,71430.7],[80,1.81,17260.15],[79,3.04,12036.46],[75,1.76,5088.63],[74,3.5,3154.69],[74,4.68,801.82],[70,0.83,9437.76],[62,3.98,8827.39],[61,1.82,7084.9],[57,2.78,6286.6],[56,4.39,14143.5],[56,3.47,6279.55],[52,0.19,12139.55],[52,1.33,1748.02],[51,0.28,5856.48],[49,0.49,1194.45],[41,5.37,8429.24],[41,2.4,19651.05],[39,6.17,10447.39],[37,6.04,10213.29],[37,2.57,1059.38],[36,1.71,2352.87],[36,1.78,6812.77],[33,0.59,17789.85],[30,0.44,83996.85],[30,2.74,1349.87],[25,3.16,4690.48]];
+const L1=[[628331966747,0,0],[206059,2.678235,6283.07585],[4303,2.6351,12566.1517],[425,1.59,3.523],[119,5.796,26.298],[109,2.966,1577.344],[93,2.59,18849.23],[72,1.14,529.69],[68,1.87,398.15],[67,4.41,5507.55],[59,2.89,5223.69],[56,2.17,155.42],[45,0.4,796.3],[36,0.47,775.52],[29,2.65,7.11],[21,5.34,0.98],[19,1.85,5486.78],[19,4.97,213.3],[17,2.99,6275.96],[16,0.03,2544.31],[16,1.43,2146.17],[15,1.21,10977.08],[12,2.83,1748.02],[12,3.26,5088.63],[12,5.27,1194.45],[12,2.08,4694],[11,0.77,553.57],[10,1.3,6286.6],[10,4.24,1349.87],[9,2.7,242.73],[9,5.64,951.72],[8,5.3,2352.87],[6,2.65,9437.76],[6,4.67,4690.48]];
+const L2=[[52919,0,0],[8720,1.0721,6283.0758],[309,0.867,12566.152],[27,0.05,3.52],[16,5.19,26.3],[16,3.68,155.42],[10,0.76,18849.23],[9,2.06,77713.77],[7,0.83,775.52],[5,4.66,1577.34],[4,1.03,7.11],[4,3.44,5573.14],[3,5.14,796.3],[3,6.05,5507.55],[3,1.19,242.73],[3,6.12,529.69],[3,0.31,398.15],[3,2.28,553.57],[2,4.38,5223.69],[2,3.75,0.98]];
+const L3=[[289,5.844,6283.076],[35,0,0],[17,5.49,12566.15],[3,5.2,155.42],[1,4.72,3.52],[1,5.3,18849.23],[1,5.97,242.73]];
+const L4=[[114,3.142,0],[8,4.13,6283.08],[1,3.84,12566.15]];
+const L5=[[1,3.14,0]];
+const R2D=180/Math.PI,D2R=Math.PI/180;
+function sunLon(jde){const t=(jde-2451545)/365250;const S=a=>a.reduce((s,[A,B,C])=>s+A*Math.cos(B+C*t),0);
+ const L=(S(L0)+S(L1)*t+S(L2)*t*t+S(L3)*t**3+S(L4)*t**4+S(L5)*t**5)/1e8;
+ let lon=L*R2D+180-0.09033/3600;const T=t*10;
+ const Om=(125.04452-1934.136261*T)*D2R,Ls=(280.4665+36000.7698*T)*D2R,Lm=(218.3165+481267.8813*T)*D2R;
+ const dpsi=-17.2*Math.sin(Om)-1.32*Math.sin(2*Ls)-0.23*Math.sin(2*Lm)+0.21*Math.sin(2*Om);
+ const M=(357.52911+35999.05029*T)*D2R,e=0.016708634;const R=1.000001018*(1-e*e)/(1+e*Math.cos(M+1.914602*Math.sin(M)*D2R));
+ lon+=dpsi/3600-20.4898/3600/R;return ((lon%360)+360)%360}
+function dT(y){let t;
+ if(y<1920){t=y-1900;return -2.79+1.494119*t-0.0598939*t*t+0.0061966*t**3-0.000197*t**4}
+ if(y<1941){t=y-1920;return 21.20+0.84493*t-0.076100*t*t+0.0020936*t**3}
+ if(y<1961){t=y-1950;return 29.07+0.407*t-t*t/233+t**3/2547}
+ if(y<1986){t=y-1975;return 45.45+1.067*t-t*t/260-t**3/718}
+ if(y<2005){t=y-2000;return 63.86+0.3345*t-0.060374*t*t+0.0017275*t**3+0.000651814*t**4+0.00002373599*t**5}
+ if(y<2050){t=y-2000;return 62.92+0.32217*t+0.005589*t*t}
+ return -20+32*((y-1820)/100)**2-0.5628*(2150-y)}
+function jdFromDate(y,m,d,h=0,mi=0,tz=8){ // Gregorian
+ if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);
+ return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5+(h+mi/60-tz)/24}
+function dateFromJd(jd,tz=8){jd+=tz/24+0.5;const Z=Math.floor(jd),F=jd-Z;const a=Math.floor((Z-1867216.25)/36524.25);
+ const A=Z+1+a-Math.floor(a/4),B=A+1524,C=Math.floor((B-122.1)/365.25),D=Math.floor(365.25*C),E=Math.floor((B-D)/30.6001);
+ const day=B-D-Math.floor(30.6001*E)+F;const m=E<14?E-1:E-13;const y=m>2?C-4716:C-4715;
+ const d=Math.floor(day);let mins=Math.round((day-d)*1440);return {y,m,d,h:Math.floor(mins/60),mi:mins%60}}
+function newMoon(k){const T=k/1236.85,T2=T*T,T3=T2*T,T4=T3*T;
+ let jde=2451550.09766+29.530588861*k+0.00015437*T2-0.000000150*T3+0.00000000073*T4;
+ const E=1-0.002516*T-0.0000074*T2;
+ const M=(2.5534+29.10535670*k-0.0000014*T2-0.00000011*T3)*D2R;
+ const Mp=(201.5643+385.81693528*k+0.0107582*T2+0.00001238*T3-0.000000058*T4)*D2R;
+ const F=(160.7108+390.67050284*k-0.0016118*T2-0.00000227*T3+0.000000011*T4)*D2R;
+ const Om=(124.7746-1.56375588*k+0.0020672*T2+0.00000215*T3)*D2R;
+ const s=Math.sin;
+ jde+=-0.40720*s(Mp)+0.17241*E*s(M)+0.01608*s(2*Mp)+0.01039*s(2*F)+0.00739*E*s(Mp-M)-0.00514*E*s(Mp+M)
+ +0.00208*E*E*s(2*M)-0.00111*s(Mp-2*F)-0.00057*s(Mp+2*F)+0.00056*E*s(2*Mp+M)-0.00042*s(3*Mp)+0.00042*E*s(M+2*F)
+ +0.00038*E*s(M-2*F)-0.00024*E*s(2*Mp-M)-0.00017*s(Om)-0.00007*s(Mp+2*M)+0.00004*s(2*Mp-2*F)+0.00004*s(3*M)
+ +0.00003*s(Mp+M-2*F)+0.00003*s(2*Mp+2*F)-0.00003*s(Mp+M+2*F)+0.00003*s(Mp-M+2*F)-0.00002*s(Mp-M-2*F)-0.00002*s(3*Mp+M)+0.00002*s(4*Mp);
+ const A=[[299.77,0.107408,0.000325],[251.88,0.016321,0.000165],[251.83,26.651886,0.000164],[349.42,36.412478,0.000126],[84.66,18.206239,0.000110],[141.74,53.303771,0.000062],[207.14,2.453732,0.000060],[154.84,7.306860,0.000056],[34.52,27.261239,0.000047],[207.19,0.121824,0.000042],[291.34,1.844379,0.000040],[161.72,24.198154,0.000037],[239.56,25.513099,0.000035],[331.55,3.592518,0.000023]];
+ for(const [a,b,c] of A){let arg=a+b*k;if(a===299.77)arg-=0.009173*T2;jde+=c*s(arg*D2R)}
+ const y=2000+k/12.3685;return jde-dT(y)/86400}
+const sunAt=jd=>sunLon(jd+dT(2000+(jd-2451545)/365.25)/86400);
+function termJD(lon,guess){let jd=guess;for(let i=0;i<40;i++){let d=lon-sunAt(jd);d=((d+540)%360)-180;jd+=d*365.2422/360;if(Math.abs(d)<1e-8)break}return jd}
+const dayNo=jd=>Math.floor(jd+8/24+0.5); // 台灣時間(UTC+8)的日序
+const nmDay=k=>dayNo(newMoon(k));
+const mcache={};
+function monthsOf(Y){if(mcache[Y])return mcache[Y];
+ const w1=dayNo(termJD(270,jdFromDate(Y-1,12,21))),w2=dayNo(termJD(270,jdFromDate(Y,12,21)));
+ let k=Math.floor((jdFromDate(Y-1,12,21)-2451550.1)/29.530588861)-1;
+ while(nmDay(k+1)<=w1)k++;while(nmDay(k)>w1)k--;
+ const st=[];for(let i=0;i<15;i++)st.push(nmDay(k+i));
+ let m=0;while(st[m+1]<=w2)m++;
+ const zq=[];for(let i=1;i<=12;i++)zq.push(dayNo(termJD((270+30*i)%360,jdFromDate(Y-1,12,22)+i*30.44)));
+ let li=-1;if(m===13)for(let i=1;i<=12;i++){if(!zq.some(z=>z>=st[i]&&z<st[i+1])){li=i;break}}
+ const r=[];let num=11;for(let i=0;i<m;i++){let leap=false;if(i>0){if(i===li)leap=true;else num=num%12+1}r.push({start:st[i],end:st[i+1],num,leap})}
+ return mcache[Y]=r}
+function toLunar(y,m,d){const D=dayNo(jdFromDate(y,m,d,12,0,8));
+ for(const Y of [y,y+1])for(const mo of monthsOf(Y))if(D>=mo.start&&D<mo.end)
+  return {year:mo.num>=11?Y-1:Y,month:mo.num,leap:mo.leap,day:D-mo.start+1,len:mo.end-mo.start};
+ return null}
+function addDays(y,m,d,n){const t=new Date(Date.UTC(y,m-1,d+n));return [t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()]}
+
+// ===== 基本表 =====
+const G='甲乙丙丁戊己庚辛壬癸',Z='子丑寅卯辰巳午未申酉戌亥',SX='鼠牛虎兔龍蛇馬羊猴雞狗豬';
+const WX='木火土金水';const GW=[0,0,1,1,2,2,3,3,4,4];const ZW=[4,2,0,0,2,1,1,2,3,3,2,4];
+const CANG=['癸','己癸辛','甲丙戊','乙','戊乙癸','丙戊庚','丁己','己丁乙','庚壬戊','辛','戊辛丁','壬甲'];
+const NAYIN='海中金爐中火大林木路旁土劍鋒金山頭火澗下水城頭土白蠟金楊柳木泉中水屋上土霹靂火松柏木長流水沙中金山下火平地木壁上土金箔金覆燈火天河水大驛土釵釧金桑柘木大溪水沙中土天上火石榴木大海水';
+const nayin=i=>NAYIN.substr(Math.floor(i%60/2)*3,3);
+const gz=i=>G[i%10]+Z[i%12];
+const gzIdx=(s,b)=>{for(let i=0;i<60;i++)if(i%10===s&&i%12===b)return i};
+const JIE=['小寒','大寒','立春','雨水','驚蟄','春分','清明','穀雨','立夏','小滿','芒種','夏至','小暑','大暑','立秋','處暑','白露','秋分','寒露','霜降','立冬','小雪','大雪','冬至'];
+const termName=lon=>JIE[Math.round(((lon-285+360)%360)/15)%24];
+function tenGod(dm,s){const a=GW[dm],b=GW[s],same=(dm%2)===(s%2);const r=(b-a+5)%5;
+ return [['比肩','劫財'],['食神','傷官'],['偏財','正財'],['七殺','正官'],['偏印','正印']][r][same?0:1]}
+
+// ===== 八字 =====
+// opt:{y,m,d,h,mi,male,zi:'early'|'late',dst,solar,lon}
+function bazi(o){
+ const off=(o.dst?-60:0);
+ const jd=jdFromDate(o.y,o.m,o.d,o.h,o.mi+off,8); // 真實時刻(UT)
+ let corr=0;if(o.solar){const N=Math.floor(jdFromDate(o.y,o.m,o.d,12,0,8)-jdFromDate(o.y,1,1,12,0,8))+1;const B=360/365*(N-81)*D2R;
+  corr=(o.lon-120)*4+9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B)}
+ const lt=dateFromJd(jd+corr/1440,8); // 用來定日與時辰的當地時間
+ const L=sunAt(jd);
+ // 年：立春
+ const lc=termJD(315,jdFromDate(o.y,2,4));let Y=o.y;if(jd<lc)Y--;
+ const yi=((Y-4)%60+60)%60;
+ // 月：以節為界
+ const ord=Math.floor(((L-315+360)%360)/30);const ms=((yi%10)%5*2+2+ord)%10,mb=(2+ord)%12;const mi=gzIdx(ms,mb);
+ // 日、時
+ let [dy,dm,dd]=[lt.y,lt.m,lt.d];const hm=lt.h*60+lt.mi;const late=hm>=23*60;
+ if(late&&o.zi!=='late')[dy,dm,dd]=addDays(dy,dm,dd,1);
+ const jdn=Math.floor(jdFromDate(dy,dm,dd,12,0,0)+0.5);const di=((jdn+49)%60+60)%60;
+ let hb=Math.floor((hm+60)/120)%12;let hsBase=di%10;if(late&&o.zi==='late')hsBase=(di+1)%10;
+ const hs=(hsBase%5*2+hb)%10;const hi=o.noHour?null:gzIdx(hs,hb);
+ const P=[yi,mi,di,hi];const dmS=di%10;
+ const pillars=P.map((p,k)=>p==null?null:({gz:gz(p),s:p%10,b:p%12,god:k===2?'日主':tenGod(dmS,p%10),cang:[...CANG[p%12]].map(c=>({c,god:tenGod(dmS,G.indexOf(c))})),nayin:nayin(p)}));
+ // 五行統計（天干＋地支本氣，各 1）
+ const cnt=[0,0,0,0,0];pillars.forEach(p=>{if(!p)return;cnt[GW[p.s]]++;cnt[ZW[p.b]]++});
+ // 身強弱（簡化計分）
+ const me=GW[dmS],sup=e=>e===me||e===(me+4)%5;let s1=0,s2=0;
+ pillars.forEach((p,k)=>{if(!p)return;if(k!==2){const e=GW[p.s];(sup(e)?s1+=1:s2+=1)}
+  [...CANG[p.b]].forEach((c,j)=>{const w=[1,.5,.3][j]*(j===0?(k===1?1.5:k===2?1.2:1):1);sup(GW[G.indexOf(c)])?s1+=w:s2+=w})});
+ const ratio=s1/(s1+s2),strong=ratio>=0.5,level=ratio>=0.55?'偏強':ratio<=0.45?'偏弱':(strong?'中和略強':'中和略弱');
+ const fav=strong?[(me+1)%5,(me+2)%5,(me+3)%5]:[(me+4)%5,me];
+ // 大運
+ const fwd=(yi%2===0)===o.male;
+ const base=315+30*Math.floor(((L-315+360)%360)/30);
+ const tl=fwd?(base+30)%360:base%360;let tj=termJD(tl,jd+(fwd?15:-15));
+ if(fwd&&tj<jd)tj=termJD(tl,tj+365.24);if(!fwd&&tj>jd)tj=termJD(tl,tj-365.24);
+ const days=Math.abs(tj-jd);const ageF=days/3;const sy=Math.floor(ageF),smo=Math.round((ageF-sy)*12);
+ const startAge=sy+(smo>=12?1:0),startMo=smo%12;
+ const luck=[];for(let i=1;i<=8;i++){const idx=(mi+(fwd?i:-i)+600)%60;luck.push({gz:gz(idx),age:sy+(i-1)*10+(smo>=6?1:0),year:Y+sy+(i-1)*10,god:tenGod(dmS,idx%10)})}
+ // 節氣邊界提醒
+ const near=Math.min(Math.abs(jd-termJD(base%360,jd-2)),Math.abs(jd-termJD((base+30)%360,jd+2)))*1440;
+ return {pillars,yi,cnt,dm:dmS,strong,level,ratio,score:[s1,s2],fav,fwd,start:{y:startAge,m:startMo},startTerm:termName(tl),luck,sunLon:L,local:lt,corr,lichunYear:Y,nearTermMin:near,near:near<120,dayIdx:di,dayDate:[dy,dm,dd],late}}
+
+// ===== 紫微斗數 =====
+const PALACE=['命宮','兄弟','夫妻','子女','財帛','疾厄','遷移','交友','官祿','田宅','福德','父母'];
+const HUA={0:['廉貞','破軍','武曲','太陽'],1:['天機','天梁','紫微','太陰'],2:['天同','天機','文昌','廉貞'],3:['太陰','天同','天機','巨門'],4:['貪狼','太陰','右弼','天機'],5:['武曲','貪狼','天梁','文曲'],6:['太陽','武曲','太陰','天同'],7:['巨門','太陽','文曲','文昌'],8:['天梁','紫微','左輔','武曲'],9:['破軍','巨門','太陰','貪狼']};
+function ziwei(ys,yb,lm,ld,hb,male){
+ const m=(2+(lm-1)-hb+24)%12,body=(2+(lm-1)+hb)%12;
+ const yin=(ys%5)*2+2;const stemOf=b=>(yin+(b-2+12)%12)%10;
+ const mgz=gzIdx(stemOf(m),m);const ny=nayin(mgz);const ju={'水':2,'木':3,'金':4,'土':5,'火':6}[ny[2]];
+ let x=0;while((ld+x)%ju)x++;const q=(ld+x)/ju;let zw=(2+q-1)%12;zw=(x%2?zw-x:zw+x);zw=((zw%12)+12)%12;
+ const tf=((4-zw)%12+12)%12;const P=(n)=>((n%12)+12)%12;
+ const stars={};const add=(b,n,k)=>{(stars[P(b)]=stars[P(b)]||[]).push({n,k})};
+ [['紫微',0],['天機',-1],['太陽',-3],['武曲',-4],['天同',-5],['廉貞',-8]].forEach(([n,o])=>add(zw+o,n,'main'));
+ [['天府',0],['太陰',1],['貪狼',2],['巨門',3],['天相',4],['天梁',5],['七殺',6],['破軍',10]].forEach(([n,o])=>add(tf+o,n,'main'));
+ add(10-hb,'文昌','good');add(4+hb,'文曲','good');add(4+lm-1,'左輔','good');add(10-(lm-1),'右弼','good');
+ const KY={0:[1,7],4:[1,7],6:[1,7],1:[0,8],5:[0,8],2:[11,9],3:[11,9],8:[3,5],9:[3,5],7:[6,2]}[ys];add(KY[0],'天魁','good');add(KY[1],'天鉞','good');
+ const LU=[2,3,5,6,5,6,8,9,11,0][ys];add(LU,'祿存','lu');add(LU+1,'擎羊','bad');add(LU-1,'陀羅','bad');
+ const grp=[2,6,10].includes(yb)?0:[8,0,4].includes(yb)?1:[5,9,1].includes(yb)?2:3;
+ add([1,2,3,9][grp]+hb,'火星','bad');add([3,10,10,10][grp]+hb,'鈴星','bad');
+ add(11+hb,'地劫','bad');add(11-hb,'地空','bad');add([2,8,11,5][grp],'天馬','lu');
+ const hua=HUA[ys];['祿','權','科','忌'].forEach((h,i)=>{for(const b in stars)for(const s of stars[b])if(s.n===hua[i])s.hua=h});
+ const fwd=(ys%2===0)===male;
+ const palaces=[];for(let i=0;i<12;i++){const b=P(m-i);palaces.push({b,name:PALACE[i],stem:stemOf(b),stars:stars[b]||[]})}
+ palaces.forEach(p=>{const steps=fwd?P(p.b-m):P(m-p.b);p.da=[ju+steps*10,ju+steps*10+9]});
+ return {ming:m,body,ju,juName:ny[2]+'局',juNum:ju,nayin:ny,palaces,zw,tf,fwd,mingStars:(stars[m]||[]).filter(s=>s.k==='main'),oppStars:(stars[P(m+6)]||[]).filter(s=>s.k==='main')}}
+
+// ===== 姓名五格 =====
+let SK=null;function strokeOf(c){if(!SK){SK={};for(const k in STROKES)for(const ch of STROKES[k])SK[ch]=+k}return SK[c]||null}
+function wuge(sur,giv){
+ const a=sur,b=giv,S=a.reduce((x,y)=>x+y,0),N=b.reduce((x,y)=>x+y,0),T=S+N;
+ const tian=a.length===1?a[0]+1:a[0]+a[1];
+ const ren=a[a.length-1]+b[0];
+ const di=b.length===1?b[0]+1:b[0]+b[1]+(b.length>2?b.slice(2).reduce((x,y)=>x+y,0):0);
+ let wai;if(a.length===1&&b.length===1)wai=2;else if(a.length===1)wai=b[b.length-1]+1;else if(b.length===1)wai=a[0]+1;else wai=a[0]+b[b.length-1];
+ return {tian,ren,di,wai,zong:T}}
+const ji81=n=>{n=((n-1)%80)+1;const J=[1,3,5,6,7,8,11,13,15,16,17,18,21,23,24,25,29,31,32,33,35,37,39,41,45,47,48,52,57,61,63,65,67,68,81];
+ const H=[27,38,51,55,58,71,73,77];return J.includes(n)?'吉':H.includes(n)?'半吉':'凶'};
+const numWx=n=>[4,0,0,1,1,2,2,3,3,4][n%10];
+
+// ===== 星座、太歲 =====
+const SIGNS=['牡羊座','金牛座','雙子座','巨蟹座','獅子座','處女座','天秤座','天蠍座','射手座','摩羯座','水瓶座','雙魚座'];
+const signOf=lon=>SIGNS[Math.floor(lon/30)%12];
+const HAI={0:7,7:0,1:6,6:1,2:5,5:2,3:4,4:3,8:11,11:8,9:10,10:9};
+const PO={0:9,9:0,6:3,3:6,5:8,8:5,2:11,11:2,4:1,1:4,10:7,7:10};
+const XING={2:[5],5:[8],8:[2],1:[10],10:[7],7:[1],0:[3],3:[0],4:[4],6:[6],9:[9],11:[11]};
+function taisui(birthB,yearB){const r=[];if(birthB===yearB)r.push('值太歲');if((birthB+6)%12===yearB)r.push('沖太歲');
+ if(XING[birthB].includes(yearB)||XING[yearB].includes(birthB))if(!r.includes('值太歲'))r.push('刑太歲');
+ if(HAI[birthB]===yearB)r.push('害太歲');if(PO[birthB]===yearB)r.push('破太歲');return r}
+
+return {G,Z,SX,WX,GW,ZW,gz,nayin,jdFromDate,dateFromJd,sunAt,termJD,toLunar,monthsOf,addDays,bazi,ziwei,PALACE,strokeOf,wuge,ji81,numWx,signOf,SIGNS,taisui,tenGod,termName,JIE};
+})();
+
+
+{
+const X=XMP,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G=X.G,Z=X.Z,WX=X.WX;
+const CN='〇一二三四五六七八九十';
+const lunarDay=d=>d<=10?'初'+CN[d]:d<20?'十'+CN[d-10]:d===20?'二十':d<30?'廿'+CN[d-20]:'三十';
+const lunarMon=m=>['','正','二','三','四','五','六','七','八','九','十','冬','臘'][m]+'月';
+const DM=['參天大樹般的甲木：正直有擔當，喜歡往上長、帶頭做事；要留意固執、不愛轉彎。','花草藤蔓般的乙木：柔韌又懂變通，善於借力與協調；要留意依賴與猶豫不決。','太陽般的丙火：熱情外放、樂於分享、感染力強；要留意急躁與三分鐘熱度。','燭光星火般的丁火：細膩溫暖、觀察入微、思考深入；要留意多慮與情緒內耗。','高山厚土般的戊土：穩重可靠、包容力大、重信用；要留意保守與反應慢半拍。','田園沃土般的己土：務實細心、善於照顧與培養他人；要留意想太多、不好意思拒絕。','刀劍般的庚金：果斷講義氣、執行力強；要留意直來直往、得罪人不自知。','珠玉般的辛金：精緻有品味、自尊心強、重細節；要留意挑剔與玻璃心。','江河般的壬水：聰明靈活、眼界寬、適應力強；要留意定性不足、想到就衝。','雨露般的癸水：直覺敏銳、溫和有智慧、潤物無聲；要留意悲觀與隱忍過頭。'];
+const WXTIP=['綠色系、東方、閱讀進修與文教相關的事','紅紫色系、南方、多曬太陽、表達與展演','黃褐色系、穩定作息、經營與累積','白色與金屬色系、西方、規律運動與整理制度','藍黑色系、北方、多交流旅行、資訊與流通'];
+const STAR={紫微:'有領導氣質、自尊心強，適合帶團隊；需要被尊重，也要記得傾聽。',天機:'腦筋快、善於規劃與分析，點子多；容易想太多、生活變動多。',太陽:'光明熱心、樂於付出、重名聲，適合公眾與服務工作；注意過度操勞。',武曲:'剛毅務實、執行力強、對數字敏感；個性偏硬，宜多一點柔軟。',天同:'隨和樂觀、重享受與人情，人緣好；需要一點壓力才會全力發揮。',廉貞:'個性鮮明、企圖心強、交際手腕好；情緒起伏與是非要多留意。',天府:'穩重保守、善於守成與管理資源；別因求安穩而錯過機會。',太陰:'溫柔細膩、重家庭，理財與審美俱佳；容易多愁善感。',貪狼:'多才多藝、交際廣、好奇心強；專注在一件事上最能成器。',巨門:'口才佳、分析力強，適合專業與教學；說話直接容易招惹口舌。',天相:'公正有禮、協調力好，適合輔佐與管理；有時太顧慮他人而少主見。',天梁:'成熟穩重、愛照顧人、有長者風範；留意別太愛說教。',七殺:'獨立果斷、敢衝敢闖，適合開創；要注意衝動與孤軍奮戰。',破軍:'勇於變革、不按牌理出牌、能打破框架；人生起伏較大，宜先想後做。'};
+const SIGN=['行動派、直率有衝勁，喜歡當第一。','穩定踏實，重視安全感與生活品質。','好奇心旺盛、反應快，擅長溝通。','重感情與家庭，保護欲強、記性好。','自信大方、有舞台魅力，重榮譽。','細心務實、追求完美，樂於服務。','重和諧與美感、擅長協調，選擇時容易猶豫。','專注深沉、洞察力強，愛恨分明。','樂觀自由，熱愛探索與學習。','有責任感、目標導向，耐力十足。','獨立創新、重理念，需要個人空間。','浪漫有同理心、想像力豐富、直覺敏銳。'];
+const SEL=['火象','土象','風象','水象'];
+const BLOOD={A:'細心守規矩、重和諧，做事有條理。',B:'自由隨性、創意多，對有興趣的事投入很深。',O:'熱情有主見、重義氣，天生的行動派。',AB:'理性冷靜、兼具兩面性，常有獨特見解。'};
+const TS={值太歲:'本命年，生活變動多，宜穩中求進、少做高風險決定。',沖太歲:'衝擊最大的一種，容易遇到搬家、換工作等大變動，可順勢調整。',刑太歲:'容易有是非、小傷或文書糾紛，簽約與行事宜謹慎。',害太歲:'人際上較易有摩擦或誤會，多溝通、少逞強。',破太歲:'計畫容易受阻或多花錢，宜保守理財、按部就班。'};
+const JIX={吉:'數理吉，主順利、易得助力',半吉:'吉中帶變，需要靠努力穩住',凶:'數理偏弱，宜由其他格局與努力補強'};
+const rel=(a,b)=>a===b?'比和':(a+1)%5===b?'相生':(b+1)%5===a?'相生':(a+2)%5===b||(b+2)%5===a?'相剋':'';
+const CITY=[['台北',121.52],['新北',121.47],['基隆',121.74],['桃園',121.30],['新竹',120.97],['苗栗',120.82],['台中',120.68],['彰化',120.54],['南投',120.68],['雲林',120.53],['嘉義',120.45],['台南',120.21],['高雄',120.31],['屏東',120.49],['宜蘭',121.75],['花蓮',121.60],['台東',121.15],['澎湖',119.57],['金門',118.32],['馬祖',119.95]];
+const DST=y=>(y>=1945&&y<=1961)||y===1974||y===1975||y===1979;
+
+// 表單初始
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));
+$('#city').innerHTML=CITY.map(([n,l])=>`<option value="${l}">${n}（東經 ${l}°）</option>`).join('')+'<option value="x">其他（自行輸入經度）</option>';
+$('#fy').value=now.getFullYear();
+const sync=()=>{$('#lonw').hidden=$('#city').value!=='x';$('#tm').disabled=$('#nohr').checked;
+ const y=+($('#bd').value||'').slice(0,4);$('#dsthint').hidden=!DST(y)};
+['#city','#nohr','#bd'].forEach(s=>$(s).addEventListener('change',sync));
+try{const s=JSON.parse(localStorage.getItem('xmp')||'null');if(s)for(const k in s){const el=document.getElementById(k);if(!el)continue;if(el.type==='checkbox')el.checked=s[k];else if(el.type==='radio');else el.value=s[k]}
+ if(s&&s.sex)document.querySelector(`input[name=sex][value="${s.sex}"]`).checked=true}catch(e){}
+sync();
+
+function read(){const f={sn:$('#sn').value.trim(),gn:$('#gn').value.trim(),sex:document.querySelector('input[name=sex]:checked').value,bd:$('#bd').value,tm:$('#tm').value,nohr:$('#nohr').checked,bt:$('#bt').value,zi:$('#zi').value,dst:$('#dst').checked,sol:$('#sol').checked,city:$('#city').value,lon:$('#lon').value,fy:$('#fy').value};
+ try{localStorage.setItem('xmp',JSON.stringify(f))}catch(e){}return f}
+
+let manual={};
+function run(e){e&&e.preventDefault();const f=read();const err=$('#err');err.textContent='';
+ if(!f.bd){err.textContent='請填寫出生日期。';return}
+ const [y,m,d]=f.bd.split('-').map(Number);if(y<1901||y>2099){err.textContent='目前支援 1901 到 2099 年出生。';return}
+ if(!f.nohr&&!f.tm){err.textContent='請填寫出生時間，或勾選「不確定出生時辰」。';return}
+ const [h,mi]=f.nohr?[12,0]:f.tm.split(':').map(Number);
+ const lon=f.city==='x'?parseFloat(f.lon):parseFloat(f.city);
+ if(f.sol&&!(lon>=70&&lon<=150)){err.textContent='請輸入正確的出生地經度（例如 121.5）。';return}
+ const male=f.sex==='m';
+ const B=X.bazi({y,m,d,h,mi,male,zi:f.zi,dst:f.dst,solar:f.sol,lon,noHour:f.nohr});
+ const [ly,lm0,ld0]=B.dayDate;const L=X.toLunar(ly,lm0,ld0);
+ const hb=Math.floor((B.local.h*60+B.local.mi+60)/120)%12;
+ let zw=null;if(!f.nohr){let lmon=L.month;if(L.leap&&L.day>15)lmon=lmon%12+1;const ys=((L.year-4)%10+10)%10,yb=((L.year-4)%12+12)%12;zw=X.ziwei(ys,yb,lmon,L.day,hb,male)}
+ render(f,{y,m,d,h,mi,male,B,L,zw,hb,lon});
+ $('#result').hidden=false;$('#result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+$('#f').addEventListener('submit',run);
+
+let last=null;
+function render(f,R){last={f,R};const {B,L,zw}=R;const name=f.sn+f.gn;
+ const pad=n=>String(n).padStart(2,'0');
+ const lunarTxt=`農曆 ${G[((L.year-4)%10+10)%10]}${Z[((L.year-4)%12+12)%12]}年 ${L.leap?'閏':''}${lunarMon(L.month)}${lunarDay(L.day)}`;
+ const lt=B.local;
+ $('#rhead').innerHTML=`<h2>${esc(name||'你')}的命盤</h2><p>${R.male?'男':'女'}・國曆 ${R.y} 年 ${R.m} 月 ${R.d} 日 ${f.nohr?'（時辰不詳）':pad(R.h)+':'+pad(R.mi)}・${lunarTxt}${f.nohr?'':' '+Z[R.hb]+'時'}</p>`+
+  (f.sol?`<p class="sub">真太陽時校正 ${B.corr>=0?'+':''}${Math.round(B.corr)} 分鐘，以 ${pad(lt.h)}:${pad(lt.mi)} 排盤。</p>`:'')+
+  (f.dst?'<p class="sub">已扣除夏令時間 1 小時。</p>':'')+
+  (B.near?`<p class="warn">出生時間離節氣交界不到 2 小時，月柱（甚至年柱）可能因出生時間的些微誤差而改變，建議再次確認出生時間。</p>`:'')+
+  (B.late?`<p class="sub">出生在 23 點後的子時，${f.zi==='late'?'依設定日柱仍算當天':'依設定日柱算到隔天'}。</p>`:'');
+ // 八字
+ const lab=['年柱','月柱','日柱','時柱'];
+ const P=B.pillars;
+ const col=(p,i)=>p?`<td><span class="god">${p.god}</span><b class="w${X.GW[p.s]}">${G[p.s]}</b><b class="w${X.ZW[p.b]}">${Z[p.b]}</b><span class="cang">${p.cang.map(c=>`<i class="w${X.GW[G.indexOf(c.c)]}">${c.c}</i><small>${c.god}</small>`).join('')}</span><span class="ny">${p.nayin}</span></td>`:`<td class="na">時辰不詳</td>`;
+ const tot=B.cnt.reduce((a,b)=>a+b,0);
+ const me=X.GW[B.dm];const age=(+f.fy)-R.y;const cur=B.luck.find((l,i)=>age>=l.age&&age<l.age+10);
+ $('#bz').innerHTML=`<h3>八字命盤</h3>
+ <div class="scroll"><table class="pil"><thead><tr>${lab.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody><tr>${P.map(col).join('')}</tr></tbody></table></div>
+ <div class="two"><div><h4>五行分布</h4>${[0,1,2,3,4].map(i=>`<div class="bar"><span class="w${i}">${WX[i]}</span><div><i class="b${i}" style="width:${tot?B.cnt[i]/tot*100:0}%"></i></div><em>${B.cnt[i]}</em></div>`).join('')}
+ <p class="sub">以天干與地支本氣各計 1，${B.cnt.some(c=>c===0)?'缺「'+B.cnt.map((c,i)=>c?'':WX[i]).join('')+'」':'五行俱全'}。</p></div>
+ <div><h4>日主與強弱</h4><p class="big">日主 <b class="w${me}">${G[B.dm]}${WX[me]}</b>・${B.level}</p><p>${DM[B.dm]}</p>
+ <p>喜用五行（簡化判斷）：${B.fav.map(i=>`<b class="w${i}">${WX[i]}</b>`).join('、')}</p></div></div>
+ <h4>大運</h4><p class="sub">${B.fwd?'順':'逆'}行，${B.start.y} 歲 ${B.start.m} 個月起運（以${B.startTerm}計算），${f.fy} 年你約 ${age} 歲${cur?'，正走「'+cur.gz+'」大運':''}。</p>
+ <div class="scroll"><ol class="luck">${B.luck.map(l=>`<li${l===cur?' class="on"':''}><small>${l.god}</small><b>${l.gz}</b><span>${l.age} 歲起</span><span>${R.y+l.age} 年</span></li>`).join('')}</ol></div>`;
+ // 紫微
+ if(zw){const pos={5:[1,1],6:[1,2],7:[1,3],8:[1,4],4:[2,1],9:[2,4],3:[3,1],10:[3,4],2:[4,1],1:[4,2],0:[4,3],11:[4,4]};
+  const cells=zw.palaces.map(p=>{const [r,c]=pos[p.b];return `<div class="pc${p.b===zw.ming?' ming':''}" style="grid-area:${r}/${c}">
+   <div class="pn">${p.name}${p.b===zw.body?'<em>身</em>':''}</div>
+   <ul>${p.stars.map(s=>`<li class="${s.k}">${s.n}${s.hua?`<i class="h${'祿權科忌'.indexOf(s.hua)}">${s.hua}</i>`:''}</li>`).join('')}</ul>
+   <div class="pf"><span>${p.da[0]}–${p.da[1]}</span><b>${G[p.stem]}${Z[p.b]}</b></div></div>`}).join('');
+  const ms=zw.mingStars.length?zw.mingStars:zw.oppStars;
+  $('#zw').innerHTML=`<h3>紫微斗數</h3><div class="scroll"><div class="zgrid">${cells}
+  <div class="zc"><b>${esc(name||'命主')}</b><span>命宮在${Z[zw.ming]}・身宮在${Z[zw.body]}</span><span>${zw.juName}（${zw.nayin}）</span><span>大限${zw.fwd?'順':'逆'}行</span><span class="hl"><i class="h0">祿</i><i class="h1">權</i><i class="h2">科</i><i class="h3">忌</i> 生年四化</span></div></div></div>
+  <h4>命宮${zw.mingStars.length?'主星':'無主星，借對宮'}：${ms.map(s=>s.n).join('、')||'—'}</h4>${ms.map(s=>`<p><b>${s.n}</b>：${STAR[s.n]}</p>`).join('')}
+  ${zw.mingStars.length?'':'<p class="sub">命宮沒有主星時，個性較受環境影響、可塑性高，以對宮遷移宮的主星作參考。</p>'}`;}
+ else $('#zw').innerHTML='<h3>紫微斗數</h3><p class="sub">紫微斗數一定要有出生時辰才能排盤。知道時辰後再排一次即可看到。</p>';
+ renderName(f);
+ // 星座血型
+ const si=Math.floor(B.sunLon/30)%12;
+ $('#xz').innerHTML=`<h3>星座血型</h3><p class="big">${X.SIGNS[si]}<small>${SEL[si%4]}星座</small></p><p>${SIGN[si]}</p>
+ ${f.bt?`<p class="big">${f.bt} 型</p><p>${BLOOD[f.bt]}</p><p class="sub">血型性格屬於流行文化的說法，僅供參考與聊天話題。</p>`:'<p class="sub">填寫血型後會一併顯示血型性格。</p>'}
+ <p class="sub">太陽星座依出生當下太陽的黃經度數判定，交界日出生的人也能算準。</p>`;
+ // 生肖太歲
+ const yb=B.pillars[0].b,lyb=((L.year-4)%12+12)%12;const fy=+f.fy;
+ const ts=[fy,fy+1].map(Y=>{const b=((Y-4)%12+12)%12;return {Y,b,r:X.taisui(yb,b)}});
+ $('#ts').innerHTML=`<h3>生肖太歲</h3><p class="big">屬${X.SX[yb]}<small>${G[B.pillars[0].s]}${Z[yb]}年・${B.pillars[0].nayin}命</small></p>
+ ${lyb!==yb?`<p class="sub">你在春節與立春之間出生：命理以立春換年屬${X.SX[yb]}，民俗以農曆新年換年屬${X.SX[lyb]}。下方太歲依命理生肖判斷。</p>`:''}
+ ${ts.map(t=>`<div class="ts"><b>${t.Y} ${G[((t.Y-4)%10+10)%10]}${Z[t.b]}年（${X.SX[t.b]}年）</b>${t.r.length?t.r.map(x=>`<p><span class="tag">${x}</span>${TS[x]}</p>`).join(''):'<p>沒有犯太歲，整體較平穩。</p>'}</div>`).join('')}
+ <p class="sub">民俗上，犯太歲的人習慣在年初到廟裡安太歲祈求平安。</p>`;
+ renderAI();
+}
+function renderName(f){const sn=[...f.sn],gn=[...f.gn];const el=$('#xm');
+ if(!sn.length||!gn.length){el.innerHTML='<h3>姓名五格</h3><p class="sub">填寫姓與名，就能算出姓名五格。</p>';last.W=null;return}
+ const st=c=>manual[c]??X.strokeOf(c);const S=sn.map(st),N=gn.map(st);
+ const edit=`<div class="strk">${[...sn,...gn].map((c,i)=>`<label><b>${esc(c)}</b><input type="number" inputmode="numeric" min="1" max="64" data-c="${esc(c)}" value="${st(c)??''}" aria-label="${esc(c)} 的筆畫"></label>`).join('')}</div>`;
+ if([...S,...N].some(v=>!v)){el.innerHTML=`<h3>姓名五格</h3><p class="warn">有字不在筆畫資料庫裡，請填上它的康熙筆畫。</p>${edit}`;bindStrk();last.W=null;return}
+ const W=X.wuge(S,N);last.W=W;
+ const g=[['天格',W.tian,'祖先、家運'],['人格',W.ren,'主運、個性核心'],['地格',W.di,'前運、青少年期'],['外格',W.wai,'人際、外在助力'],['總格',W.zong,'後運、整體一生']];
+ const tw=X.numWx(W.tian),rw=X.numWx(W.ren),dw=X.numWx(W.di);
+ el.innerHTML=`<h3>姓名五格</h3><p class="sub">康熙筆畫（可修改後自動重算）：</p>${edit}
+ <div class="ge">${g.map(([n,v,t])=>{const j=X.ji81(v);return `<div class="${j==='凶'?'x':j==='吉'?'o':'m'}"><small>${n}</small><b>${v}</b><span class="w${X.numWx(v)}">${WX[X.numWx(v)]}・${j}</span><em>${t}</em></div>`}).join('')}</div>
+ <p>三才配置「<b class="w${tw}">${WX[tw]}</b><b class="w${rw}">${WX[rw]}</b><b class="w${dw}">${WX[dw]}</b>」：天格與人格${rel(tw,rw)||'無直接生剋'}，人格與地格${rel(rw,dw)||'無直接生剋'}。${[rel(tw,rw),rel(rw,dw)].includes('相剋')?'有相剋處，宜多留意壓力與身心平衡。':'配置順暢，助力較多。'}</p>
+ <p>人格 ${W.ren} 畫：${JIX[X.ji81(W.ren)]}；總格 ${W.zong} 畫：${JIX[X.ji81(W.zong)]}。</p>`;
+ bindStrk()}
+function bindStrk(){document.querySelectorAll('.strk input').forEach(i=>i.addEventListener('change',()=>{const v=parseInt(i.value,10);if(v>0)manual[i.dataset.c]=v;else delete manual[i.dataset.c];renderName(last.f);renderAI()}))}
+function renderAI(){const {f,R}=last;const {B,zw}=R;const me=X.GW[B.dm];const si=Math.floor(B.sunLon/30)%12;
+ const sigEl=[1,2,null,4][si%4];// 火象→火、土象→土、水象→水
+ const ms=zw?(zw.mingStars.length?zw.mingStars:zw.oppStars).map(s=>s.n):[];
+ const age=(+f.fy)-R.y;const cur=B.luck.find(l=>age>=l.age&&age<l.age+10);
+ const yb=B.pillars[0].b,fyb=((+f.fy-4)%12+12)%12,tr=X.taisui(yb,fyb);
+ const fyS=((+f.fy-4)%10+10)%10;const fyE=X.GW[fyS];const fyGood=B.fav.includes(fyE);
+ const W=last.W;
+ const lines=[];
+ lines.push(`<p><b>核心性格</b>　你是${DM[B.dm].split('：')[0]}，${DM[B.dm].split('：')[1].split('；')[0]}。${ms.length?`紫微命宮見${ms.join('、')}，${STAR[ms[0]].split('；')[0]}。`:''}太陽${X.SIGNS[si]}則${SIGN[si].replace(/。$/,'')}。${sigEl===me?`八字日主與星座同屬「${WX[me]}」的能量，東西方的描述在這點上相互呼應。`:''}</p>`);
+ lines.push(`<p><b>運勢節奏</b>　日主${B.level}，${B.strong?'適合主動出擊、把精力投向能發揮所長的地方':'適合借力合作、先厚實自己再求表現'}。${cur?`${f.fy} 年正走「${cur.gz}」大運（${cur.god}運）。`:''}流年 ${f.fy} 為${G[fyS]}${Z[fyb]}年，天干屬${WX[fyE]}，${fyGood?'正好是你的喜用五行，可把握機會推進重要計畫':'不是你的喜用五行，步調穩一點、先打基礎較有利'}${tr.length?`；同時${tr.join('、')}，${TS[tr[0]].split('，')[0]}`:''}。</p>`);
+ if(W)lines.push(`<p><b>姓名能量</b>　人格 ${W.ren}（${X.ji81(W.ren)}）、總格 ${W.zong}（${X.ji81(W.zong)}），${X.ji81(W.zong)==='凶'?'名字的總格偏弱，靠八字喜用與自身努力補強即可。':'名字對整體運勢有加分。'}</p>`);
+ lines.push(`<p><b>開運建議</b>　喜用五行可參考：${B.fav.map(i=>`${WX[i]}（${WXTIP[i]}）`).join('；')}。</p>`);
+ $('#ai').innerHTML=`<h3>AI 推演</h3><p class="sub">把八字、紫微、姓名、星座與太歲的結果交叉比對，自動整理成白話重點。</p>${lines.join('')}
+ <p class="sub">目前為依計算結果組合的規則式解讀，尚未連線 AI 模型；之後可串接 AI 讓解讀更自然、更個人化。</p>`;
+ $('#copy').hidden=false}
+$('#copy').addEventListener('click',async()=>{const t=['#rhead','#bz','#zw','#xm','#xz','#ts','#ai'].map(s=>$(s).innerText.trim()).join('\n\n');
+ try{await navigator.clipboard.writeText(t);$('#copy').textContent='已複製'}catch(e){$('#copy').textContent='無法複製，請手動選取'}
+ setTimeout(()=>$('#copy').textContent='複製文字結果',2000)});
+}
+
+</script>
+</body>
+</html>
