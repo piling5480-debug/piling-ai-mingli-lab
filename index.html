@@ -217,18 +217,18 @@ pre,.scroll{overflow-x:auto}
 .qcat{flex-wrap:wrap}.qcat label{min-width:80px;min-height:44px}
 .pray{border:1px dashed rgba(233,196,106,.5);border-radius:12px;padding:12px 16px;background:rgba(233,196,106,.06)}
 .pray small{color:#e9c46a;font-size:13px;letter-spacing:.1em}.pray p{margin:4px 0 0;font:500 17px/1.8 var(--serif)}
-.incense{display:flex;justify-content:center;gap:18px;height:120px;align-items:flex-end}
+.incense[hidden]{display:none}.incense{display:flex;justify-content:center;gap:18px;height:120px;align-items:flex-end}
 .incense i{position:relative;width:4px;height:90px;background:linear-gradient(#e8604a 0 6px,#8a5a2b 6px);border-radius:2px}
 .incense i::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#ff8a5c;box-shadow:0 0 10px 3px rgba(255,120,70,.7)}
 .incense i::after{content:"";position:absolute;left:50%;bottom:92px;width:10px;height:26px;margin-left:-5px;border-radius:50%;background:rgba(241,233,214,.25);filter:blur(3px);animation:smoke 1.6s ease-out infinite}
 .incense i:nth-child(2)::after{animation-delay:.5s}.incense i:nth-child(3)::after{animation-delay:1s}
 @keyframes smoke{0%{transform:translateY(0) scale(.6);opacity:0}30%{opacity:.8}100%{transform:translateY(-40px) translateX(8px) scale(1.4);opacity:0}}
 .beis{display:flex;justify-content:center;gap:28px;padding:20px 0 6px}
-.bei{width:120px;height:64px;transition:transform .3s}.beis.small .bei{width:88px;height:47px}
+.bw{display:flex;flex-direction:column;align-items:center;gap:4px}.bw small{font-size:13px;color:var(--mute)}.bei{width:120px;height:64px;overflow:visible}.beis.small .bei{width:88px;height:47px}
 .beis.toss .bei.l{animation:toss .9s cubic-bezier(.3,.7,.4,1)}.beis.toss .bei.r{animation:toss2 .9s cubic-bezier(.3,.7,.4,1)}
-@keyframes toss{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-110px) rotate(380deg)}100%{transform:translateY(0) rotate(720deg)}}
-@keyframes toss2{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-90px) rotate(-420deg)}100%{transform:translateY(0) rotate(-720deg)}}
-.bres{font-size:17px;margin:0;text-align:center}.bres b{font:900 20px var(--serif)}
+@keyframes toss{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-60px) rotate(380deg)}100%{transform:translateY(0) rotate(720deg)}}
+@keyframes toss2{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-50px) rotate(-420deg)}100%{transform:translateY(0) rotate(-720deg)}}
+.bres{font-size:17px;margin:0;text-align:center}.qbox>.go#q_act{justify-content:center}.bres b{font:900 20px var(--serif)}
 .bres .ok{color:#7fc79a}.bres .mid{color:#e9c46a}.bres .no{color:#f07a62}
 .draw{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:center}
 @media(max-width:560px){.draw{grid-template-columns:1fr;justify-items:center}}
@@ -985,9 +985,10 @@ const S={step:1,cat:'事業',name:'',bd:'',addr:'',q:'',sex:'m',miss:0,toss:0,nu
 const wait=ms=>new Promise(r=>setTimeout(r,QSTILL?0:ms));
 
 /* 筊杯：true＝正面（平面朝上），false＝反面（凸面朝上） */
-const bei=(up,cls='')=>`<svg class="bei ${cls}" viewBox="0 0 120 64" aria-hidden="true">${up
-  ?'<path d="M8 52Q60-8 112 52Q60 26 8 52Z" fill="#e9b27f" stroke="#7a3b22" stroke-width="2.5"/><path d="M22 47Q60 6 98 47" fill="none" stroke="#7a3b22" stroke-opacity=".35" stroke-width="1.5"/>'
-  :'<defs><linearGradient id="bg'+cls+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f07a62"/><stop offset="1" stop-color="#9c2414"/></linearGradient></defs><path d="M8 52Q60-8 112 52Q60 26 8 52Z" fill="url(#bg'+cls+')" stroke="#5c160b" stroke-width="2.5"/><path d="M30 34Q60 10 90 34" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>'}</svg>`;
+const BP='M6 52Q60-22 114 52Q60 34 6 52Z';
+const bei=(up,cls='')=>`<span class="bw"><svg class="bei ${cls}" viewBox="0 0 120 64" aria-hidden="true">${up
+  ?`<path d="${BP}" fill="#eab785" stroke="#7a3b22" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 46Q60 0 100 46" fill="none" stroke="#7a3b22" stroke-opacity=".3" stroke-width="1.5"/>`
+  :`<defs><linearGradient id="bg${cls}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f07a62"/><stop offset="1" stop-color="#8f1f10"/></linearGradient></defs><path d="${BP}" fill="url(#bg${cls})" stroke="#5c160b" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 30Q60 6 88 30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>`}</svg><small>${up?'正面（平）':'反面（凸）'}</small></span>`;
 const BEI={sheng:['聖筊','一正一反','神明同意。'],xiao:['笑筊','兩個正面','神明笑而不答，可能問題還不夠清楚。'],yin:['陰筊','兩個反面','神明暫時不同意。']};
 const throwBei=()=>{const a=rnd(2)===0,b=rnd(2)===0;return{a,b,r:a!==b?'sheng':a?'xiao':'yin'}};
 
