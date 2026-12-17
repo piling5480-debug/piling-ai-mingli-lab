@@ -463,6 +463,7 @@ footer::before{content:"";position:absolute;top:0;left:50%;width:min(1160px,92%)
     </details>
     <div class="go"><button class="cta" type="submit">排盤
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="ghost" type="button" id="clr">清除我輸入的資料</button>
       <p id="err" role="alert"></p></div>
   </form>
 </div></section>
@@ -1316,6 +1317,12 @@ function go(n){S.step=n;drawSteps();[step1,step2,step3,step4][n-1]();if(n>1)q$('
 S.step=1;drawSteps();step1();
 const f0=q$('#f');if(f0)f0.addEventListener('submit',()=>setTimeout(()=>{if(S.step===1&&!S.busy){if(!S.name)S.name='';if(!S.bd)S.bd='';step1()}},0));
 }
+
+document.getElementById('clr').addEventListener('click',()=>{
+ if(!confirm('要清除這台裝置上記住的姓名、生日、出生時間和所有設定嗎？清除後頁面會重新整理。'))return;
+ try{localStorage.removeItem('xmp');localStorage.removeItem('qianSound')}catch(e){}
+ location.replace(location.pathname);
+});
 
 </script>
 </body>
