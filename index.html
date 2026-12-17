@@ -203,6 +203,55 @@ pre,.scroll{overflow-x:auto}
 .past .era{font-size:13px;color:var(--mute)}.card .past .who{font-size:16px;margin-top:10px}
 .card .past .tie{border-top:1px dashed var(--line);padding-top:10px;margin-top:auto}.past .tie span{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 6px;margin-inline-end:6px;font-size:13px}
 .past li.now{border-color:var(--red);background:rgba(210,69,47,.08)}.past li.now>small{color:var(--red2)}
+.cta.ghost,button.ghost{background:transparent;color:var(--paper);border:1px solid rgba(241,233,214,.4);min-height:52px;padding:0 24px;border-radius:999px;font:500 16px/1 var(--sans);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.cta.ghost:hover,button.ghost:hover{border-color:var(--red2);background:rgba(210,69,47,.12)}
+.hero .cta.ghost{margin-inline-start:10px}
+#qian{background:radial-gradient(ellipse at 80% 0%,rgba(210,69,47,.16),transparent 60%)}
+.qsteps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0;margin:0 0 16px;counter-reset:s}
+.qsteps li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--mute)}
+.qsteps b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;font:900 15px var(--serif)}
+.qsteps li.on{border-color:var(--red2);color:var(--paper);background:rgba(210,69,47,.15)}.qsteps li.on b{background:var(--red);border-color:var(--red)}
+.qsteps li.ok{color:var(--jade)}
+@media(max-width:640px){.qsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qbox{display:grid;gap:16px}.qbox h3{margin:0}
+.qcat{flex-wrap:wrap}.qcat label{min-width:80px;min-height:44px}
+.pray{border:1px dashed rgba(233,196,106,.5);border-radius:12px;padding:12px 16px;background:rgba(233,196,106,.06)}
+.pray small{color:#e9c46a;font-size:13px;letter-spacing:.1em}.pray p{margin:4px 0 0;font:500 17px/1.8 var(--serif)}
+.incense{display:flex;justify-content:center;gap:18px;height:120px;align-items:flex-end}
+.incense i{position:relative;width:4px;height:90px;background:linear-gradient(#e8604a 0 6px,#8a5a2b 6px);border-radius:2px}
+.incense i::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#ff8a5c;box-shadow:0 0 10px 3px rgba(255,120,70,.7)}
+.incense i::after{content:"";position:absolute;left:50%;bottom:92px;width:10px;height:26px;margin-left:-5px;border-radius:50%;background:rgba(241,233,214,.25);filter:blur(3px);animation:smoke 1.6s ease-out infinite}
+.incense i:nth-child(2)::after{animation-delay:.5s}.incense i:nth-child(3)::after{animation-delay:1s}
+@keyframes smoke{0%{transform:translateY(0) scale(.6);opacity:0}30%{opacity:.8}100%{transform:translateY(-40px) translateX(8px) scale(1.4);opacity:0}}
+.beis{display:flex;justify-content:center;gap:28px;padding:20px 0 6px}
+.bei{width:120px;height:64px;transition:transform .3s}.beis.small .bei{width:88px;height:47px}
+.beis.toss .bei.l{animation:toss .9s cubic-bezier(.3,.7,.4,1)}.beis.toss .bei.r{animation:toss2 .9s cubic-bezier(.3,.7,.4,1)}
+@keyframes toss{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-110px) rotate(380deg)}100%{transform:translateY(0) rotate(720deg)}}
+@keyframes toss2{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-90px) rotate(-420deg)}100%{transform:translateY(0) rotate(-720deg)}}
+.bres{font-size:17px;margin:0;text-align:center}.bres b{font:900 20px var(--serif)}
+.bres .ok{color:#7fc79a}.bres .mid{color:#e9c46a}.bres .no{color:#f07a62}
+.draw{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:560px){.draw{grid-template-columns:1fr;justify-items:center}}
+.drawr{display:grid;gap:12px}.drawr .bres{text-align:start}.drawr .beis{justify-content:flex-start;padding:6px 0}
+.tong{width:160px;height:220px;overflow:visible;transform-origin:50% 95%}
+#q_tong.shake .tong{animation:shake .25s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.tong .pick{animation:pick .6s ease-out}
+@keyframes pick{from{transform:translateY(70px)}to{transform:translateY(0)}}
+.qres{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.qres{grid-template-columns:1fr}}
+.poem{margin:0;background:linear-gradient(#f6ecd2,#ead9b0);color:#2a1a10;border-radius:6px;padding:16px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 0 0 6px #f6ecd2,inset 0 0 0 7px #b3321e;display:grid;gap:10px;justify-items:center}
+.poem figcaption{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.poem figcaption b{font:900 26px var(--serif);color:#9c2414}.poem figcaption span{font:600 18px var(--serif)}
+.poem em{font-style:normal;font-size:14px;font-weight:700;color:#fff;border-radius:4px;padding:2px 8px}.poem .g上{background:#2f7d5b}.poem .g中{background:#a8781f}.poem .g下{background:#9c2414}
+.poem .lines{writing-mode:vertical-rl;display:flex;gap:10px;height:250px;margin:4px 0}
+.poem .lines p{margin:0;font:900 25px/1.15 var(--serif);letter-spacing:.12em}
+.poem small{font-size:12px;color:#6b4a2b}
+.explain h4{font:600 18px/1.4 var(--serif);margin:18px 0 6px}.explain h4:first-of-type{margin-top:8px}.explain p{margin:4px 0}
+.focus{border-inline-start:4px solid var(--red2);background:rgba(210,69,47,.12);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0}
+.focus small{color:var(--red2);font-size:13px;letter-spacing:.1em}.focus p{font-size:17px}
+.other{list-style:none;padding:0 0 12px;margin:0;display:grid;gap:6px}.other b{display:inline-block;min-width:76px;color:#e9c46a;font-weight:500}
+@media(prefers-reduced-motion:reduce){.beis.toss .bei,#q_tong.shake .tong,.tong .pick,.incense i::after{animation:none}}
 </style>
 </head>
 <body>
@@ -220,6 +269,7 @@ pre,.scroll{overflow-x:auto}
         <a class="cta" href="#start">開始排盤
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
+        <a class="cta ghost" href="#qian">廟宇抽籤</a>
         <span class="note">只需姓名與出生年月日時，馬上看到完整命盤</span>
       </div>
       <div class="dial" aria-hidden="true"><svg id="wheel" viewBox="-210 -210 420 420"></svg></div>
@@ -293,7 +343,7 @@ pre,.scroll{overflow-x:auto}
 
 <section class="band" id="result" hidden><div class="wrap">
   <div id="rhead"></div>
-  <nav class="res-nav scroll" aria-label="結果段落"><a href="#bz">八字命盤</a><a href="#zw">紫微斗數</a><a href="#xm">姓名五格</a><a href="#xz">星座血型</a><a href="#ts">生肖太歲</a><a href="#yun">四大面向</a><a href="#ln">流年宜忌</a><a href="#ai">AI 推演</a><a href="#past">前三世</a></nav>
+  <nav class="res-nav scroll" aria-label="結果段落"><a href="#bz">八字命盤</a><a href="#zw">紫微斗數</a><a href="#xm">姓名五格</a><a href="#xz">星座血型</a><a href="#ts">生肖太歲</a><a href="#yun">四大面向</a><a href="#ln">流年宜忌</a><a href="#ai">AI 推演</a><a href="#past">前三世</a><a href="#qian">廟宇抽籤</a></nav>
   <div class="card" id="bz"></div>
   <div class="card" id="zw"></div>
   <div class="card" id="xm"></div>
@@ -306,7 +356,14 @@ pre,.scroll{overflow-x:auto}
   <div class="go" style="margin-top:20px"><button class="cta" type="button" id="copy" hidden>複製文字結果</button></div>
 </div></section>
 
-<footer><div class="wrap">碧玲のAI命理研究室的排盤結果依傳統命理規則計算，解讀僅供參考與娛樂，重要決定請以自身判斷為準。節氣與農曆依天文演算法即時計算（1901–2099 年）。</div></footer>
+<section class="band" id="qian"><div class="wrap">
+  <h2>廟宇抽籤｜六十甲子媽祖靈籤</h2>
+  <p>照著台灣宮廟常見的四個步驟：參拜稟報、擲筊請示、抽籤確認、領籤解籤。不用先排盤也能抽。籤詩是傳統的六十甲子籤，白話解說由本站撰寫。</p>
+  <ol class="qsteps" id="qsteps" aria-label="抽籤步驟"></ol>
+  <div class="card qbox" id="qbox" aria-live="polite"></div>
+</div></section>
+
+<footer><div class="wrap">碧玲のAI命理研究室的排盤結果依傳統命理規則計算，解讀僅供參考與娛樂，重要決定請以自身判斷為準。節氣與農曆依天文演算法即時計算（1901–2099 年）。廟宇抽籤為民俗文化體驗，籤詩白話解說由本站撰寫，實際求籤請以廟方解說為準。</div></footer>
 
 <script>
 {
@@ -852,6 +909,247 @@ $('#copy').addEventListener('click',async()=>{const t=['#rhead','#bz','#zw','#xm
  try{await navigator.clipboard.writeText(t);$('#copy').textContent='已複製'}catch(e){$('#copy').textContent='無法複製，請手動選取'}
  setTimeout(()=>$('#copy').textContent='複製文字結果',2000)});
 }
+/* 六十甲子籤（媽祖靈籤）籤詩原文；白話、重點、各面向與典故說明為本站自行撰寫
+   格式：干支|第一句|第二句|第三句|第四句|籤意|白話|重點|事業;感情;財運;健康;學業;家宅|典故 */
+const QIAN=`甲子|日出便見風雲散|光明清淨照世間|一向前途通大道|萬事清吉保平安|上|太陽一出來，風雲自然散開，眼前的迷霧會慢慢清掉。往前走的路是通的，只要照著正道走，大小事都能平安順利。|心裡的擔憂多半會自己散去，照計畫往前走就好。|方向對了，按部就班推進就會有成果。;誤會說開就好，關係會越來越明朗。;收入平穩，正財可期，不必走偏門。;身體沒有大礙，多曬太陽、作息規律。;思路清楚，照進度讀就能順利。;家中平安，有小摩擦也很快化解。|以「日出雲散」開頭，用天亮比喻困境結束，是六十甲子籤的第一首。
+甲寅|於今此景正當時|看看欲吐百花開|若能遇得春色到|一洒清吉脫塵埃|上|現在正是好時機，就像花苞快要綻放。只要等到春天的氣息一到，煩惱就會一掃而空，整個人清爽順遂。|機會已經在醞釀，再耐心一點就會開花。|計畫快要見成效，準備好就可以出手。;好緣分正在靠近，主動一點更好。;財運漸開，旺季過後更明顯。;精神漸好，換季時多注意保暖。;努力即將開花結果，別在最後鬆懈。;家中將有喜事或好消息。|「百花開」「春色到」用春天比喻時運，提醒好事有它的季節。
+甲辰|勸君把定心莫虛|天註衣祿自有餘|和合重重常吉慶|時來終遇得明珠|上|勸你把心定下來，不要浮躁。老天自有安排，衣食不缺還有剩。家人和睦、喜事連連，時機一到，終會得到珍貴的收穫。|心定就有福，不必急著強求。|守本分做好眼前的事，好機會會自己上門。;真心相待，關係穩定和合。;衣食無虞，正財穩定，終有一筆好收穫。;心安身就安，避免想太多。;穩紮穩打，時候到了自然出成績。;家庭和樂，喜慶不斷。|「遇得明珠」比喻終會得到珍貴的人或機會，像在沙裡撿到寶。
+甲午|風恬浪靜可行舟|恰似中秋月一輪|凡事不須多憂慮|福祿自有慶家門|上|風平浪靜，正好開船出發，事情像中秋的月亮一樣圓滿。凡事不用太擔心，福氣與好運自然會照顧到你家。|時機平順，可以放心去做。|環境順利，適合推動新計畫或出差。;圓滿和諧，適合談婚論嫁。;財運平順，有福可享。;狀況穩定，保持就好。;心平氣和，發揮正常甚至更好。;闔家團圓，福氣臨門。|「中秋月一輪」取月圓人團圓的意思。
+甲申|只恐前途命有變|勸君作急可宜先|且守長江無大事|命逢太白守身邊|中|只怕前面的路會有變化，勸你把該做的事趕快先處理好。暫時守住現況、不要冒進，就不會有大事，自有吉星在旁守護。|先把事情處理好，再守住現況，不宜冒險。|有變動跡象，重要事項提早完成，暫不換跑道。;有變數，把話說清楚，別拖延。;保守理財，避開高風險投資。;小毛病早點處理，別拖著。;提早準備，臨時抱佛腳容易出狀況。;守住家中安穩，出門注意安全。|「太白」指太白金星，民間把它看作守護人的吉星。
+甲戌|風雲致雨落洋洋|天災時氣必有傷|命內此事難和合|更逢一足出外鄉|下|風雨交加、天候不好，容易受到傷害。這件事眼下很難談攏，甚至可能要離家在外奔波。|時機不利，先保護好自己，別硬碰硬。|環境不順，守住本業，避免擴張。;雙方難有共識，先冷靜，別勉強。;小心破財，借錢或幫人作保要謹慎。;注意天氣變化與外出安全。;壓力大，調整方法比硬拚有效。;家人可能分隔兩地，多聯絡關心。|「一足出外鄉」形容有人要離家遠行。
+乙丑|雲開月出正分明|不須進退問前程|婚姻皆由天註定|和合清吉萬事成|上|雲散月出，一切都清楚了，不必再猶豫該進還是該退。姻緣由天安排，雙方和合，事情都能成。|答案已經清楚，放心往前。|方向明確，照計畫走一定有成果。;正緣明朗，適合確定關係或結婚。;財路清楚，合作可成。;平安無事。;理解透徹，考試順利。;家庭和合，喜事可期。|「婚姻皆由天註定」是這首籤的重點，問姻緣的人多把它看作好籤。
+乙卯|禾稻於今結成完|此時必定兩相全|回到家中寬心坐|妻兒鼓腹樂團圓|上|稻子已經成熟可以收割，你求的事兩全其美。回到家安心坐下，一家人吃飽喝足、團圓快樂。|辛苦有收穫，可以安心享受成果。|努力有回報，可望收成或升遷。;穩定圓滿，家庭幸福。;收入有成，荷包飽滿。;身心舒坦。;付出有收穫，成績理想。;全家團圓，生活富足。|「鼓腹」是吃飽了拍肚子，古人用來形容太平富足。
+乙巳|龍虎相隨在深山|君爾何須背後看|不知此去相愛愉|他日與我卻無干|下|龍和虎一起待在深山裡，你何必一直回頭張望。現在看起來相處愉快，日後卻可能各走各的路、互不相干。|別把希望放在不穩定的人事上。|合作關係不牢靠，簽約前看清楚。;熱度可能不長久，別過度投入。;別借錢給人或替人作保。;留意情緒起伏。;靠自己最實在，別依賴別人。;家人各有想法，彼此尊重。|「龍虎相隨」比喻兩個強者相伴，但終究各有去處。
+乙未|花開結子一半枯|可惜今年汝虛度|漸漸日落西山去|勸君不用向前途|下|花開了，結出的果子卻枯了一半，可惜今年像是白白度過。太陽漸漸西下，勸你暫時不要再往前衝。|時機已過，先停一停再重新規劃。|不宜開新計畫，檢討之後再出發。;關係進展有限，別強求。;收益打折，保守為上。;體力容易下滑，多休息。;成效不如預期，換個方法。;家中的事放慢處理。|「日落西山」比喻運勢走到尾聲。
+乙酉|靈雞漸漸見分明|凡事且看子丑寅|雲開月出照天下|郎君即便見太平|中|天快亮時，雞叫聲中事情漸漸明朗。凡事要看時機，等到雲開月出，就能見到平安。|再等一下，事情會在對的時間明朗。|先觀察，時機到了再行動。;對方的心意會慢慢清楚。;小有起色，不必急。;慢慢恢復。;進度漸入佳境。;平安，等待好消息。|「子丑寅」是半夜到黎明的時辰，意思是黑夜快過去、天要亮了。
+乙亥|長江風浪漸漸靜|于今得進可安寧|必有貴人相扶持|凶事脫出見太平|上|長江的風浪漸漸平靜，現在往前走可以得到安寧。一定會有貴人扶持，壞事也能脫身，重新見到平安。|有貴人相助，可以放心往前。|困難快過去，有人提攜。;有人牽線或從中幫忙。;出現轉機，得人相助。;找到合適的醫師，漸漸好轉。;遇到好老師或同學幫忙。;家中轉危為安。|「長江風浪」常用來比喻人生的起伏。
+丙子|命內正逢羅孛關|用盡心機總未休|作福問神難得過|恰是行舟上高灘|下|命中正遇到「羅孛」凶星把關，費盡心思也停不下來。就算祈福問神也難一下子過關，像撐船逆流爬上險灘一樣吃力。|逆勢時不宜硬拚，先保存實力。|阻力大，先求穩不求快。;進展困難，別勉強。;容易花錢，避免投資。;小心過度勞累。;事倍功半，休息調整後再戰。;小心口角，以和為貴。|「羅孛」指羅睺與孛星，古代星命術把它們看作凶星。
+丙寅|財中漸漸見分明|花開花謝結子成|寬心且看月中桂|郎君即便見太平|上|財運漸漸明朗，花開花謝之後終會結果。放寬心等著，好事就會到來，見到平安。|成果正在累積，放寬心等收成。|成果看得見，穩定成長。;經過起伏後修成正果。;財運漸旺，可望有收穫。;心寬身體好。;有「月中折桂」的好兆頭。;家中漸入佳境。|「月中桂」指蟾宮折桂，古人用來比喻考取功名。
+丙辰|八十原來是太公|看看晚景遇文王|目下緊事休相問|勸君且守待運通|中|姜太公八十歲才遇到周文王，是大器晚成。眼前的急事先別追問，勸你守住本分，等時運轉好。|好運來得晚，耐心等候。|先累積實力，晚一點才有機會。;緣分來得晚，不必急。;短期難有大進帳，長期可期。;以慢慢調養為主。;長期累積才見成效。;平穩，靜待時機。|姜太公（姜子牙）在渭水邊釣魚，八十歲遇到周文王受重用，是大器晚成的代表。
+丙午|不須作福不須求|用盡心機總未休|陽世不知陰世事|官法如爐不自由|下|不必再祈福求神了，費盡心機也沒有結果。世人看不透背後的因果，一旦惹上官司法律，就像進了火爐一樣身不由己。|遠離是非與官司，守法最安全。|注意合約與法規，別碰灰色地帶。;糾纏難解，冷靜處理。;小心罰款或官司破財。;多留意長輩與家人的健康。;守規矩，別違規作弊。;家中避免財產糾紛。|「官法如爐」形容法律無情，一進官門就難以自主。
+丙申|舊恨重重未改為|家中禍患不臨身|須當謹防宜作福|龍蛇交會得和合|中|舊的怨恨一層層還沒化解，所幸家中禍患暫時沒找上門。要小心防範並多做善事，等時機轉換時就能和好。|化解舊怨，行善防禍。|處理舊糾紛，修補人際關係。;舊帳要談開，才會和好。;先守成，別擴張。;注意舊疾復發。;把舊的弱點補起來。;化解家人心結。|「龍蛇交會」指辰、巳交接，暗示時機轉換時能和好。
+丙戌|若問中間此言因|看看祿馬拱前程|求得貴人多得利|和合自有兩分明|上|若問這件事的緣由，看來祿與馬（財運與變動運）都朝著你。求得貴人相助就能多得好處，合作自然清楚分明。|找貴人合作，大有收穫。|升遷、調職或出差有利。;經介紹或在合作中認識好對象。;有利可圖，合夥帳目分明。;平安。;得到師長指點。;家中有喜，往來順利。|「祿馬」是命理用語，祿代表俸祿財運，馬代表驛馬變動。
+丁丑|富貴由命天註定|心高必然誤君期|不然且回依舊路|雲開月出自分明|中|富貴有它的定數，心氣太高反而會錯過時機。不如回到原本的路上，等雲散月出，自然就看清楚了。|降低期待，回到熟悉的路。|別好高騖遠，回到本業最穩。;別挑剔太多，舊緣可以再續。;不貪就不虧。;調整心態，別過勞。;回歸基礎。;安分守己，家中平安。|「依舊路」提醒回到原本熟悉的做法。
+丁卯|前途功名未得意|只恐命內有交加|兩家必定防損失|勸君且退莫咨嗟|下|前途和功名還不如意，只怕命中有糾纏。雙方都要提防損失，勸你暫時退一步，別唉聲嘆氣。|先退一步，避免損失。|暫不升遷或轉職，先守住位置。;雙方都有顧慮，暫緩決定。;提防損失，別借貸。;注意小傷或互相傳染的小病。;成績不理想，別灰心。;兩家往來要謹慎。|「咨嗟」是嘆氣，勸人放寬心。
+丁巳|十方佛法有靈通|大難禍患不相同|紅日當空常照耀|還有貴人到家堂|上|十方佛法神通廣大，大難禍患都能化解。紅日高照，還有貴人來到家中。|有神明與貴人庇佑，困難可以化解。|遇到困難有人解圍。;有好人出現在身邊。;逢凶化吉，財運回升。;病情有轉機。;得人指點。;貴人到家，喜氣洋洋。|「十方」是佛教用語，指四方、四隅與上下，表示佛法無所不在。
+丁未|太公家業八十成|月出光輝四海明|命內自然逢大吉|茅屋中間百事亨|上|姜太公的家業到八十歲才成就，月光照亮四海。命中自然遇到大吉，就算住在茅草屋，也百事亨通。|晚成大吉，不必比較一時。|長期耕耘終有大成。;細水長流，越久越好。;晚來財旺。;長壽之兆，持續保養。;後勁強。;簡樸之中有福氣。|同樣引用姜太公八十歲遇文王的故事，強調福報雖晚卻大。
+丁酉|欲去長江水茫茫|前途未遂運未通|如今絲綸常在手|只恐魚水不相逢|下|想去長江，卻看見水面茫茫，前途還不順、時運還沒通。雖然釣竿一直握在手上，只怕魚和水就是碰不到一起。|條件具備但時機不合，先等等。|準備好了，但時機未到。;有心卻緣分未到。;機會擦肩而過，別硬追。;以調養為主。;方法要調整。;事情暫緩。|「絲綸」是釣魚線，「魚水相逢」比喻機緣相合。
+丁亥|月出光輝四海明|前途祿位見太平|浮雲掃退終無事|可保禍患不臨身|上|月光照亮四海，前途和職位都看見平安。浮雲被掃開，終究沒事，可保禍患不上身。|障礙掃除，前途光明。|職位穩定，有升遷機會。;誤會消除，感情順利。;財運平穩向上。;平安無災。;順利。;全家平安。|「浮雲掃退」比喻小人或阻礙散去。
+戊子|總是前途心莫勞|求神問聖枉是多|但看雞犬日過後|不須作福事如何|中|前途的事不必太操心，一直求神問卜也是多餘。等過了雞日、狗日之後，不必特別祈福，事情自然會有結果。|不必過度焦慮，時間會給答案。|少操心，按部就班。;順其自然。;不必急著求財。;放鬆心情。;別過度焦慮。;平順。|「雞犬日」指酉日、戌日，暗示過幾天就有消息。
+戊寅|選出牡丹第一枝|勸君折取莫遲疑|世間若問相知處|萬事逢春正及時|上|選出最好的那朵牡丹，勸你趕快摘下，別猶豫。若問知心的人在哪裡，萬事逢春，正是時候。|好機會就在眼前，把握當下。|機會難得，立刻行動。;對的人出現了，主動表白。;好機會要把握，但量力而為。;狀況良好。;選對目標全力衝刺。;喜事臨門。|牡丹是花中之王，「第一枝」比喻最好的機會。
+戊辰|君爾寬心且自由|門庭清吉家無憂|財寶自然終吉利|凡事無傷不用求|上|你放寬心、自在就好，家裡清淨無憂。財寶自然吉利，凡事沒有損傷，不用強求。|心寬自在，好事自來。|穩定順利。;和諧，不必猜疑。;財運自然好。;無恙。;輕鬆應對。;家中清吉無憂。|「門庭清吉」形容家中平安、沒有是非。
+戊午|於今莫作此當時|虎落平陽被犬欺|世間凡事何難定|千山萬水也遲疑|下|現在不是做這件事的時候，就像老虎落到平地被狗欺負。世事難料，眼前就像隔著千山萬水，讓人遲疑。|處境不利，暫避鋒頭。|失勢時少出頭，低調等待。;處於弱勢，別委曲求全。;小心小人或被佔便宜。;注意體力。;信心受挫，先穩住。;少與人爭。|「虎落平陽被犬欺」比喻有本事的人失去優勢，被小角色欺負。
+戊申|枯木可惜未逢春|如今返在暗中藏|寬心且守風霜退|還君依舊作乾坤|中|可惜枯木還沒等到春天，現在反而藏在暗處。放寬心守著，等風霜退去，你還是能重新掌握局面。|現在蟄伏，未來翻身。|低潮期，養精蓄銳等待春天。;暫時冷淡，日後可以回溫。;先守，時機到再出手。;慢慢復原。;累積實力，之後見效。;撐過低潮就好。|「枯木逢春」比喻絕處逢生。
+戊戌|漸漸看此月中和|過後須防未得高|改變顏色前途去|凡事必定見重勞|下|現在看似漸漸平和，但之後要提防爬不上去。若是改頭換面往前衝，凡事一定很辛苦。|好景不長，別貿然改變。|不宜轉換跑道，否則勞多功少。;表面平和，要留意後續。;先賺後花，留好預備金。;小心過勞。;維持現有的方法。;守成為主。|「改變顏色」比喻改頭換面、另起爐灶。
+己丑|綠柳蒼蒼正當時|任君此去作乾坤|花果結實無殘謝|福祿自有慶家門|上|綠柳正茂盛，正是好時機，你儘管放手去做。花開結果、不會凋零，福氣自然照顧到家門。|正逢旺時，放手去做。|大展身手的好時機。;開花結果，適合婚嫁。;財源豐收。;精神飽滿。;收穫豐碩。;家中喜慶。|「作乾坤」是開創天地，形容大展抱負。
+己卯|龍虎相交在門前|此事必定兩相連|黃金忽然變成鐵|何用作福問神仙|下|龍虎在門前相爭，這件事一定兩邊牽連。黃金忽然變成鐵，再怎麼求神也沒用。|小心好事變壞事，別貪。|合作容易起爭執，提防變卦。;爭吵多，小心感情變質。;小心投資縮水。;注意突發狀況。;小心大意失分。;家中避免爭執。|「黃金變成鐵」比喻價值大幅縮水。
+己巳|欲去長江水茫茫|行船把定未遭風|戶內用心再作福|看看魚水得相逢|中|想去長江，水面茫茫，但把穩船舵，還沒遇到風浪。在家多用心、多行善，魚和水終會相逢。|謹慎前進，用心就有機會。|穩中求進，有機會成。;用心經營，終會相合。;小心理財可有收穫。;保養得宜。;持續努力。;家中多行善積福。|和第二十三籤同樣用「魚水相逢」比喻，但這首的結局較好。
+己未|危險高山行過盡|莫嫌此路有重重|若見蘭桂漸漸發|長蛇反轉變成龍|上|危險的高山已經走完了，別嫌這條路一關又一關。只要看見蘭花桂花漸漸開，長蛇也會翻身變成龍。|最難的已經過去，即將翻身。|苦盡甘來，即將升級。;撐過考驗，感情更穩。;由虧轉盈。;逐漸康復。;突破瓶頸。;漸入佳境。|「蛇變成龍」比喻平凡人翻身成大器。
+己酉|此事何須用心機|前途變怪自然知|看看此去得和合|漸漸脫出見太平|中|這件事不必太費心機，前面的變化自然會明白。往後會越來越和合，漸漸脫離困境，見到平安。|少算計，順勢而行。|別鑽牛角尖，自然會好轉。;順其自然會和合。;漸有起色。;漸漸好轉。;放輕鬆反而有效。;漸漸平安。|沒有特定典故，重點在「不必用心機」的提醒。
+己亥|福如東海壽如山|君爾何須嘆苦難|命內自然逢大吉|祈保分明自平安|上|福氣像東海一樣大，壽命像高山一樣長，你何必嘆苦。命中自然遇到大吉，祈求的事都能平安。|福壽雙全，別自尋煩惱。|順利穩定。;和樂長久。;福氣滿滿。;長壽之兆。;順利。;闔家平安。|「福如東海，壽比南山」是常見的祝壽語。
+庚子|運逢得意身顯變|君爾身中皆有益|一向前途無難事|決意之中保清吉|上|時運得意，身邊有好的變化，對你各方面都有幫助。一路往前沒有難事，下定決心就能保平安。|下定決心，一路順利。|有好的變動，可以接受。;關係升溫。;收入有幫助。;安康。;順利。;平安。|沒有特定典故，重點在「下定決心」才會順。
+庚寅|名顯有意在中央|不須祈禱心自安|看看早晚日過後|即時得意在其間|上|名聲顯揚、站在中心位置，不必祈禱，心自然安定。再過些日子，就能得意。|名聲漸起，好事不遠。|被看見、受重用。;受歡迎，有好對象。;因名聲得利。;心安體健。;名列前茅。;家中有光彩。|沒有特定典故，重點在名聲與時機。
+庚辰|意中若問神仙路|勸爾且退望高樓|寬心且守寬心坐|必然遇得貴人扶|中|若問心中嚮往的路，勸你暫時退一步，登高望遠。放寬心守著、坐著，一定會遇到貴人扶持。|退一步，等貴人。|不宜躁進，等待提攜。;別急著追，等對的人。;守財為先。;心靜為上。;多請老師幫忙。;平穩。|「望高樓」有登高望遠、靜待時機的意思。
+庚午|平生富貴成祿位|君家門戶定光輝|此中必定無損失|夫妻百歲喜相隨|上|一生富貴、有好的職位，你家門戶一定光彩。這件事不會有損失，夫妻百年相伴。|富貴圓滿，家庭美滿。|地位穩固，有升遷。;夫妻恩愛，白頭偕老。;富足沒有損失。;長壽健康。;成就高。;門庭光彩。|「百歲喜相隨」是祝福夫妻白頭偕老。
+庚申|今行到手實難推|歌歌暢飲自徘徊|雞犬相聞消息近|婚姻夙世結成雙|中|事情到了手上卻難以推動，在喝酒唱歌之間有些猶豫。不過消息已經很近，姻緣是前世就註定的。|有阻礙，但好消息近了，姻緣可期。|推動慢，先溝通。;前世姻緣，可以成雙。;消息將至，耐心等。;節制飲酒。;別拖延。;有喜訊。|「雞犬相聞」出自《老子》，形容距離很近。
+庚戌|一重江水一重山|誰知此去路又難|任他改求終不過|是非終久未得安|下|一重水接著一重山，沒想到這條路又這麼難走。就算換方法再求也過不去，是非一直難以平息。|阻礙重重，避開是非。|困難多，先處理人際是非。;波折多，冷靜處理。;不宜求財。;注意情緒壓力。;進展慢。;小心口舌是非。|「一重江水一重山」形容路途遙遠、阻礙很多。
+辛丑|一年作事急如飛|君爾寬心莫遲疑|貴人還在千里外|音信月中漸漸知|中|這一年做事急得像在飛，你要放寬心，別猶豫。貴人雖然還在千里之外，消息會在月中漸漸傳來。|別急，貴人的消息月中會來。|等待回音，月中有消息。;遠方有緣。;錢來得慢但會來。;放慢腳步。;結果月中揭曉。;遠方親友有消息。|沒有特定典故，重點在「月中」這個時間點。
+辛卯|客到前途多得利|君爾何故兩相疑|雖是中間逢進退|月出光輝得運時|中|往外走、遇到客人能多得好處，你為什麼要兩頭猜疑。雖然中途會有進退，等月亮出來，就是得運的時候。|別猜疑，起伏之後就會得運。|外地或客戶帶來好處。;別互相猜疑。;外來的財有利。;調整作息。;撐過起伏期。;平順。|沒有特定典故，重點在先起伏、後得運。
+辛巳|花開今已結成果|富貴榮華終到老|君子小人相會合|萬事清吉莫煩惱|上|花開了，已經結成果實，富貴榮華到老。不論遇到什麼人都能相處融洽，萬事清吉，不必煩惱。|成果已成，安心享福。|事業有成，人際和諧。;修成正果。;富足。;長壽。;成績理想。;和樂無憂。|沒有特定典故，重點在「已結成果」。
+辛未|功名得意與君顯|前途富貴喜安然|若遇一輪明月照|十五團圓照滿天|上|功名得意、聲名顯揚，前途富貴、喜樂安穩。若遇到明月照耀，就像十五月圓，團圓滿天。|好事圓滿，月圓時更好。|表現得意，受到肯定。;團圓美滿。;豐盈。;安然。;考運佳。;全家團圓。|「十五團圓」指農曆十五月圓的日子。
+辛酉|君爾何須問聖跡|自己心中皆有益|於今且看月中旬|凶事脫出化成吉|中|你何必一直問神蹟，自己心裡就有答案。看看這個月中旬，壞事會過去，轉成好事。|答案在心裡，中旬會轉好。|相信自己的判斷。;跟著真心走。;中旬後轉好。;漸漸好轉。;相信自己。;壞事化成好事。|沒有特定典故，重點在「答案在自己心裡」。
+辛亥|陽世作事未和同|雲遮月色正朦朧|心中意欲前途去|只恐命內運未通|下|做事的人還沒有同心，像雲遮住月亮一樣朦朧。心裡很想往前走，只怕時運還沒通。|時機未到，先別急著前進。|團隊不同心，先整合。;看不清對方心意。;不宜投資。;注意精神不濟。;方向不明，先釐清。;意見不合，多溝通。|沒有特定典故，重點在「雲遮月」的不明朗。
+壬子|言語雖多不可從|風雲靜處未行龍|暗中終得明消息|君爾何須問重重|中|別人說的話雖多，不可全聽。風雲還沒到，龍還不能飛。暗中終會得到明確的消息，你不必一再追問。|別聽信傳言，靜待消息。|冷靜判斷，別被流言影響。;別聽外人閒話。;別信小道消息。;多聽專業意見。;專心自己的進度。;家中別傳是非。|「行龍」比喻時機成熟才能飛騰。
+壬寅|佛前發誓無異心|且看前途得好音|此物原來本是鐵|也能變化得成金|上|在神佛前發誓真心不變，就能看見前途的好消息。這東西原本是鐵，也能變成金。|誠心不變，平凡也能變珍貴。|堅持初衷，必有好消息。;真心換真情。;小本也能變大利。;好轉。;努力可以翻轉成績。;家運好轉。|「鐵變成金」是點鐵成金的意思，比喻把平凡變珍貴。
+壬辰|東西南北不堪行|前途此事正可當|勸君把定莫煩惱|家門自有保安康|中|東南西北都不好走，但這件事你正好扛得起。勸你把心定住，別煩惱，家門自然平安健康。|外出不利，守住家最好。|不宜外調或擴展，守住本位。;以安定為主。;守財。;平安。;專心在家讀書。;家門安康。|沒有特定典故，重點在「守家」。
+壬午|功名事業本由天|不須掛念意懸懸|若問中間遲與速|風雲際會在眼前|上|功名事業本有定數，不必一直掛念、懸著心。若問成功快還是慢，好時機就在眼前。|時機就在眼前，放下焦慮。|好機會即將出現。;緣分已近。;近期有收穫。;放鬆就好。;考運就在眼前。;平安。|「風雲際會」比喻有才能的人遇上好時機。
+壬申|看君來問心中事|積善之家慶有餘|運亨財子雙雙至|指日喜氣溢門閭|上|看你來問心中的事，行善積德的人家福氣特別多。時運亨通，財富與孩子雙雙到來，不久就喜氣滿門。|積善有福，喜事將至。|順利，好運連連。;適合婚嫁，求子有喜。;財運亨通。;康泰。;順利。;喜氣滿門。|「積善之家，必有餘慶」出自《易經》。
+壬戌|孤燈寂寂夜沉沉|萬事清吉萬事成|若逢陰中有善果|燒得好香達神明|中|孤燈下夜深人靜，看似冷清，但萬事都會清吉成功。若是暗中做好事、誠心燒香，神明都會知道。|默默行善，誠心必有回應。|低調努力會被看見。;默默付出有回報。;平穩。;注意睡眠。;深夜苦讀有成。;平安。|「陰中有善果」指不為人知的善行。
+癸丑|須知進退總言虛|看看發暗未必全|珠玉深藏還未變|心中但得枉徒然|下|要知道進退之間的說法都不實在，看起來暗淡也未必全是如此。珍珠美玉還深藏著沒顯現，心中所想只怕是白忙一場。|別抱太高期待，先看清現實。|計畫不夠實在，別盲目投入。;承諾不太可靠。;小心空頭承諾。;多做檢查。;別只想不做。;實際為先。|「珠玉深藏」比喻好東西還沒被發現。
+癸卯|病中若得苦心勞|到底完全總未遭|去後不須回頭問|心中事務盡消磨|中|生病時雖然辛苦勞累，但到底沒有遭遇大礙。過去的事不必回頭追問，心中的煩事會漸漸消散。|辛苦過了就好，別回頭糾結。|辛苦期，放下過去才能前進。;放下舊事。;平平。;小病多休養，不舒服要就醫。;努力有回報。;煩惱漸消。|沒有特定典故，重點在「不須回頭問」。
+癸巳|勸君把定心莫虛|前途清吉得運時|到底中間無大事|又遇神仙守安居|上|勸你把心定住、別浮躁，前途清吉，正是得運的時候。到最後都沒有大事，還有神仙守護你安居。|心定運就好。|穩定順遂。;關係安穩。;財運清吉。;平安。;順利。;家宅安居。|和第三籤同樣以「把定心莫虛」開頭，強調心定。
+癸未|蛇身意欲變成龍|只恐命內運未通|久病且作寬心坐|言語雖多不可從|下|蛇想變成龍，只怕命中時運還沒通。久病的人要放寬心，旁人說的話雖多，不可全聽。|時運未通，別勉強求變。|不宜冒進轉型。;別急著改變關係。;不宜投機。;放寬心，聽專業醫師的意見。;別急於求成。;少聽閒話。|和第三十四籤「長蛇變成龍」相反，這首是還不到時候。
+癸酉|有心作福莫遲疑|求名清吉正當時|此事必能成會合|財寶自然喜相隨|上|有心行善就別猶豫，求名求利正是時候。這件事一定能成，財寶自然跟著來。|把握時機，善心有福。|正是時候，積極爭取。;能成會合，好姻緣。;財寶隨之而來。;平安。;求名清吉，考運好。;家中喜事。|沒有特定典故，重點在「莫遲疑」。
+癸亥|月出光輝本清吉|浮雲總是蔽陰色|戶內用心再作福|當官分理便有益|中|月光本來清吉，只是浮雲總會遮住光色。在家用心多行善，處事公正分明，就會有好處。|小障礙會遮光，用心行善、處事公正。|公私分明，處事公正有益。;小誤會要說清楚。;平穩，避免糊塗帳。;平安。;按部就班。;家中多行善。|第六十籤是最後一首，以「月出」呼應第一籤的「日出」。`.split('\n').map((l,i)=>{const a=l.split('|');return{n:i+1,gz:a[0],p:a.slice(1,5),g:a[5],s:a[6],k:a[7],d:a[8].split(';'),t:a[9]}});
+
+/* ---------- 廟宇抽籤 ---------- */
+{
+const q$=s=>document.querySelector(s),qesc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box=q$('#qbox'),steps=q$('#qsteps');
+const QSTILL=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CATS=['事業','感情','財運','健康','學業','家宅平安'];
+const GRADE={上:'上籤',中:'中籤',下:'下籤'};
+const GTIP={上:'籤意明朗順遂，照著心意穩穩去做。',中:'籤意吉凶參半，關鍵在時機與自己的做法。',下:'籤意偏向提醒，先避開風險、放慢腳步，不代表一定不好。'};
+const rnd=n=>{if(window.crypto&&crypto.getRandomValues){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}return Math.floor(Math.random()*n)};
+const S={step:1,cat:'事業',name:'',bd:'',addr:'',q:'',sex:'m',miss:0,toss:0,num:0,need:1,got:0,busy:false};
+const wait=ms=>new Promise(r=>setTimeout(r,QSTILL?0:ms));
+
+/* 筊杯：true＝正面（平面朝上），false＝反面（凸面朝上） */
+const bei=(up,cls='')=>`<svg class="bei ${cls}" viewBox="0 0 120 64" aria-hidden="true">${up
+  ?'<path d="M8 52Q60-8 112 52Q60 26 8 52Z" fill="#e9b27f" stroke="#7a3b22" stroke-width="2.5"/><path d="M22 47Q60 6 98 47" fill="none" stroke="#7a3b22" stroke-opacity=".35" stroke-width="1.5"/>'
+  :'<defs><linearGradient id="bg'+cls+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f07a62"/><stop offset="1" stop-color="#9c2414"/></linearGradient></defs><path d="M8 52Q60-8 112 52Q60 26 8 52Z" fill="url(#bg'+cls+')" stroke="#5c160b" stroke-width="2.5"/><path d="M30 34Q60 10 90 34" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>'}</svg>`;
+const BEI={sheng:['聖筊','一正一反','神明同意。'],xiao:['笑筊','兩個正面','神明笑而不答，可能問題還不夠清楚。'],yin:['陰筊','兩個反面','神明暫時不同意。']};
+const throwBei=()=>{const a=rnd(2)===0,b=rnd(2)===0;return{a,b,r:a!==b?'sheng':a?'xiao':'yin'}};
+
+const STEPN=['參拜稟報','擲筊請示','抽籤確認','領籤解籤'];
+function drawSteps(){steps.innerHTML=STEPN.map((t,i)=>`<li class="${i+1===S.step?'on':i+1<S.step?'ok':''}"${i+1===S.step?' aria-current="step"':''}><b>${i+1}</b>${t}</li>`).join('')}
+
+function prefill(){
+  const sn=q$('#sn'),gn=q$('#gn'),bd=q$('#bd'),sx=document.querySelector('input[name=sex]:checked');
+  if(!S.name&&sn&&gn)S.name=(sn.value+gn.value).trim();
+  if(!S.bd&&bd)S.bd=bd.value;
+  if(sx)S.sex=sx.value;
+}
+function roc(bd){if(!/^\d{4}-\d\d-\d\d$/.test(bd))return'';const[y,m,d]=bd.split('-').map(Number);return(y>1911?`民國${y-1911}年`:`${y}年`)+`${m}月${d}日`}
+function prayer(){
+  const who=(S.sex==='f'?'信女':'弟子')+(S.name?' '+S.name:'');
+  const born=roc(S.bd),addr=S.addr.trim();
+  return `${who}${born?`，${born}出生`:''}${addr?`，住在${addr}`:''}，今天誠心向媽祖稟報，想請示關於「${S.cat}」的事${S.q.trim()?`：${S.q.trim()}`:''}。懇請媽祖指點迷津，若同意賜籤，請賜一個聖筊。`;
+}
+
+/* 步驟一：參拜稟報 */
+function step1(){
+  prefill();
+  box.innerHTML=`<h3>一、參拜稟報</h3>
+  <p class="sub">點香拜拜後，在心裡默念自己的姓名、生辰、住址，清楚說出想問的一件事。下面的資料只在你的瀏覽器裡使用，不會送出。</p>
+  <div class="row">
+    <label class="f">姓名<input id="q_name" maxlength="8" value="${qesc(S.name)}" placeholder="例如：陳小明"></label>
+    <label class="f">國曆生日<input id="q_bd" type="date" min="1901-01-01" max="2099-12-31" value="${qesc(S.bd)}"></label>
+    <label class="f">住址（寫到縣市區即可）<input id="q_addr" maxlength="30" value="${qesc(S.addr)}" placeholder="例如：台中市北屯區"></label>
+  </div>
+  <div class="f" role="radiogroup" aria-label="想問的事"><span class="hint" style="font-size:14px">想問哪一方面</span>
+    <div class="seg qcat">${CATS.map(c=>`<label><input type="radio" name="qcat" value="${c}"${c===S.cat?' checked':''}>${c}</label>`).join('')}</div></div>
+  <label class="f">具體想問什麼（選填，一次只問一件事）<input id="q_q" maxlength="60" value="${qesc(S.q)}" placeholder="例如：明年轉職是否順利"></label>
+  <div class="pray"><small>稟報詞（在心中默念）</small><p id="q_pray">${qesc(prayer())}</p></div>
+  <div class="incense" id="q_inc" hidden aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="go"><button class="cta" type="button" id="q_go">上香稟報</button><p class="sub" id="q_msg" role="status"></p></div>`;
+  const sync=()=>{S.name=q$('#q_name').value.trim();S.bd=q$('#q_bd').value;S.addr=q$('#q_addr').value;S.q=q$('#q_q').value;
+    const c=document.querySelector('input[name=qcat]:checked');if(c)S.cat=c.value;q$('#q_pray').textContent=prayer()};
+  box.querySelectorAll('input').forEach(el=>el.addEventListener('input',sync));
+  box.querySelectorAll('input[name=qcat]').forEach(el=>el.addEventListener('change',sync));
+  q$('#q_go').addEventListener('click',async()=>{
+    if(S.busy)return;sync();S.busy=true;q$('#q_go').disabled=true;
+    q$('#q_inc').hidden=false;q$('#q_msg').textContent='香已點上，請在心中默念稟報詞……';
+    await wait(1800);S.busy=false;S.miss=0;S.toss=0;go(2);
+  });
+}
+
+/* 步驟二：擲筊問可否抽籤 */
+function step2(){
+  box.innerHTML=`<h3>二、擲筊請示</h3>
+  <p class="sub">雙手合十捧起筊杯，在心中問：「請問媽祖，可以為「${qesc(S.cat)}」這件事賜我一支籤嗎？」再輕輕擲下。</p>
+  <div class="beis" id="q_beis">${bei(true,'l')}${bei(false,'r')}</div>
+  <p class="bres" id="q_res" role="status">一正一反是聖筊，代表神明同意。</p>
+  <div class="go" id="q_act"><button class="cta" type="button" id="q_toss">擲筊</button></div>`;
+  q$('#q_toss').addEventListener('click',toss2);
+}
+async function animToss(){
+  const b=q$('#q_beis');b.classList.remove('toss');void b.offsetWidth;b.classList.add('toss');
+  const t=throwBei();await wait(900);b.innerHTML=bei(t.a,'l')+bei(t.b,'r');b.classList.remove('toss');return t;
+}
+async function toss2(){
+  if(S.busy)return;S.busy=true;const btn=q$('#q_toss');btn.disabled=true;q$('#q_res').textContent='筊杯落地中……';
+  const t=await animToss();S.busy=false;S.toss++;const [nm,face,mean]=BEI[t.r];
+  if(t.r==='sheng'){
+    q$('#q_res').innerHTML=`<b class="ok">${nm}</b>（${face}）：${mean}媽祖允許你抽籤。`;
+    q$('#q_act').innerHTML=`<button class="cta" type="button" id="q_next">前往抽籤</button>`;
+    q$('#q_next').addEventListener('click',()=>{S.got=0;S.num=0;go(3)});
+  }else{
+    S.miss++;
+    const tip=t.r==='xiao'?'可以把問題說得更具體，再擲一次。':'可以重新說明來意，或稍後再問。';
+    const more=S.miss>=3?'<br><span class="sub">已經連續三次沒有聖筊。傳統上會建議先休息、改天再來，或把問題想清楚再問。</span>':'';
+    q$('#q_res').innerHTML=`<b class="${t.r==='xiao'?'mid':'no'}">${nm}</b>（${face}）：${mean}${tip}${more}`;
+    btn.disabled=false;btn.textContent='再擲一次';
+    if(!q$('#q_back')){btn.insertAdjacentHTML('afterend','<button class="ghost" type="button" id="q_back">回去重新稟報</button>');q$('#q_back').addEventListener('click',()=>go(1))}
+  }
+}
+
+/* 步驟三：抽籤與確認 */
+const tong=n=>`<svg class="tong" viewBox="0 0 160 220" aria-hidden="true">
+  <g class="sticks">${[30,44,58,72,86,100,114,128].map((x,i)=>`<rect x="${x-3}" y="${18+(i*37)%26}" width="6" height="110" rx="2" fill="#e2c48f" stroke="#8a6a35"/>`).join('')}</g>
+  ${n?`<g class="pick"><rect x="74" y="2" width="12" height="120" rx="3" fill="#f3dca8" stroke="#8a6a35"/><text x="80" y="14" fill="#9c2414" font-size="13" font-weight="900" text-anchor="middle" font-family="Noto Serif TC,serif" writing-mode="tb">${n}</text></g>`:''}
+  <path d="M18 92h124v116a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10z" fill="#b3321e"/>
+  <ellipse cx="80" cy="92" rx="62" ry="12" fill="#7f1f12"/>
+  <rect x="18" y="120" width="124" height="6" fill="#e9c46a" opacity=".8"/><rect x="18" y="186" width="124" height="6" fill="#e9c46a" opacity=".8"/>
+  <text x="80" y="166" fill="#f1e9d6" font-size="30" font-weight="900" text-anchor="middle" font-family="Noto Serif TC,serif">籤</text></svg>`;
+const CN=['','一','二','三','四','五','六','七','八','九','十'];
+const cnum=n=>n<=10?CN[n]:n<20?'十'+CN[n-10]:CN[Math.floor(n/10)]+'十'+(n%10?CN[n%10]:'');
+function step3(){
+  box.innerHTML=`<h3>三、抽籤確認</h3>
+  <p class="sub">雙手搖動籤筒，直到有一支籤跳出來。抽到後要再擲筊，請示神明是不是這一支。</p>
+  <label class="f" style="max-width:320px">確認方式（各宮廟規矩不同）<select id="q_need"><option value="1"${S.need===1?' selected':''}>一個聖筊即可</option><option value="3"${S.need===3?' selected':''}>需要連續三個聖筊</option></select></label>
+  <div class="draw"><div id="q_tong">${tong(0)}</div><div class="drawr"><p class="bres" id="q_res" role="status">準備好就開始搖籤筒。</p><div class="beis small" id="q_beis" hidden>${bei(true,'l')}${bei(false,'r')}</div><div class="go" id="q_act"><button class="cta" type="button" id="q_shake">搖籤筒</button></div></div></div>`;
+  q$('#q_need').addEventListener('change',e=>{S.need=+e.target.value});
+  q$('#q_shake').addEventListener('click',shake);
+}
+async function shake(){
+  if(S.busy)return;S.busy=true;q$('#q_need').disabled=true;
+  const t=q$('#q_tong');t.innerHTML=tong(0);t.classList.add('shake');q$('#q_res').textContent='沙沙沙……籤筒搖動中';
+  q$('#q_act').innerHTML='';q$('#q_beis').hidden=true;
+  await wait(1500);t.classList.remove('shake');
+  S.num=rnd(60)+1;S.got=0;const qn=QIAN[S.num-1];
+  t.innerHTML=tong('第'+cnum(S.num)+'籤');S.busy=false;
+  q$('#q_res').innerHTML=`跳出一支籤：<b>第${cnum(S.num)}籤（${qn.gz}）</b>。請擲筊確認是不是這一支${S.need>1?`，需要連續 ${S.need} 個聖筊`:''}。`;
+  q$('#q_beis').hidden=false;q$('#q_beis').innerHTML=bei(true,'l')+bei(false,'r');
+  q$('#q_act').innerHTML='<button class="cta" type="button" id="q_conf">擲筊確認</button>';
+  q$('#q_conf').addEventListener('click',confirm3);
+}
+async function confirm3(){
+  if(S.busy)return;S.busy=true;const btn=q$('#q_conf');btn.disabled=true;
+  const t=await animToss();S.busy=false;const [nm,face]=BEI[t.r],qn=QIAN[S.num-1];
+  if(t.r==='sheng'){
+    S.got++;
+    if(S.got>=S.need){
+      q$('#q_res').innerHTML=`<b class="ok">${nm}</b>${S.need>1?`（連續第 ${S.got} 個）`:''}：就是這一支！請領取<b>第${cnum(S.num)}籤（${qn.gz}）</b>的籤詩。`;
+      q$('#q_act').innerHTML='<button class="cta" type="button" id="q_take">領取籤詩</button>';
+      q$('#q_take').addEventListener('click',()=>go(4));
+    }else{
+      q$('#q_res').innerHTML=`<b class="ok">${nm}</b>：已經 ${S.got} 個聖筊，還差 ${S.need-S.got} 個，請繼續擲筊。`;
+      btn.disabled=false;btn.textContent='繼續擲筊';
+    }
+  }else{
+    q$('#q_res').innerHTML=`<b class="${t.r==='xiao'?'mid':'no'}">${nm}</b>（${face}）：${S.got?`已經 ${S.got} 個聖筊，但沒有連續，`:''}神明表示不是這一支。請把籤放回籤筒，重新抽一支。`;
+    q$('#q_act').innerHTML='<button class="cta" type="button" id="q_shake">把籤放回，重新抽</button>';
+    q$('#q_shake').addEventListener('click',shake);
+  }
+}
+
+/* 步驟四：領籤解籤 */
+function qText(){
+  const qn=QIAN[S.num-1],ci=CATS.indexOf(S.cat);
+  return [`【廟宇抽籤】六十甲子籤 第${cnum(S.num)}籤（${qn.gz}）${GRADE[qn.g]}`,qn.p.join('，')+'。',
+    `所問：${S.cat}${S.q.trim()?`：${S.q.trim()}`:''}`,`白話：${qn.s}`,`${S.cat}：${qn.d[ci]}`,`重點提醒：${qn.k}`,`典故與意象：${qn.t}`,'（碧玲のAI命理研究室．解說僅供文化體驗與參考）'].join('\n');
+}
+function step4(){
+  const qn=QIAN[S.num-1],ci=CATS.indexOf(S.cat);
+  box.innerHTML=`<h3>四、領籤解籤</h3>
+  <div class="qres">
+    <figure class="poem" aria-label="第${cnum(S.num)}籤籤詩">
+      <figcaption><b>第${cnum(S.num)}籤</b><span>${qn.gz}</span><em class="g${qn.g}">${GRADE[qn.g]}</em></figcaption>
+      <div class="lines">${qn.p.map(l=>`<p>${l}</p>`).join('')}</div>
+      <small>六十甲子籤（媽祖靈籤）</small>
+    </figure>
+    <div class="explain">
+      <p class="sub">你問的是「${qesc(S.cat)}」${S.q.trim()?`：${qesc(S.q.trim())}`:''}</p>
+      <h4>白話解說</h4><p>${qn.s}</p>
+      <div class="focus"><small>${qesc(S.cat)}方面</small><p>${qn.d[ci]}</p></div>
+      <h4>重點提醒</h4><p>${qn.k}</p>
+      <p class="sub">${GRADE[qn.g]}：${GTIP[qn.g]}</p>
+      <h4>典故與意象</h4><p>${qn.t}</p>
+      <details><summary>其他面向怎麼看</summary><ul class="other">${CATS.map((c,i)=>i===ci?'':`<li><b>${c}</b>${qn.d[i]}</li>`).join('')}</ul></details>
+    </div>
+  </div>
+  <p class="warn">籤詩是傳統民俗文化，這裡的白話解說是本站依籤詩字面撰寫，僅供參考。真正到廟裡求籤時，請以廟方的籤解或解籤人員的說明為準；健康問題請找醫師，重大決定請自己審慎判斷。</p>
+  <div class="go"><button class="cta" type="button" id="q_copy">複製籤詩與解說</button><button class="ghost" type="button" id="q_again">重新求一支籤</button></div>`;
+  q$('#q_copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(qText());e.target.textContent='已複製'}catch(_){e.target.textContent='無法複製，請手動選取'}});
+  q$('#q_again').addEventListener('click',()=>{S.q='';go(1)});
+}
+
+function go(n){S.step=n;drawSteps();[step1,step2,step3,step4][n-1]();if(n>1)q$('#qian').scrollIntoView({behavior:QSTILL?'auto':'smooth',block:'start'})}
+S.step=1;drawSteps();step1();
+const f0=q$('#f');if(f0)f0.addEventListener('submit',()=>setTimeout(()=>{if(S.step===1&&!S.busy){if(!S.name)S.name='';if(!S.bd)S.bd='';step1()}},0));
+}
+
 </script>
 </body>
 </html>
