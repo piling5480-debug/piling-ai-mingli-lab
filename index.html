@@ -295,7 +295,7 @@ body{
 .hero{background:transparent}
 .hero::before{content:"";position:absolute;z-index:-2;width:58vmax;height:58vmax;right:-14vmax;top:-20vmax;border-radius:50%;
   background:radial-gradient(circle at 40% 40%,rgba(255,255,255,.9),rgba(190,215,234,.55) 45%,transparent 70%);filter:blur(6px)}
-.hero::after{content:"";position:absolute;z-index:-2;width:34vmax;height:34vmax;left:-10vmax;bottom:-12vmax;border-radius:50%;
+.hero::after{content:"";position:absolute;z-index:-2;width:34vmax;height:34vmax;left:-8vmax;bottom:4vmax;border-radius:50%;
   background:radial-gradient(circle,rgba(186,212,232,.5),transparent 70%)}
 #sky{opacity:.55}
 .top{padding-block:clamp(36px,6vw,84px) clamp(28px,4vw,52px)}
@@ -364,7 +364,7 @@ summary{color:var(--deep)}
 .res-nav a{color:var(--deep);background:rgba(255,255,255,.62);border:1px solid var(--edge);box-shadow:var(--shadow2);
   -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 .res-nav a:hover{background:#fff;border-color:rgba(95,147,186,.4)}
-@media(min-width:900px){.res-nav{background:rgba(245,248,251,.72);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}}
+@media(min-width:900px){.res-nav{border-radius:20px;padding-inline:10px;background:rgba(245,248,251,.72);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}}
 
 /* 主卡片（第一層） */
 .card{background:var(--glass);border:1px solid var(--edge);border-radius:26px;
