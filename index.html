@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0e1f">
 <title>碧玲のAI命理研究室｜命理排盤</title>
-<meta name="claude:search" content="命理排盤工具「碧玲のAI命理研究室」。輸入姓名、性別與國曆生日時間，即時排出八字四柱與大運、紫微斗數十二宮、姓名五格、星座血型與生肖太歲，並附整合各系統的白話解讀。深墨色星空搭配朱砂紅與轉動的命盤羅盤，手機與電腦都能用。">
+<meta name="claude:search" content="命理排盤工具「碧玲のAI命理研究室」。輸入姓名、性別與國曆生日時間，即時排出八字四柱與大運、紫微斗數十二宮、姓名五格、星座血型與生肖太歲，並附整合各系統的白話解讀。深靛夜色搭配香檳金細線、朱砂印與轉動的命盤羅盤，手機與電腦都能用。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
@@ -256,6 +257,127 @@ pre,.scroll{overflow-x:auto}
 .qopt{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}.qopt .f{flex:1 1 220px}
 .ghost.snd{min-height:44px;padding:0 18px;font-size:14px;white-space:nowrap}.ghost.snd[aria-pressed="false"]{opacity:.6}
 .explain p+p{margin-top:.6em}
+
+/* ===== 主題：墨夜鎏金（深靛夜色＋香檳金細線＋朱砂印） ===== */
+:root{
+  --ink:#0a0e1f;--ink2:#11162e;
+  --paper:#f4ead2;--mute:#b9b09d;
+  --line:rgba(216,180,106,.18);
+  --gold:#d8b46a;--gold2:#f0d89c;--gold3:#a9813e;
+  --red:#c8432c;--red2:#e0a85a;
+  --jade:#a9bdea;
+  --glass:linear-gradient(180deg,rgba(28,34,68,.66),rgba(14,18,38,.74));
+}
+html{background:#090c1b}
+body{background:
+  radial-gradient(1100px 620px at 50% -8%,rgba(216,180,106,.10),transparent 62%),
+  radial-gradient(900px 600px at 105% 28%,rgba(92,106,200,.13),transparent 70%),
+  radial-gradient(800px 560px at -8% 78%,rgba(200,67,44,.07),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d8b46a' stroke-opacity='.05'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z'/%3E%3Cpath d='M32 14L50 32L32 50L14 32Z'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='1.2' fill='%23d8b46a' fill-opacity='.12'/%3E%3C/svg%3E"),
+  linear-gradient(180deg,#0c1126 0%,#090c1b 38%,#0a0e20 100%);
+  color:var(--paper);letter-spacing:.01em}
+::selection{background:rgba(216,180,106,.35);color:#fff}
+
+/* 主視覺 */
+.hero{background:
+  radial-gradient(55% 70% at 76% 42%,rgba(216,180,106,.13),transparent 70%),
+  radial-gradient(45% 55% at 8% 100%,rgba(92,106,200,.16),transparent 70%),
+  transparent}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,rgba(9,12,27,.6));z-index:-1;pointer-events:none}
+.seal{background:linear-gradient(160deg,#d6553b,#a8301d);box-shadow:inset 0 0 0 2px rgba(244,234,210,.4),0 6px 18px -6px rgba(200,67,44,.8)}
+.brand span{color:var(--gold);letter-spacing:.18em}
+h1{background:linear-gradient(180deg,#fff7e2 0%,#f0d89c 58%,#c99a4c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;letter-spacing:.04em}
+.lead{color:#cfc5ae}.lead strong{color:var(--gold2)}
+.note{color:var(--mute)}
+.dial{filter:drop-shadow(0 0 40px rgba(216,180,106,.12))}
+
+/* 按鈕 */
+.cta{background:linear-gradient(180deg,#f3dc9e 0%,#d6ad5f 55%,#b8883f 100%);color:#1d1406;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,250,230,.7),inset 0 -1px 0 rgba(90,60,20,.35),0 12px 30px -14px rgba(216,180,106,.85)}
+.cta:hover{background:linear-gradient(180deg,#f8e6b4 0%,#e0b96c 55%,#c39249 100%)}
+.cta:focus-visible{outline-color:var(--gold2)}
+.cta svg{color:#1d1406}
+.cta.ghost,button.ghost{background:rgba(216,180,106,.04);color:var(--gold2);border:1px solid rgba(216,180,106,.5);box-shadow:none}
+.cta.ghost:hover,button.ghost:hover{border-color:var(--gold2);background:rgba(216,180,106,.12)}
+button.cta:disabled{filter:saturate(.4) brightness(.8);cursor:default}
+
+/* 六大功能 */
+.feats{border-top:1px solid var(--line)}
+.feats li:hover{background:linear-gradient(180deg,rgba(216,180,106,.07),transparent)}
+.ic{border:1px solid rgba(216,180,106,.55);color:var(--gold2);background:radial-gradient(circle,rgba(216,180,106,.14),transparent 70%)}
+.feats h3{color:var(--paper)}
+.feats li.ai .ic{border-color:rgba(169,189,234,.6);color:var(--jade);background:radial-gradient(circle,rgba(169,189,234,.14),transparent 70%)}
+
+/* 區塊與標題 */
+.band{border-top:0;position:relative}
+.band::before{content:"";position:absolute;top:0;left:50%;width:min(1160px,92%);height:1px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(216,180,106,.45) 30%,rgba(216,180,106,.45) 70%,transparent)}
+.band h2{color:var(--paper);letter-spacing:.06em}
+.band h2::after{content:"";display:block;width:120px;height:12px;margin-top:12px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12'%3E%3Cpath d='M0 6H50M70 6H120' stroke='%23d8b46a' stroke-opacity='.7'/%3E%3Cpath d='M60 1L65 6L60 11L55 6Z' fill='%23d8b46a'/%3E%3C/svg%3E") no-repeat}
+.band>.wrap>p{color:#c7bea9}
+
+/* 表單 */
+label.f{color:#c7bea9}
+input,select{background:rgba(9,12,28,.72);border:1px solid rgba(216,180,106,.26);color:var(--paper);transition:border-color .2s,box-shadow .2s}
+input:hover,select:hover{border-color:rgba(216,180,106,.45)}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,180,106,.16)}
+input:focus-visible,select:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+input::placeholder{color:rgba(185,176,157,.55)}
+input[type=checkbox]{accent-color:var(--gold)}
+select option{background:#11162e;color:var(--paper)}
+input[type=date],input[type=time]{color-scheme:dark}
+.seg{border:1px solid rgba(216,180,106,.26);background:rgba(9,12,28,.5)}
+.seg label{color:#d9cfb8;transition:background .2s,color .2s}
+.seg label+label{border-inline-start:1px solid rgba(216,180,106,.14)}
+.seg label:has(input:checked){background:linear-gradient(180deg,#efd394,#c99c50);color:#1d1406;font-weight:700}
+details{border:1px solid var(--line);background:rgba(9,12,28,.35)}
+summary{color:var(--gold2)}
+#err{color:#f19a7f}
+
+/* 結果導覽與卡片 */
+.res-nav a{color:#e6dcc4;border:1px solid rgba(216,180,106,.28);background:rgba(9,12,28,.5);transition:border-color .2s,background .2s}
+.res-nav a:hover{border-color:var(--gold);background:rgba(216,180,106,.1);color:var(--gold2)}
+@media(min-width:900px){.res-nav{background:rgba(10,14,31,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
+.card{background:var(--glass);border:1px solid rgba(216,180,106,.2);border-radius:18px;
+  box-shadow:inset 0 1px 0 rgba(255,236,190,.07),0 24px 60px -34px rgba(0,0,0,.9);position:relative}
+.card h3{color:var(--gold2);letter-spacing:.06em}
+.card h3::before{content:"";display:inline-block;width:8px;height:8px;margin:0 12px 4px 0;transform:rotate(45deg);background:var(--gold);vertical-align:middle}
+.card h4{color:#efe2c4}
+.sub{color:var(--mute)}
+.warn{color:#f1d2bd;background:rgba(200,67,44,.1);border:1px solid rgba(200,67,44,.25);border-radius:10px}
+.pil th,.pil td{border-color:var(--line)}
+.bar div{background:rgba(216,180,106,.09)}
+.luck li{border-color:var(--line);background:rgba(9,12,28,.35)}
+.luck li.on{border-color:var(--gold);background:rgba(216,180,106,.12)}
+.pc{background:rgba(9,12,28,.55);border-color:var(--line)}
+.pc.ming{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold),0 0 24px -8px rgba(216,180,106,.5)}
+.pn{color:var(--gold2)}
+.zc{border-color:rgba(216,180,106,.3)}
+.ge div,.score div,.mon li,.yj{background:rgba(9,12,28,.35)}
+.score b{color:var(--gold2)}
+.yun section{border-top-color:var(--line)}
+.yun h4 .yi{background:linear-gradient(160deg,#d6553b,#a8301d)}
+#ai{border-color:rgba(169,189,234,.35)}
+#past{border-color:rgba(169,189,234,.35);background:linear-gradient(160deg,rgba(92,106,200,.16),rgba(14,18,38,.78) 50%)}
+.past li{border-color:rgba(169,189,234,.3);background:rgba(9,12,28,.35)}
+.past li.now{border-color:var(--gold);background:rgba(216,180,106,.08)}.past li.now>small{color:var(--gold2)}
+footer{border-top:0;position:relative;color:#9d957f}
+footer::before{content:"";position:absolute;top:0;left:50%;width:min(1160px,92%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(216,180,106,.35),transparent)}
+
+/* 廟宇抽籤 */
+#qian{background:radial-gradient(ellipse 70% 50% at 85% 0%,rgba(200,67,44,.12),transparent 65%),radial-gradient(ellipse 60% 50% at 0% 100%,rgba(216,180,106,.08),transparent 70%)}
+.qsteps li{border-color:rgba(216,180,106,.2);background:rgba(9,12,28,.45);color:var(--mute)}
+.qsteps li.on{border-color:var(--gold);color:var(--paper);background:linear-gradient(180deg,rgba(216,180,106,.16),rgba(216,180,106,.04))}
+.qsteps li.on b{background:linear-gradient(180deg,#efd394,#c99c50);border-color:transparent;color:#1d1406}
+.qsteps li.ok{color:var(--gold2)}.qsteps li.ok b{border-color:rgba(216,180,106,.6)}
+.pray{border-color:rgba(216,180,106,.45);background:rgba(216,180,106,.06)}.pray small{color:var(--gold)}
+.focus{border-inline-start-color:var(--gold);background:rgba(216,180,106,.09)}
+.focus small{color:var(--gold)}
+.other b{color:var(--gold2)}
+.bres .mid{color:var(--gold2)}
+.poem{box-shadow:0 18px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(216,180,106,.4),inset 0 0 0 6px #f6ecd2,inset 0 0 0 7px #b3321e}
+.explain h4{color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -376,7 +498,7 @@ pre,.scroll{overflow-x:auto}
   const zhi='子丑寅卯辰巳午未申酉戌亥'.split('');
   const sx='鼠牛虎兔龍蛇馬羊猴雞狗豬'.split('');
   const gua=['111','110','101','100','011','010','001','000']; // 乾兌離震巽坎艮坤（1=陽爻）
-  const P='#f1e9d6',R='#d2452f',J='#6fb3a3';
+  const P='#ecd9a8',R='#c8432c',J='#a9bdea';
   const pt=(r,a)=>[(r*Math.sin(a)).toFixed(2),(-r*Math.cos(a)).toFixed(2)];
   const ring=(r,o,w,d)=>`<circle r="${r}" fill="none" stroke="${P}" stroke-opacity="${o}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
 
@@ -420,7 +542,7 @@ pre,.scroll{overflow-x:auto}
     `<text y="2" fill="${P}" font-size="28" font-weight="900" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC,serif">命</text>`;
 
   document.getElementById('wheel').innerHTML=
-    `<circle r="205" fill="${'#132226'}" fill-opacity=".55"/>`+
+    `<circle r="205" fill="${'#11162e'}" fill-opacity=".55"/>`+
     `<g class="spin">${outer}</g><g class="spin rev">${mid}</g><g class="spin slow">${bag}</g>`+
     `<g class="spin rev slow">${sky}</g>${seal}`;
 
@@ -439,7 +561,7 @@ pre,.scroll{overflow-x:auto}
     cx.clearRect(0,0,w,h);
     for(const s of st){
       const a=still?.7:.35+.65*Math.abs(Math.sin(s.p+t*s.s*.06));
-      cx.globalAlpha=a;cx.fillStyle=s.red?'#e8604a':'#f1e9d6';
+      cx.globalAlpha=a;cx.fillStyle=s.red?'#f0d89c':'#f6ecd4';
       cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();
     }
     cx.globalAlpha=1;
