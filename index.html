@@ -223,14 +223,14 @@ pre,.scroll{overflow-x:auto}
 .incense i::after{content:"";position:absolute;left:50%;bottom:92px;width:10px;height:26px;margin-left:-5px;border-radius:50%;background:rgba(241,233,214,.25);filter:blur(3px);animation:smoke 1.6s ease-out infinite}
 .incense i:nth-child(2)::after{animation-delay:.5s}.incense i:nth-child(3)::after{animation-delay:1s}
 @keyframes smoke{0%{transform:translateY(0) scale(.6);opacity:0}30%{opacity:.8}100%{transform:translateY(-40px) translateX(8px) scale(1.4);opacity:0}}
-.beis{display:flex;justify-content:center;gap:28px;padding:20px 0 6px}
+.beis[hidden]{display:none}.beis{display:flex;justify-content:center;gap:28px;padding:20px 0 6px}
 .bw{display:flex;flex-direction:column;align-items:center;gap:4px}.bw small{font-size:13px;color:var(--mute)}.bei{width:120px;height:64px;overflow:visible}.beis.small .bei{width:88px;height:47px}
 .beis.toss .bei.l{animation:toss .9s cubic-bezier(.3,.7,.4,1)}.beis.toss .bei.r{animation:toss2 .9s cubic-bezier(.3,.7,.4,1)}
 @keyframes toss{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-60px) rotate(380deg)}100%{transform:translateY(0) rotate(720deg)}}
 @keyframes toss2{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-50px) rotate(-420deg)}100%{transform:translateY(0) rotate(-720deg)}}
 .bres{font-size:17px;margin:0;text-align:center}.qbox>.go#q_act{justify-content:center}.bres b{font:900 20px var(--serif)}
 .bres .ok{color:#7fc79a}.bres .mid{color:#e9c46a}.bres .no{color:#f07a62}
-.draw{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:center}
+.draw{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:center;padding-top:48px}
 @media(max-width:560px){.draw{grid-template-columns:1fr;justify-items:center}}
 .drawr{display:grid;gap:12px}.drawr .bres{text-align:start}.drawr .beis{justify-content:flex-start;padding:6px 0}
 .tong{width:160px;height:220px;overflow:visible;transform-origin:50% 95%}
@@ -244,8 +244,8 @@ pre,.scroll{overflow-x:auto}
 .poem figcaption{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
 .poem figcaption b{font:900 26px var(--serif);color:#9c2414}.poem figcaption span{font:600 18px var(--serif)}
 .poem em{font-style:normal;font-size:14px;font-weight:700;color:#fff;border-radius:4px;padding:2px 8px}.poem .g上{background:#2f7d5b}.poem .g中{background:#a8781f}.poem .g下{background:#9c2414}
-.poem .lines{writing-mode:vertical-rl;display:flex;gap:10px;height:250px;margin:4px 0}
-.poem .lines p{margin:0;font:900 25px/1.15 var(--serif);letter-spacing:.12em}
+.poem .lines{writing-mode:vertical-rl;display:block;margin:6px 0}
+.poem .lines p{margin:0 0 0 14px;font:900 25px/1.2 var(--serif);letter-spacing:.14em}.poem .lines p:last-child{margin-left:0}
 .poem small{font-size:12px;color:#6b4a2b}
 .explain h4{font:600 18px/1.4 var(--serif);margin:18px 0 6px}.explain h4:first-of-type{margin-top:8px}.explain p{margin:4px 0}
 .focus{border-inline-start:4px solid var(--red2);background:rgba(210,69,47,.12);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0}
@@ -1068,7 +1068,7 @@ async function toss2(){
 /* 步驟三：抽籤與確認 */
 const tong=n=>`<svg class="tong" viewBox="0 0 160 220" aria-hidden="true">
   <g class="sticks">${[30,44,58,72,86,100,114,128].map((x,i)=>`<rect x="${x-3}" y="${18+(i*37)%26}" width="6" height="110" rx="2" fill="#e2c48f" stroke="#8a6a35"/>`).join('')}</g>
-  ${n?`<g class="pick"><rect x="74" y="2" width="12" height="120" rx="3" fill="#f3dca8" stroke="#8a6a35"/><text x="80" y="14" fill="#9c2414" font-size="13" font-weight="900" text-anchor="middle" font-family="Noto Serif TC,serif" writing-mode="tb">${n}</text></g>`:''}
+  ${n?`<g class="pick"><rect x="69" y="-44" width="22" height="150" rx="4" fill="#f6e2b3" stroke="#8a6a35" stroke-width="1.5"/>${[...n].map((c,i)=>`<text x="80" y="${-28+i*17}" fill="#9c2414" font-size="15" font-weight="900" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC,serif">${c}</text>`).join('')}</g>`:''}
   <path d="M18 92h124v116a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10z" fill="#b3321e"/>
   <ellipse cx="80" cy="92" rx="62" ry="12" fill="#7f1f12"/>
   <rect x="18" y="120" width="124" height="6" fill="#e9c46a" opacity=".8"/><rect x="18" y="186" width="124" height="6" fill="#e9c46a" opacity=".8"/>
