@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4f8fb">
 <title>碧玲のAI命理研究室｜命理排盤</title>
-<meta name="claude:search" content="命理排盤工具「碧玲のAI命理研究室」。輸入姓名、性別與國曆生日時間，即時排出八字四柱與大運、紫微斗數十二宮、姓名五格、星座血型與生肖太歲，並附整合各系統的白話解讀。白底冰川藍、多層磨砂玻璃卡片與轉動的命盤羅盤，手機與電腦都能用。">
+<meta name="claude:search" content="命理排盤工具「碧玲のAI命理研究室」。輸入姓名、性別與國曆生日時間，即時排出八字四柱與大運、紫微斗數十二宮、姓名五格、星座血型與生肖太歲，並附整合各系統的白話解讀，以及「財庫密碼」八大財運分析與年度財富布局。白底冰川藍、多層磨砂玻璃卡片與轉動的命盤羅盤，手機與電腦都能用。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
@@ -427,6 +427,70 @@ footer{color:#8396a8;border-top:1px solid var(--line)}
 .focus{border-inline-start-color:#7eaacb;background:rgba(214,232,245,.55)}
 .focus small{color:var(--deep)}
 .other b{color:var(--deep)}
+
+/* ===== 財庫密碼（冰川藍 × 金色點綴） ===== */
+#cai{--gold:#a9853b;--gold2:#e2c98c;scroll-margin-top:80px}
+#cai h3::before{background:linear-gradient(180deg,#f0dca8,#b8954a)}
+.ckey{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;padding:clamp(18px,3vw,28px);margin:14px 0 6px;color:#f4f8fb;
+  background:radial-gradient(120% 140% at 100% 0%,rgba(226,201,140,.3),transparent 55%),linear-gradient(140deg,#29475f 0%,#335a7b 55%,#4a7aa0 100%);
+  border:1px solid rgba(226,201,140,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 24px 40px -26px rgba(34,55,74,.6)}
+.ckey .vault{position:absolute;z-index:-1;right:-26px;top:-26px;width:190px;color:#e2c98c;opacity:.28}
+.ckey>small{letter-spacing:.24em;color:var(--gold2);font-size:12px}
+.card .ckey .kt{font:700 clamp(24px,3.4vw,34px)/1.25 var(--serif);margin:6px 0 4px;letter-spacing:.04em;
+  background:linear-gradient(120deg,#f8ebc8,#e2c98c 55%,#c9a45c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card .ckey p{color:rgba(244,248,251,.9);max-width:46em}
+.kst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.kst div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 12px;display:grid;gap:2px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.kst small{color:rgba(244,248,251,.78);letter-spacing:.06em;font-size:13px}.kst b{color:var(--gold2);font-size:17px;letter-spacing:2px;font-weight:400}
+.kst span{font-size:13px;color:rgba(244,248,251,.88)}
+@media(max-width:640px){.kst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.c8{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:18px}
+.c8 section{position:relative;min-width:0;background:var(--glass2);border:1px solid var(--edge);border-radius:20px;padding:4px clamp(14px,2.4vw,20px) 16px;box-shadow:var(--shadow2)}
+.c8 section::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.c8 section.wide{grid-column:1/-1}
+.card .c8 h4{display:flex;align-items:center;gap:10px;margin:16px 0 10px}
+.c8 h4 .no{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--serif);color:#5a4210;
+  background:radial-gradient(circle at 35% 30%,#fbf1d4,#e2c98c 55%,#b8954a);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 12px -6px rgba(140,105,40,.6)}
+.c8 h5{font:700 15px/1.4 var(--serif);color:var(--deep);margin:10px 0 6px}
+.c8 .big small{margin-inline-start:8px}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:4px 0 10px}
+.chain div{text-align:center;border-radius:12px;padding:8px 2px 6px;background:rgba(255,255,255,.55);border:1px solid var(--line);display:grid;gap:2px}
+.chain div.on{border-color:var(--gold2);background:linear-gradient(150deg,#fffaf0,rgba(244,231,196,.7))}
+.chain small{font-size:12px;color:var(--mute)}.chain b{font:700 19px var(--serif)}.chain em{font-style:normal;font-size:12px;color:var(--mute)}
+.chain i{display:block;height:4px;border-radius:2px;background:rgba(98,135,168,.15);margin:2px 8px 0;overflow:hidden}
+.chain i::after{content:"";display:block;height:100%;width:var(--v);background:linear-gradient(90deg,#8db4dc,#5f93ba)}
+.chain div.on i::after{background:linear-gradient(90deg,#e2c98c,#b8954a)}
+.split{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:12px 0 4px;background:rgba(98,135,168,.12)}.split i{display:block;height:100%}
+.zod{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:4px 0 10px}
+.zod div{text-align:center;border:1px solid var(--line);border-radius:12px;padding:6px 2px;background:rgba(255,255,255,.5);display:grid;gap:1px}
+.zod b{font:700 17px var(--serif)}.zod small{font-size:11px;color:var(--mute);line-height:1.3}
+.zod .g{border-color:rgba(98,170,130,.5)}.zod .g small{color:#3f8c66}.zod .x{border-color:rgba(200,110,90,.5)}.zod .x small{color:#c2604b}
+.zod .me{outline:2px solid var(--gold2);outline-offset:1px;background:linear-gradient(150deg,#fffaf0,rgba(244,231,196,.6))}
+@media(max-width:420px){.zod{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips span{border:1px solid rgba(184,149,74,.45);color:#7a5c1e;background:rgba(244,231,196,.45);border-radius:999px;padding:3px 12px;font-size:14px}
+.gl{list-style:none;padding:0;margin:4px 0;display:grid;gap:10px}
+.gl li{position:relative;padding-inline-start:30px;font-size:15px;line-height:1.6}
+.gl li::before{position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--serif)}
+.gl.o li::before{content:"聚";background:#e2f0e8;color:#3f8c66}.gl.x li::before{content:"漏";background:#f6e2dc;color:#c2604b}
+.gl b{color:var(--deep)}.gl small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.lk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;margin:4px 0 6px}
+.lk div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;min-width:0}
+.lk i{display:block;width:70%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#b6d1e6,#6f9fc4);margin-bottom:4px}
+.lk .on i{background:linear-gradient(180deg,#f3e2b3,#b8954a)}
+.lk b{font:700 14px var(--serif)}.lk small{font-size:11px;color:var(--mute);white-space:nowrap}.lk .pk b{color:var(--gold)}
+.belief{border-inline-start:4px solid var(--gold2);background:rgba(244,231,196,.35);border-radius:0 12px 12px 0;padding:8px 14px;font:500 17px/1.7 var(--serif)}
+.qt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.qt div{border:1px solid var(--edge);border-radius:16px;padding:10px 12px;background:rgba(255,255,255,.6);display:grid;gap:3px;align-content:start;box-shadow:var(--shadow2)}
+.qt small{color:var(--mute);font-size:12px;line-height:1.4}.qt b{font:700 18px var(--serif);color:var(--deep)}.qt span{font-size:14px;line-height:1.55}
+.qt .top{border-color:var(--gold2);background:linear-gradient(150deg,#fffaf0,rgba(244,231,196,.6))}.qt .top b{color:var(--gold)}
+@media(max-width:760px){.qt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ku{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 10px;max-width:520px}
+.ku div{border:1px dashed rgba(98,135,168,.35);border-radius:14px;padding:10px 4px;text-align:center;display:grid;gap:2px;background:rgba(255,255,255,.35);color:var(--mute)}
+.ku b{font:700 24px var(--serif)}.ku small{font-size:12px;min-height:1.4em}
+.ku .in{border-style:solid;background:rgba(255,255,255,.75);color:var(--paper)}
+.ku .cai{border:2px solid var(--gold2);background:linear-gradient(150deg,#fffaf0,rgba(244,231,196,.7));color:var(--paper)}.ku .cai small{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -445,7 +509,7 @@ footer{color:#8396a8;border-top:1px solid var(--line)}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <a class="cta ghost" href="#qian">廟宇抽籤</a>
-        <span class="note">只需姓名與出生年月日時，馬上看到完整命盤</span>
+        <span class="note">只需姓名與出生年月日時，馬上看到完整命盤與財庫密碼</span>
       </div>
       <div class="dial" aria-hidden="true"><svg id="wheel" viewBox="-210 -210 420 420"></svg></div>
     </div>
@@ -519,7 +583,7 @@ footer{color:#8396a8;border-top:1px solid var(--line)}
 
 <section class="band" id="result" hidden><div class="wrap">
   <div id="rhead"></div>
-  <nav class="res-nav scroll" aria-label="結果段落"><a href="#bz">八字命盤</a><a href="#zw">紫微斗數</a><a href="#xm">姓名五格</a><a href="#xz">星座血型</a><a href="#ts">生肖太歲</a><a href="#yun">四大面向</a><a href="#ln">流年宜忌</a><a href="#ai">AI 推演</a><a href="#past">前三世</a><a href="#qian">廟宇抽籤</a></nav>
+  <nav class="res-nav scroll" aria-label="結果段落"><a href="#bz">八字命盤</a><a href="#zw">紫微斗數</a><a href="#xm">姓名五格</a><a href="#xz">星座血型</a><a href="#ts">生肖太歲</a><a href="#yun">四大面向</a><a href="#ln">流年宜忌</a><a href="#cai">財庫密碼</a><a href="#ai">AI 推演</a><a href="#past">前三世</a><a href="#qian">廟宇抽籤</a></nav>
   <div class="card" id="bz"></div>
   <div class="card" id="zw"></div>
   <div class="card" id="xm"></div>
@@ -527,6 +591,7 @@ footer{color:#8396a8;border-top:1px solid var(--line)}
   <div class="card" id="ts"></div>
   <div class="card" id="yun"></div>
   <div class="card" id="ln"></div>
+  <div class="card" id="cai"></div>
   <div class="card" id="ai"></div>
   <div class="card" id="past"></div>
   <div class="go" style="margin-top:20px"><button class="cta" type="button" id="copy" hidden>複製文字結果</button></div>
@@ -539,7 +604,7 @@ footer{color:#8396a8;border-top:1px solid var(--line)}
   <div class="card qbox" id="qbox" aria-live="polite"></div>
 </div></section>
 
-<footer><div class="wrap">碧玲のAI命理研究室的排盤結果依傳統命理規則計算，解讀僅供參考與娛樂，重要決定請以自身判斷為準。節氣與農曆依天文演算法即時計算（1901–2099 年）。廟宇抽籤為民俗文化體驗，籤詩白話解說由本站撰寫，實際求籤請以廟方解說為準。</div></footer>
+<footer><div class="wrap">碧玲のAI命理研究室的排盤結果依傳統命理規則計算，解讀僅供參考與娛樂，重要決定請以自身判斷為準。節氣與農曆依天文演算法即時計算（1901–2099 年）。財庫密碼為命理文化探索，不構成投資或理財建議。廟宇抽籤為民俗文化體驗，籤詩白話解說由本站撰寫，實際求籤請以廟方解說為準。</div></footer>
 
 <script>
 {
@@ -893,7 +958,7 @@ function render(f,R){last={f,R};const {B,L,zw}=R;const name=f.sn+f.gn;
  ${lyb!==yb?`<p class="sub">你在春節與立春之間出生：命理以立春換年屬${X.SX[yb]}，民俗以農曆新年換年屬${X.SX[lyb]}。下方太歲依命理生肖判斷。</p>`:''}
  ${ts.map(t=>`<div class="ts"><b>${t.Y} ${G[((t.Y-4)%10+10)%10]}${Z[t.b]}年（${X.SX[t.b]}年）</b>${t.r.length?t.r.map(x=>`<p><span class="tag">${x}</span>${TS[x]}</p>`).join(''):'<p>沒有犯太歲，整體較平穩。</p>'}</div>`).join('')}
  <p class="sub">民俗上，犯太歲的人習慣在年初到廟裡安太歲祈求平安。</p>`;
- renderAI();renderYun();renderLN();renderPast();
+ renderAI();renderYun();renderLN();renderCai();renderPast();
 }
 function renderName(f){const sn=[...f.sn],gn=[...f.gn];const el=$('#xm');
  if(!sn.length||!gn.length){el.innerHTML='<h3>姓名五格</h3><p class="sub">填寫姓與名，就能算出姓名五格。</p>';last.W=null;return}
@@ -1081,7 +1146,160 @@ function renderPast(){const {f,R}=last;const {B}=R;const me=X.GW[B.dm];
  <li class="now"><small>今生</small><b>${esc((f.sn+f.gn)||'你')}</b><span class="era">日主${G[B.dm]}${WX[me]}・${B.level}</span><p>三世累積的經歷，化成了今生的個性與課題：最近一世帶來的天賦，是你現在最自然的優勢；最久遠一世留下的課題，則是這一生值得慢慢練習的地方。</p></li></ol>
  <p class="sub">前世無法用任何方法實際推算，這一區是依命盤五行生成的娛樂故事，請當作有趣的參考。</p>`}
 
-$('#copy').addEventListener('click',async()=>{const t=['#rhead','#bz','#zw','#xm','#xz','#ts','#yun','#ln','#ai','#past'].map(s=>$(s).innerText.trim()).join('\n\n');
+// ===== 財庫密碼｜八大財運分析 =====
+const KU=[7,10,4,1,4];// 財星五行的墓庫：木庫未、火庫戌、土庫辰、金庫丑、水庫辰
+const KU_NAME={4:'水土庫',10:'火庫',1:'金庫',7:'木庫'};
+const PN=['年柱','月柱','日柱','時柱'];
+const SRC=['祖業、家庭與早年環境','工作、職場與社會資源','自己經營與伴侶','副業、作品與晚年'];
+const BENQI=[...'癸己甲乙戊丙丁己庚辛戊壬'];
+const MODES={
+ art:{n:'技藝創作型',s:'靠才華與作品生財',d:'靠才華、作品、內容與口碑生財，把專業做成「看得見的作品」，收入就會跟著來。',k:['作品集與個人品牌','課程、內容或接案','把一技之長做深']},
+ post:{n:'職位薪資型',s:'收入跟著職位與專業一起成長',d:'財與官相連，收入跟著職位、頭銜與責任一起成長，適合在制度裡穩穩往上走。',k:['爭取升遷與調薪','累積專業頭銜','經營穩定的主收入']},
+ biz:{n:'經營開拓型',s:'靠主動出擊與人脈生財',d:'敢衝敢談，適合業務、經營或創業，機會來自主動出擊和人脈。',k:['開發客戶與通路','把人脈變成合作','先設停損再擴張']},
+ know:{n:'知識專業型',s:'以專業與知識換取收入',d:'以學問與專業換取收入，證照、研究、教學與顧問是你的財富槓桿。',k:['進修與證照','教學或顧問','累積專業口碑']},
+ team:{n:'資源整合型',s:'借力平台與團隊聚財',d:'機會多，但單打獨鬥較吃力；善用平台、團隊與合作分潤，比一個人硬拚更容易聚財。',k:['找好平台與團隊','合作分工、分潤','繁瑣的事交給專業']}};
+const LUCK_CAREER={財:'財運期：收入與機會增加，適合把能力變現、擴大收入來源。',食傷:'表現期：才華容易被看見，適合創作、轉型或發展副業。',官殺:'責任期：職位與壓力一起升級，適合爭取升遷、建立名聲。',印:'充電期：適合進修、考證與累積專業，為下一波財運鋪路。',比劫:'拚搏期：競爭與合作並存，適合拓展人脈，同時要守好荷包。'};
+const MIND_GOD={
+ 比劫:{t:'自主掌控型',b:'錢要握在自己手上才安心。',tip:'偶爾讓專業的人幫你一把，反而走得更遠。'},
+ 食傷:{t:'體驗創造型',b:'錢是拿來讓生活更好的。',tip:'把一部分享受的花費，換成能生出收入的技能或作品。'},
+ 財:{t:'務實累積型',b:'每一分錢都要花得值得。',tip:'在顧好數字之外，也留一筆讓自己開心的預算。'},
+ 官殺:{t:'安全保障型',b:'先有保障，才敢冒險。',tip:'保障做足之後，允許自己做一點有計畫的嘗試。'},
+ 印:{t:'價值意義型',b:'錢夠用就好，意義比較重要。',tip:'談錢不俗氣，替自己的專業好好定價。'}};
+const MIND_EL=['木的金錢性格：最甘願把錢花在「成長」上，喜歡投資自己；要留意一直學習卻遲遲沒有變現。','火的金錢性格：賺得快也花得快，花錢常跟著心情走；要留意衝動消費。','土的金錢性格：重安全感，存款數字讓你安心；要留意太保守而錯過成長的機會。','金的金錢性格：對錢有原則，喜歡清楚的規則與數字；要留意太計較而影響人情。','水的金錢性格：理財靈活、資訊靈通，錢喜歡流動；要留意分散太多、存不下來。'];
+const YEAR_MIND={比肩:'分清楚「幫忙」和「承擔」',劫財:'學會說不，守住自己的界線',食神:'享受之餘，把快樂轉成產出',傷官:'把不滿化成創新，而不是衝動花錢',偏財:'機會很多，只挑最有把握的一兩個',正財:'穩穩存、慢慢滾，相信時間的力量',七殺:'壓力大時，別用花錢來紓壓',正官:'把守規矩的優點用在理財紀律上',偏印:'少一點擔心，多一點行動',正印:'接受幫助，也替自己的價值定價'};
+const TY_PLAN={財:['把握收入成長','檢視資產配置','記帳追蹤現金流'],食傷:['把才華變成產品','經營內容或副業','學一個能賺錢的技能'],官殺:['爭取職位與調薪','考證照提升身價','先把保障做足'],印:['進修投資自己','補強理財知識','以穩健儲蓄為主'],比劫:['拓展人脈','合作前白紙黑字','控制人情開銷']};
+const TIANZHAI={紫微:'田宅宮見紫微，重視居家品味，有置產與守業的格局。',天機:'田宅宮見天機，住所或資產變動較多，適合保持彈性。',太陽:'田宅宮見太陽，家運開朗，資產適合長期持有、光明經營。',武曲:'田宅宮見武曲，財星入庫，守財能力強，越存越有。',天同:'田宅宮見天同，重視居住的舒適感，資產累積平順。',廉貞:'田宅宮見廉貞，資產宜分散，避免情緒化的大額決定。',天府:'田宅宮見天府，天生的財庫格局，善於守住積蓄。',太陰:'田宅宮見太陰，和不動產的緣分深，適合長期累積。',貪狼:'田宅宮見貪狼，喜歡布置與享受空間，要留意花在家上的支出。',巨門:'田宅宮見巨門，房產或資產容易有文書細節，簽約要細看。',天相:'田宅宮見天相，資產穩定，適合按部就班規劃。',天梁:'田宅宮見天梁，有長輩或家庭庇蔭，宜穩健守成。',七殺:'田宅宮見七殺，資產起伏較大，先求穩再求多。',破軍:'田宅宮見破軍，先破後立，資產常在變動中重組。'};
+const ZREL={六合:'與流年六合，貴人緣佳，合作與介紹容易帶來財路。',三合:'與流年三合，同頻的人多，團隊合作的收益大於單打獨鬥。',本命:'本命年，生活變動多，財務以穩為主，少做高風險的決定。',沖:'沖太歲，容易有搬家、換工作等大變動；順勢調整也可能帶來新財路，但要先備好預備金。',刑:'刑太歲，留意文書、合約與是非，簽約前細讀條款。',害:'害太歲，人際上容易有誤會，金錢往來要說清楚。',破:'破太歲，計畫容易臨時改變或多花錢，預算要多留彈性。',平:'與流年沒有明顯的沖合，整體平穩，照自己的步調經營即可。'};
+const QN=['第一季','第二季','第三季','第四季'],QM=['寅卯辰月・約國曆 2/4–5/5','巳午未月・約國曆 5/5–8/7','申酉戌月・約國曆 8/7–11/7','亥子丑月・約國曆 11/7–隔年 2/4'];
+const QACT=[['衝刺','財氣最旺的一季，適合主動爭取機會、談合作或調薪。'],['布局','適合推出新計畫、累積作品與客源，為收成鋪路。'],['守成','控制支出、檢查預備金與保障，不急著擴張。'],['沉澱','記帳整理、進修充電，把力氣留給下一個順季。']];
+const c5=v=>Math.max(1,Math.min(5,Math.round(v)));
+
+function renderCai(){const {f,R}=last;const {B,zw}=R;const P=B.pillars;const me=X.GW[B.dm];const S=godStat(B);
+ const caiE=(me+2)%5,shiE=(me+1)%5,ku=KU[caiE],chongKu=(ku+6)%12;
+ const brs=P.filter(Boolean).map(p=>p.b);const yb=P[0].b,db=P[2].b;
+ const cai=S.c['財'],bj=S.c['比劫'],shi=S.c['食傷'],gs=S.c['官殺'],yin=S.c['印'];
+ const zc=S.g['正財']||0,pc=S.g['偏財']||0;const caiFav=B.fav.includes(caiE);
+ const TY=Math.max(2027,now.getFullYear());const fs=((TY-4)%10+10)%10,fb=((TY-4)%12+12)%12;
+ const ygod=X.tenGod(B.dm,fs),bgod=X.tenGod(B.dm,G.indexOf(BENQI[fb]));
+ const stars=n=>`<b aria-label="${n} 顆星">${starTxt(n)}</b>`;
+ const zwAll=name=>{if(!zw)return [];return zw.palaces.find(p=>p.name===name).stars};
+
+ // 1 八字命盤與財源
+ const tou=[],cang=[];P.forEach((p,k)=>{if(!p)return;if(k!==2&&CAT[p.god]==='財')tou.push(k);if(CAT[p.cang[0].god]==='財')cang.push(k)});
+ const srcK=[...new Set([...tou,...cang])].sort();
+ const order=['比劫','食傷','財','官殺','印'];const mx=Math.max(...order.map(k=>S.c[k]),1);
+ const chain=`<div class="chain" aria-label="生財鏈">${order.map((k,i)=>{const e=(me+i)%5;return `<div class="${k==='財'?'on':''}"><small>${k}</small><b class="w${e}">${WX[e]}</b><i style="--v:${Math.round(S.c[k]/mx*100)}%"></i><em>${S.c[k].toFixed(1)}</em></div>`}).join('')}</div>`;
+ const s1=[`<p>日主<b class="w${me}">${G[B.dm]}${WX[me]}</b>，「我剋者為財」，你的財星是<b class="w${caiE}">${WX[caiE]}</b>，能生財的食傷是<b class="w${shiE}">${WX[shiE]}</b>。</p>`];
+ s1.push(`<p>${cai<.3?'命局裡財星幾乎不現，財不會自己找上門，而是靠專業與制度一點一滴累積。':tou.length?`財星透出在${tou.map(k=>PN[k]).join('、')}天干，財源看得見，也比較容易被你抓住。`:'財星藏在地支沒有透出，屬於「暗財」，收入常來自幕後專業或低調的累積。'}${srcK.length?`主要財源宮位：${srcK.map(k=>`${PN[k]}（${SRC[k]}）`).join('、')}。`:''}</p>`);
+ s1.push(`<p>${caiFav?`日主有力，財星${WX[caiE]}正是你的喜用五行，求財的過程比較順手，越努力越有回報。`:`日主偏弱，財星${WX[caiE]}不在喜用五行，財多反而辛苦；先壯大自己、借力合作，再求財會更穩。`}</p>`);
+
+ // 2 十二生肖與流年
+ const zrel=b=>{const t=[];if(LIUHE[b]===fb)t.push('六合');if(SANHE(fb).includes(b)&&b!==fb)t.push('三合');
+  X.taisui(b,fb).forEach(x=>t.push(x==='值太歲'?'本命':x[0]));return t};
+ const bad=t=>t.some(x=>['本命','沖','刑','害','破'].includes(x)),good=t=>t.some(x=>x==='六合'||x==='三合');
+ const zod=`<div class="zod" role="list">${[...Array(12).keys()].map(b=>{const t=zrel(b);return `<div role="listitem" class="${bad(t)?'x':good(t)?'g':''}${b===yb?' me':''}"><b>${X.SX[b]}</b><small>${t.length?t.join('・'):'平'}</small></div>`}).join('')}</div>`;
+ const mt=zrel(yb);const s2=[`<p>${TY} 是${G[fs]}${Z[fb]}年（${X.SX[fb]}年），天干${G[fs]}${WX[X.GW[fs]]}是你的${ygod}，地支${Z[fb]}本氣是你的${bgod}${CAT[ygod]==='財'||CAT[bgod]==='財'?'，財星直接到位，是有財可求的一年':''}。</p>`,
+  `<p>你屬${X.SX[yb]}：${(mt.length?mt:['平']).map(x=>ZREL[x]).join('')}</p>`];
+
+ // 3 個人賺錢模式
+ const sc={art:shi+Math.min(cai,1.5)*.6,post:gs+zc*.6+yin*.2,biz:(B.strong?bj*.8:bj*.3)+pc*.8,know:yin+gs*.3,team:B.strong?0:cai*.9+gs*.3};
+ const rk=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);const m1=MODES[rk[0]],m2=MODES[rk[1]];
+ const zp=zc+pc?Math.round(zc/(zc+pc)*100):50;
+ const s3=[`<p class="big">${m1.n}<small>次要：${m2.n}</small></p>`,`<p>${m1.d}</p>`,`<div class="chips">${m1.k.map(t=>`<span>${t}</span>`).join('')}</div>`,
+  cai>=.3?`<div class="split" aria-hidden="true"><i class="b2" style="width:${zp}%"></i><i class="b4" style="width:${100-zp}%"></i></div><p class="sub">正財（穩定收入）${zp}%・偏財（機會收入）${100-zp}%。${zp>=60?'以穩定收入為主軸，量入為出就能累積。':zp<=40?'機會型收入比重高，收入起伏較大，記得替好年存糧。':'兩種收入都有，主業穩住後再發展第二收入。'}</p>`:'',
+  `<p>和財星${WX[caiE]}相關、較順手的領域：${INDUSTRY[caiE]}。</p>`];
+
+ // 4 聚財與漏財密碼
+ const hasKu=brs.includes(ku),kuChong=hasKu&&brs.includes(chongKu);
+ const cb=zwAll('財帛');const cbLu=cb.some(s=>s.hua==='祿'||s.n==='祿存'),cbJi=cb.some(s=>s.hua==='忌');
+ const gather=[],leak=[];
+ if(hasKu)gather.push(['命帶財庫',`財星的庫「${Z[ku]}」就在命盤裡，天生有存得住錢的格局。`]);
+ if(B.strong&&cai>=.6)gather.push(['身強能擔財','機會來的時候接得住，也撐得住波動。']);
+ if(cai>=.6&&zc>=pc)gather.push(['正財為主','收入穩定，靠固定收入與紀律就能慢慢累積。']);
+ if(gs>=1&&bj>=1.5)gather.push(['官殺護財','有制度與紀律管住花錢的衝動，也擋住別人分你的財。']);
+ if(shi>=1&&cai>=.6)gather.push(['食傷生財','一技之長就是你最可靠的收入來源。']);
+ if(yin>=1.5)gather.push(['印星護身','花錢前會想清楚，個性偏保守穩健。']);
+ if(cbLu)gather.push(['紫微財帛見祿','財帛宮有化祿或祿存，賺錢的機會與福氣較多。']);
+ if(bj>=2.5&&cai<2)leak.push(['比劫奪財','容易因朋友、合夥、人情或借貸破財。','合作先寫清楚分工，借錢量力而為。']);
+ if(!B.strong&&cai>=2)leak.push(['財多身弱','想抓的機會太多，容易分散或被拖累。','一次專心一件事，重大財務決定找專業意見。']);
+ if(shi>=2.5)leak.push(['食傷旺','花在體驗、學習與享受上的錢多。','替娛樂和學習設一個每月上限。']);
+ if(cai>=.6&&pc>zc)leak.push(['偏財旺','容易被快速獲利吸引，也容易見好不收。','把高風險的部分控制在輸得起的範圍。']);
+ if(kuChong)leak.push(['財庫逢沖',`命中「${Z[ku]}」「${Z[chongKu]}」相沖，錢進得來也出得快。`,'收入一進帳就先自動轉存。']);
+ if(cai<.3)leak.push(['財星不顯','錢不會自己找上門，沒有制度就容易月光。','定期定額儲蓄，記帳看清楚錢的去向。']);
+ if(cbJi)leak.push(['紫微財帛見忌','對錢容易焦慮，或有某筆固定的大支出。','先列出必要支出，再安排存錢比例。']);
+ if(!gather.length)gather.push(['靠紀律聚財','命局沒有明顯的聚財條件，最好的財庫就是好習慣：先存再花。']);
+ if(!leak.length)leak.push(['結構平衡','命局沒有明顯的漏財缺口。','維持現在的節奏，定期檢查支出就好。']);
+ const gScore=c5(3+gather.length*.5-leak.length*.6+(cai<.3?-.5:0));
+ const s4=`<div class="two"><div><h5>聚財密碼</h5><ul class="gl o">${gather.map(([a,b])=>`<li><b>${a}</b>　${b}</li>`).join('')}</ul></div>
+  <div><h5>漏財提醒</h5><ul class="gl x">${leak.map(([a,b,c])=>`<li><b>${a}</b>　${b}${c?`<small>對策：${c}</small>`:''}</li>`).join('')}</ul></div></div>`;
+
+ // 5 大運與事業發展
+ const age=TY-R.y;
+ const lk=B.luck.map(l=>{const s=G.indexOf(l.gz[0]),b=Z.indexOf(l.gz[1]);const cat=CAT[X.tenGod(B.dm,s)];let v=2.5;
+  v+=B.fav.includes(X.GW[s])?.75:-.25;v+=B.fav.includes(X.ZW[b])?.75:-.25;
+  if(cat==='財')v+=B.strong?1:.25;if(cat==='食傷')v+=B.strong?.75:.25;if(cat==='比劫')v+=B.strong?-.5:.5;if(cat==='官殺'&&bj>=2)v+=.5;if(b===ku)v+=.5;
+  return {...l,s,b,cat,v:Math.max(1,Math.min(5,v))}});
+ const curL=lk.find(l=>age>=l.age&&age<l.age+10);const fut=lk.filter(l=>l.age+10>age);const peak=fut.length?fut.reduce((a,b)=>b.v>a.v?b:a):null;
+ const bars=`<div class="lk" aria-label="八步大運財運高低">${lk.map(l=>`<div class="${l===curL?'on':''}${l===peak?' pk':''}"><i style="height:${Math.round(12+l.v*20)}px"></i><b>${l.gz}</b><small>${l.age} 歲</small></div>`).join('')}</div>`;
+ const s5=[bars,`<p class="sub">柱子越高，該步大運的財運越旺；金色是 ${TY} 年正在走的大運${peak&&peak!==curL?'，金字是往後財運最旺的一步':''}。</p>`];
+ if(curL)s5.push(`<p>${TY} 年你約 ${age} 歲，正走「${curL.gz}」大運（${curL.god}運，${R.y+curL.age}–${R.y+curL.age+9} 年）。${LUCK_CAREER[curL.cat]}</p>`);
+ else if(age<lk[0].age)s5.push(`<p>${TY} 年你約 ${age} 歲，還沒進入第一步大運（${lk[0].age} 歲起運），現在是打底的階段。</p>`);
+ if(peak)s5.push(peak===curL?`<p>這一步正是你往後財運最旺的十年，值得全力經營。</p>`:`<p>往後財運最旺的是「${peak.gz}」大運（${peak.age} 歲起，約 ${R.y+peak.age} 年），${LUCK_CAREER[peak.cat].split('：')[1]}</p>`);
+
+ // 6 財富心理與信念
+ const md=MIND_GOD[S.top];
+ const s6=[`<p class="big">${md.t}</p>`,`<p class="belief">「${md.b}」</p>`,`<p>${MIND_EL[me]}</p>`,`<p><b>調整方向</b>　${md.tip}</p>`,`<p><b>${TY} 年的金錢功課</b>　流年天干是你的${ygod}，這一年的功課是${YEAR_MIND[ygod]}。</p>`];
+
+ // 7 2027 財富布局
+ let ys=3;ys+=B.fav.includes(X.GW[fs])?.5:-.5;const yc=CAT[ygod];if(yc==='財')ys+=1;if(ygod==='劫財')ys-=1;if(yc==='食傷')ys+=.5;if(CAT[bgod]==='財')ys+=.5;if(fb===ku)ys+=.5;if(X.taisui(yb,fb).length)ys-=.5;
+ const yScore=c5(ys);
+ const MS=((fs%5)*2+2)%10;const mon=[];for(let i=0;i<12;i++){const s=(MS+i)%10,b=(2+i)%12;let v=0;if(B.fav.includes(X.GW[s]))v++;if(B.fav.includes(X.ZW[b]))v++;
+  const g=X.tenGod(B.dm,s);if(CAT[g]==='財')v+=1;if(g==='劫財')v-=1;if(b===ku)v+=.5;if((b+6)%12===db||(b+6)%12===yb)v-=1;mon.push(v)}
+ const q=[0,1,2,3].map(i=>({i,v:mon[i*3]+mon[i*3+1]+mon[i*3+2]}));const qr=q.slice().sort((a,b)=>b.v-a.v||a.i-b.i);qr.forEach((x,r)=>x.r=r);
+ const qBest=qr[0].i;
+ const s7=[`<p class="big">${TY} 財運 ${starTxt(yScore)}</p>`,
+  `<p>${yScore>=4?'財氣偏旺的一年，適合積極布局、把握機會。':yScore<=2?'財運偏保守的一年，以守為攻、先穩住現金流。':'財運平穩的一年，穩中求進，循序擴大收入。'}${fb===ku?`流年地支${Z[fb]}正是你的財庫，有機會把錢存進庫裡。`:fb===chongKu?`流年地支${Z[fb]}沖開你的財庫${Z[ku]}，錢的流動變大，進帳與支出都可能放大。`:''}</p>`,
+  `<div class="qt">${q.map(x=>`<div class="${x.i===qBest?'top':''}"><small>${QN[x.i]}・${QM[x.i]}</small><b>${QACT[x.r][0]}</b><span>${QACT[x.r][1]}</span></div>`).join('')}</div>`,
+  `<p><b>年度關鍵字</b></p><div class="chips">${TY_PLAN[yc].map(t=>`<span>${t}</span>`).join('')}</div>`,
+  `<p class="sub">開運參考：幸運色 ${B.fav.slice(0,2).map(i=>COLOR[i]).join('；')}，有利方位 ${[...new Set(B.fav.slice(0,2).map(i=>DIR[i]))].join('、')}。</p>`];
+
+ // 8 個人財庫分析
+ const kuBox=`<div class="ku">${[4,10,1,7].map(b=>`<div class="${b===ku?'cai ':''}${brs.includes(b)?'in':''}"><b>${Z[b]}</b><small>${KU_NAME[b]}</small><small>${b===ku?'你的財庫':''}${brs.includes(b)?(b===ku?'・':'')+'命中有':''}</small></div>`).join('')}</div>`;
+ const kuPil=P.map((p,k)=>p&&p.b===ku?PN[k]:null).filter(Boolean);
+ const nextKu=[];for(let y=TY;y<TY+12;y++){const b=((y-4)%12+12)%12;if(b===ku||b===chongKu)nextKu.push(`${y}（${b===ku?'入庫':'開庫'}）`)}
+ const kuLuck=lk.filter(l=>l.b===ku&&l.age+10>age);
+ const s8=[kuBox,`<p>你的財星是${WX[caiE]}，財庫在「<b>${Z[ku]}</b>」（${KU_NAME[ku]}）。${hasKu?`命盤的${kuPil.join('、')}就有財庫，${tou.length?'財星透干又有庫，屬於「有財有庫」，':''}${kuChong?'但庫被沖開，錢流動得快，要靠制度把錢留住。':'庫門穩固，守得住積蓄，要等運勢來打開才會明顯變現。'}`:`命盤裡沒有財庫，不代表存不了錢，而是要靠後天的紀律替自己建一座庫。`}</p>`,
+  `<p><b>財庫的時機</b>　${nextKu.length?`往後 12 年中，${nextKu.join('、')} 是財庫被引動的年份。`:''}${kuLuck.length?`大運走到「${kuLuck.map(l=>l.gz).join('、')}」時（${kuLuck.map(l=>l.age+' 歲起').join('、')}），是累積資產的好時機。`:''}</p>`];
+ const tz=palace(zw,'田宅');if(tz&&tz.ms.length)s8.push(`<p><b>紫微田宅宮</b>　${tz.ms.map(s=>TIANZHAI[s.n].replace('田宅宮',tz.borrow?'田宅宮借對宮':'田宅宮')).join('')}${zwAll('田宅').some(s=>s.hua==='忌')?'田宅宮見化忌，資產與居住方面的決定要多花時間評估。':zwAll('田宅').some(s=>s.hua==='祿')?'田宅宮見化祿，置產與累積有福氣。':''}</p>`);
+ let kScore=(hasKu?3.5:2)+(tou.length?.5:0)+(B.strong?.5:0)+(!hasKu&&caiFav?.25:0)+(zwAll('田宅').some(s=>s.hua==='祿'||s.n==='祿存')?.5:0)-(zwAll('田宅').some(s=>s.hua==='忌')?.5:0);
+ kScore=c5(kScore);
+
+ // 總覽
+ const srcScore=c5(1.5+cai*.8+shi*.4+(caiFav?.5:0));
+ const kuTag=hasKu?(kuChong?'庫門常開':'有庫守財'):'待運開庫';
+ const vault=`<svg class="vault" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="currentColor" stroke-width="1.2"/><circle r="44" fill="none" stroke="currentColor" stroke-dasharray="2 4"/><circle r="22" fill="none" stroke="currentColor" stroke-width="2"/>${[0,1,2,3,4].map(i=>{const a=i/5*Math.PI*2-Math.PI/2;return `<text x="${(50*Math.cos(a)).toFixed(1)}" y="${(50*Math.sin(a)).toFixed(1)}" font-size="11" text-anchor="middle" dominant-baseline="central" fill="currentColor">${WX[i]}</text>`}).join('')}${[0,1,2,3,4,5].map(i=>{const a=i/6*Math.PI*2;return `<line x1="${(8*Math.cos(a)).toFixed(1)}" y1="${(8*Math.sin(a)).toFixed(1)}" x2="${(20*Math.cos(a)).toFixed(1)}" y2="${(20*Math.sin(a)).toFixed(1)}" stroke="currentColor" stroke-width="2"/>`}).join('')}</svg>`;
+ const sec=(n,t,body,cls='')=>`<section class="${cls}"><h4><span class="no">${n}</span>${t}</h4>${Array.isArray(body)?body.join(''):body}</section>`;
+ $('#cai').innerHTML=`<h3>財庫密碼｜${TY} 財富布局</h3><p class="sub">認識財源・發揮優勢・累積財富。依你的八字、大運、生肖與紫微財帛、田宅宮推算的八大財運分析。</p>
+ <div class="ckey">${vault}<small>你的財庫密碼</small><p class="kt">${m1.n}・${kuTag}</p>
+ <p>財星屬${WX[caiE]}，${m1.s}；財庫在${Z[ku]}（${KU_NAME[ku]}），${hasKu?'命中有庫':'命中無庫，靠紀律建庫'}。${TY} 年流年財運 ${yScore} 顆星。</p>
+ <div class="kst"><div><small>財源強度</small>${stars(srcScore)}<span>${srcScore>=4?'財源豐沛':srcScore<=2?'靠專業累積':'財源穩定'}</span></div>
+ <div><small>聚財力</small>${stars(gScore)}<span>${gScore>=4?'守得住錢':gScore<=2?'先補漏洞':'有進有出'}</span></div>
+ <div><small>${TY} 財運</small>${stars(yScore)}<span>${ygod}年</span></div>
+ <div><small>財庫</small>${stars(kScore)}<span>${kuTag}</span></div></div></div>
+ <div class="c8">
+ ${sec(1,'八字命盤與財源',[chain,...s1])}
+ ${sec(2,'十二生肖與流年',[zod,...s2])}
+ ${sec(3,'個人賺錢模式',s3)}
+ ${sec(4,'聚財與漏財密碼',s4)}
+ ${sec(5,'大運與事業發展',s5)}
+ ${sec(6,'財富心理與信念',s6)}
+ ${sec(7,`${TY} 財富布局`,s7,'wide')}
+ ${sec(8,'個人財庫分析',s8,'wide')}
+ </div>
+ ${f.nohr?'<p class="sub">時辰不詳，時柱沒有計入，財源與財庫的判斷可能少了一部分。</p>':''}
+ <p class="sub">本區依傳統八字、生肖與紫微斗數規則推算，屬命理文化探索，不是投資、理財或任何財務建議；實際的財務決定請依自身狀況判斷，必要時諮詢合格的專業人士。</p>`}
+
+$('#copy').addEventListener('click',async()=>{const t=['#rhead','#bz','#zw','#xm','#xz','#ts','#yun','#ln','#cai','#ai','#past'].map(s=>$(s).innerText.trim()).join('\n\n');
  try{await navigator.clipboard.writeText(t);$('#copy').textContent='已複製'}catch(e){$('#copy').textContent='無法複製，請手動選取'}
  setTimeout(()=>$('#copy').textContent='複製文字結果',2000)});
 }
