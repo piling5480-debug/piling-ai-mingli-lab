@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4f8fb">
 <title>碧玲のAI命理研究室｜命理排盤</title>
-<meta name="claude:search" content="命理排盤工具「碧玲のAI命理研究室」。輸入姓名、性別與國曆生日時間，即時排出八字四柱與大運、紫微斗數十二宮、姓名五格、星座血型與生肖太歲，並附整合各系統的白話解讀，以及「財庫密碼」八大財運分析與年度財富布局。白底冰川藍、多層磨砂玻璃卡片與轉動的命盤羅盤，手機與電腦都能用。">
+<meta name="claude:search" content="命理排盤工具「碧玲のAI命理研究室」。輸入姓名、性別與國曆生日時間，即時排出八字四柱與大運、紫微斗數十二宮、姓名五格、星座血型與生肖太歲，並附整合各系統的白話解讀，以及「財庫密碼」八大財運分析與年度財富布局，還有「數字易經」八星數字磁場：生日性格與流年、手機車牌門牌號碼評估、梅花易數數字起卦。白底冰川藍、多層磨砂玻璃卡片與轉動的命盤羅盤，手機與電腦都能用。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
@@ -491,6 +491,63 @@ footer{color:#8396a8;border-top:1px solid var(--line)}
 .ku b{font:700 24px var(--serif)}.ku small{font-size:12px;min-height:1.4em}
 .ku .in{border-style:solid;background:rgba(255,255,255,.75);color:var(--paper)}
 .ku .cai{border:2px solid var(--gold2);background:linear-gradient(150deg,#fffaf0,rgba(244,231,196,.7));color:var(--paper)}.ku .cai small{color:var(--gold)}
+/* ===== 數字易經（冰川藍 × 吉凶雙色） ===== */
+@media(max-width:640px){.hero .cta.ghost{margin:10px 4px 0}}
+#szyj{--good:#4f8fb5;--good2:#d7e8f3;--bad:#b0737b;--bad2:#f4e3e5;--mid:#7d8f9f;--mid2:#e9eef2}
+#szyj .sz-tabs{max-width:560px;margin:0 0 18px}
+#szyj .sz-form{background:var(--glass);border:1px solid var(--edge);border-radius:26px;padding:clamp(20px,3.4vw,32px);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shadow)}
+#szyj .sz-err{color:#a4545e;margin:0;font-size:15px}
+#szyj .sz-res h3 small{font:500 14px var(--sans);color:var(--mute);margin-inline-start:auto}
+#szyj .sz-strip{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px;font:700 26px/1 var(--serif);letter-spacing:.06em}
+#szyj .sz-strip span{min-width:34px;padding:8px 4px;text-align:center;border-radius:10px;background:rgba(255,255,255,.7);border:1px solid var(--edge);box-shadow:var(--shadow2)}
+#szyj .sz-strip span.z{color:#9aabba}
+#szyj .sz-strip i{align-self:center;color:var(--mute);font:500 14px var(--sans);padding:0 4px}
+#szyj .sz-pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:12px 0}
+#szyj .sz-pair{border-radius:16px;padding:10px 12px;display:grid;gap:2px;border:1px solid var(--edge);box-shadow:var(--shadow2);background:linear-gradient(150deg,#fff,var(--mid2))}
+#szyj .sz-pair b{font:700 22px var(--serif);letter-spacing:.08em}
+#szyj .sz-pair strong{font:700 17px var(--serif)}
+#szyj .sz-pair small{font-size:12px;color:var(--mute);line-height:1.45}
+#szyj .sz-pair.g{background:linear-gradient(150deg,#fff,var(--good2))}#szyj .sz-pair.g strong{color:var(--good)}
+#szyj .sz-pair.x{background:linear-gradient(150deg,#fff,var(--bad2))}#szyj .sz-pair.x strong{color:var(--bad)}
+#szyj .sz-pair.m strong{color:var(--mid)}
+#szyj .sz-pair .md{display:inline-block;font:500 12px var(--sans);border-radius:6px;padding:0 6px;margin-inline-start:6px;vertical-align:2px}
+#szyj .md.h{background:#e6ebef;color:#617384}#szyj .md.e{background:#f2e6c9;color:#8a6a28}
+#szyj .sz-bars{display:grid;gap:10px;margin:10px 0 4px;max-width:640px}
+#szyj .sz-bar{display:grid;grid-template-columns:4.5em 1fr 5.5em;align-items:center;gap:10px;font-size:15px}
+#szyj .sz-bar>i{height:12px;border-radius:999px;background:rgba(98,135,168,.14);overflow:hidden;position:relative}
+#szyj .sz-bar>i>u{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,#a9c9e0,#4f8fb5)}
+#szyj .sz-bar>i>u.lo{background:linear-gradient(90deg,#e2c3c7,#b0737b)}
+#szyj .sz-bar span{font-weight:600;color:var(--deep);text-align:end}
+#szyj .sz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}
+#szyj .sz-grid>div{background:var(--glass2);border:1px solid var(--edge);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow2)}
+#szyj .sz-grid h4{margin:0 0 6px}
+#szyj .sz-grid p{margin:0;font-size:15px;line-height:1.7}
+#szyj .sz-years{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:15px}
+#szyj .sz-years th{font:500 13px var(--sans);color:var(--mute);text-align:start;padding:0 10px}
+#szyj .sz-years td{background:rgba(255,255,255,.65);padding:9px 10px}
+#szyj .sz-years td:first-child{border-radius:12px 0 0 12px;font-weight:700}#szyj .sz-years td:last-child{border-radius:0 12px 12px 0}
+#szyj .sz-years tr.on td{background:linear-gradient(150deg,#fff,var(--good2))}
+#szyj .sz-hexs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+#szyj .sz-hex{background:var(--glass2);border:1px solid var(--edge);border-radius:18px;padding:12px;box-shadow:var(--shadow2);display:grid;justify-items:center;gap:6px;text-align:center}
+#szyj .sz-hex small{color:var(--mute);font-size:12px}
+#szyj .sz-hex b{font:700 18px var(--serif);color:var(--paper)}
+#szyj .sz-hex.main{border-color:#7eaacb;box-shadow:inset 0 0 0 1px #7eaacb,var(--shadow2)}
+#szyj .yao{display:grid;gap:5px;width:78px;margin:4px 0}
+#szyj .yao i{display:flex;gap:10px;height:9px}
+#szyj .yao i::before,#szyj .yao i::after{content:"";flex:1;border-radius:3px;background:#5f88a8}
+#szyj .yao i.y{gap:0}#szyj .yao i.y::after{display:none}
+#szyj .yao i.mv::before,#szyj .yao i.mv::after{background:#c59a4a}
+#szyj .sz-verdict{border-inline-start:4px solid #7eaacb;background:rgba(215,232,243,.45);border-radius:0 14px 14px 0;padding:10px 16px;font:500 17px/1.75 var(--serif);margin:12px 0}
+#szyj .sz-note{font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:14px}
+#szyj .sz-rule{margin-top:20px;background:var(--glass2);border:1px solid var(--edge);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow2)}
+#szyj .sz-rule summary{cursor:pointer;font-weight:600;color:var(--deep);min-height:32px;display:flex;align-items:center}
+#szyj .sz-rule table{border-collapse:collapse;font-size:14px;margin:10px 0;width:100%;max-width:640px}
+#szyj .sz-rule td,#szyj .sz-rule th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}
+#szyj .sz-rule p,#szyj .sz-rule li{font-size:14px;line-height:1.7}
+#szyj .sz-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+@media(max-width:640px){#szyj .sz-hexs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#szyj .sz-hex{padding:10px 4px}#szyj .yao{width:58px}#szyj .sz-hex b{font-size:15px}
+  #szyj .sz-strip{font-size:21px}#szyj .sz-strip span{min-width:28px}#szyj .sz-bar{grid-template-columns:4em 1fr 4.8em;font-size:14px}}
 </style>
 </head>
 <body>
@@ -508,6 +565,7 @@ footer{color:#8396a8;border-top:1px solid var(--line)}
         <a class="cta" href="#start">開始排盤
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
+        <a class="cta ghost" href="#szyj">數字易經</a>
         <a class="cta ghost" href="#qian">廟宇抽籤</a>
         <span class="note">只需姓名與出生年月日時，馬上看到完整命盤與財庫密碼</span>
       </div>
@@ -583,7 +641,7 @@ footer{color:#8396a8;border-top:1px solid var(--line)}
 
 <section class="band" id="result" hidden><div class="wrap">
   <div id="rhead"></div>
-  <nav class="res-nav scroll" aria-label="結果段落"><a href="#bz">八字命盤</a><a href="#zw">紫微斗數</a><a href="#xm">姓名五格</a><a href="#xz">星座血型</a><a href="#ts">生肖太歲</a><a href="#yun">四大面向</a><a href="#ln">流年宜忌</a><a href="#cai">財庫密碼</a><a href="#ai">AI 推演</a><a href="#past">前三世</a><a href="#qian">廟宇抽籤</a></nav>
+  <nav class="res-nav scroll" aria-label="結果段落"><a href="#bz">八字命盤</a><a href="#zw">紫微斗數</a><a href="#xm">姓名五格</a><a href="#xz">星座血型</a><a href="#ts">生肖太歲</a><a href="#yun">四大面向</a><a href="#ln">流年宜忌</a><a href="#cai">財庫密碼</a><a href="#ai">AI 推演</a><a href="#past">前三世</a><a href="#szyj">數字易經</a><a href="#qian">廟宇抽籤</a></nav>
   <div class="card" id="bz"></div>
   <div class="card" id="zw"></div>
   <div class="card" id="xm"></div>
@@ -597,6 +655,58 @@ footer{color:#8396a8;border-top:1px solid var(--line)}
   <div class="go" style="margin-top:20px"><button class="cta" type="button" id="copy" hidden>複製文字結果</button></div>
 </div></section>
 
+<section class="band" id="szyj"><div class="wrap">
+  <h2>數字易經｜八星數字磁場</h2>
+  <p>結合《易經》八卦、風水八星（生氣、天醫、延年、伏位、絕命、五鬼、六煞、禍害）與生命靈數的數字分析。不用先排盤也能用；輸入的數字只在你的瀏覽器裡計算，不會儲存，也不會上傳。</p>
+  <div class="seg sz-tabs" role="radiogroup" aria-label="選擇工具">
+    <label><input type="radio" name="sztab" value="bd" checked>生日分析</label>
+    <label><input type="radio" name="sztab" value="num">生活號碼</label>
+    <label><input type="radio" name="sztab" value="gua">數字起卦</label>
+  </div>
+
+  <div class="sz-pane" id="sz_bd">
+    <form class="sz-form" id="sz_bdf" novalidate>
+      <div class="row">
+        <label class="f">西元出生日期<input id="sz_bdv" type="date" autocomplete="off" min="1901-01-01" max="2099-12-31"></label>
+        <label class="f">流年（要看的年份）<input id="sz_y" type="number" min="1901" max="2100" inputmode="numeric"></label>
+      </div>
+      <div class="go"><button class="cta" type="submit">計算生日磁場</button><p class="sz-err" id="sz_bde" role="alert"></p></div>
+    </form>
+    <div class="card sz-res" id="sz_bdr" hidden aria-live="polite"></div>
+  </div>
+
+  <div class="sz-pane" id="sz_num" hidden>
+    <form class="sz-form" id="sz_numf" novalidate>
+      <div class="row">
+        <label class="f">號碼種類<select id="sz_nt">
+          <option value="phone">手機號碼</option>
+          <option value="plate">車牌號碼</option>
+          <option value="door">門牌號碼</option>
+          <option value="other">其他（幸運數字、房號等）</option>
+        </select></label>
+        <label class="f">號碼<input id="sz_nv" maxlength="20" autocomplete="off" inputmode="text" placeholder="例如：0912-345-678"></label>
+      </div>
+      <label class="chk" id="sz_letw" hidden><input type="checkbox" id="sz_let">英文字母也換成數字（A=1、B=2…Z=26）</label>
+      <p class="hint">基於隱私，這裡不分析銀行帳號、身分證字號這類個人敏感號碼，也不建議輸入。</p>
+      <div class="go"><button class="cta" type="submit">評估號碼磁場</button><p class="sz-err" id="sz_nume" role="alert"></p></div>
+    </form>
+    <div class="card sz-res" id="sz_numr" hidden aria-live="polite"></div>
+  </div>
+
+  <div class="sz-pane" id="sz_gua" hidden>
+    <form class="sz-form" id="sz_guaf" novalidate>
+      <label class="f">想問的事（選填，一次問一件）<input id="sz_gq" maxlength="40" autocomplete="off" placeholder="例如：這個月要不要換工作"></label>
+      <label class="f">當下看到的數字<input id="sz_gv" maxlength="40" autocomplete="off" inputmode="numeric" placeholder="一串數字，或用空格分開兩到三組，例如：38 527"></label>
+      <label class="chk"><input type="checkbox" id="sz_gh" checked>動爻加上當下時辰（梅花易數傳統做法）</label>
+      <div class="go"><button class="cta" type="submit">起卦</button><p class="sz-err" id="sz_guae" role="alert"></p></div>
+    </form>
+    <div class="card sz-res" id="sz_guar" hidden aria-live="polite"></div>
+  </div>
+
+  <details class="sz-rule"><summary>計算依據：八星對照表與起卦規則</summary><div id="sz_rule"></div></details>
+  <div class="go" style="margin-top:16px"><button class="ghost" type="button" id="sz_clr">清除這區的數字</button></div>
+</div></section>
+
 <section class="band" id="qian"><div class="wrap">
   <h2>廟宇抽籤｜六十甲子媽祖靈籤</h2>
   <p>照著台灣宮廟常見的四個步驟：參拜稟報、擲筊請示、抽籤確認、領籤解籤。不用先排盤也能抽。籤詩是傳統的六十甲子籤，白話解說由本站撰寫。</p>
@@ -604,7 +714,7 @@ footer{color:#8396a8;border-top:1px solid var(--line)}
   <div class="card qbox" id="qbox" aria-live="polite"></div>
 </div></section>
 
-<footer><div class="wrap">碧玲のAI命理研究室的排盤結果依傳統命理規則計算，解讀僅供參考與娛樂，重要決定請以自身判斷為準。節氣與農曆依天文演算法即時計算（1901–2099 年）。財庫密碼為命理文化探索，不構成投資或理財建議。廟宇抽籤為民俗文化體驗，籤詩白話解說由本站撰寫，實際求籤請以廟方解說為準。</div></footer>
+<footer><div class="wrap">碧玲のAI命理研究室的排盤結果依傳統命理規則計算，解讀僅供參考與娛樂，重要決定請以自身判斷為準。節氣與農曆依天文演算法即時計算（1901–2099 年）。財庫密碼為命理文化探索，不構成投資或理財建議。廟宇抽籤為民俗文化體驗，籤詩白話解說由本站撰寫，實際求籤請以廟方解說為準。數字易經為民俗數字文化，結果依頁面寫明的規則計算，不構成投資、理財或醫療建議。</div></footer>
 
 <script>
 {
@@ -1584,6 +1694,276 @@ function go(n){S.step=n;drawSteps();[step1,step2,step3,step4][n-1]();if(n>1)q$('
 S.step=1;drawSteps();step1();
 const f0=q$('#f');if(f0)f0.addEventListener('submit',()=>setTimeout(()=>{if(S.step===1&&!S.busy){if(!S.name)S.name='';if(!S.bd)S.bd='';step1()}},0));
 }
+
+/* ===== 數字易經（八星數字磁場、生命靈數、梅花易數數字起卦）===== */
+{
+const z$=s=>document.querySelector(s);
+const zesc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 八星對照表：每顆星 8 組，依序兩兩一級，能量 100%、75%、50%、25% */
+const STARS={
+ '天醫':['13','31','68','86','49','94','27','72'],
+ '生氣':['14','41','67','76','39','93','28','82'],
+ '延年':['19','91','78','87','34','43','26','62'],
+ '伏位':['11','22','33','44','66','77','88','99'],
+ '絕命':['12','21','69','96','48','84','37','73'],
+ '五鬼':['18','81','79','97','36','63','24','42'],
+ '六煞':['16','61','47','74','38','83','29','92'],
+ '禍害':['17','71','89','98','46','64','23','32']};
+const ORDER=['天醫','生氣','延年','伏位','絕命','五鬼','六煞','禍害'];
+const KIND={天醫:'g',生氣:'g',延年:'g',伏位:'m',絕命:'x',五鬼:'x',六煞:'x',禍害:'x'};
+const LV=[100,75,50,25];
+const LOOK={};for(const s of ORDER)STARS[s].forEach((p,i)=>LOOK[p]={star:s,lv:LV[i>>1]});
+
+/* 每顆星：關鍵字、性格、財運、事業、感情、健康（本站整理的常見說法）*/
+const INFO={
+ 天醫:{k:'財富・貴人・婚姻',p:'心地善良、聰明好學，願意照顧別人，也比較容易相信人。',
+  w:'正財運好，賺錢能力強，努力多半有回報。',c:'常有貴人幫忙，適合穩定經營、服務與專業型工作。',
+  l:'重感情、容易遇到好對象，婚姻運佳；要留意太好說話被人利用。',h:'整體底子不錯，過度操心時要記得休息。'},
+ 生氣:{k:'樂觀・人緣・轉機',p:'開朗隨和、不愛計較，朋友多，遇到困難也很快轉念。',
+  w:'財運隨人脈而來，常有意外機會，但不太會刻意存錢。',c:'貴人提攜、轉機多，適合團隊與需要人緣的工作。',
+  l:'人緣好、相處輕鬆；太隨和時容易少了積極經營。',h:'心情好身體就好，留意懶散、作息不規律。'},
+ 延年:{k:'能力・責任・領導',p:'有責任心、做事可靠，習慣扛起責任，個性比較強勢。',
+  w:'靠專業與實力賺錢，收入穩定成長。',c:'事業心強、有領導能力，適合主管、專業或自己當家。',
+  l:'習慣當照顧者，有時太有主見，要多聽另一半的想法。',h:'容易操勞，肩頸、筋骨要多保養。'},
+ 伏位:{k:'等待・蓄勢・穩定',p:'沉穩保守、耐性好，喜歡想清楚再行動，有時會猶豫。',
+  w:'財運平穩，適合長期累積，不宜衝動投資。',c:'適合守成與按部就班的工作，機會來時要敢踏出去。',
+  l:'感情被動、慢熱，但一旦認定就很專一。',h:'想太多容易累，留意精神壓力與睡眠。'},
+ 絕命:{k:'衝勁・魄力・極端',p:'敢衝敢拚、反應快，個性直，情緒也來得快。',
+  w:'財運大起大落，敢投資也容易破財，要設好停損。',c:'有魄力、適合創業與開拓，但要避免一時衝動做決定。',
+  l:'愛恨分明，吵架容易話說太重，要學會降溫。',h:'容易熬夜透支，留意肝膽、腎與意外，作息要規律。'},
+ 五鬼:{k:'才華・變動・鬼點子',p:'聰明、點子多、學東西快，心思細，比較沒有安全感。',
+  w:'偏財與變動收入多，來得快也去得快，要有儲蓄計畫。',c:'適合創意、企劃、技術與變化快的工作，容易換跑道。',
+  l:'容易多疑、想太多，坦白溝通比猜測好。',h:'思慮過度，留意失眠、心血管與神經緊繃。'},
+ 六煞:{k:'人緣・桃花・情緒',p:'細膩體貼、有美感，很在意別人的感受，情緒起伏較大。',
+  w:'財運跟人際有關，容易為了人情或感情花錢。',c:'適合服務、美業、設計與需要溝通協調的工作。',
+  l:'桃花多，也容易有感情糾葛，界線要清楚。',h:'情緒影響身體，留意腸胃、皮膚與內分泌。'},
+ 禍害:{k:'口才・口舌・辯才',p:'能言善道、反應快，愛講道理，有時說話太直。',
+  w:'可以靠說話賺錢，但也容易因口舌是非損財。',c:'適合業務、教學、主持等用嘴巴的工作。',
+  l:'小吵不斷，多一點溫柔的說法就能少很多摩擦。',h:'留意呼吸道、口腔與小病痛，少熬夜。'}};
+
+/* 四大面向權重：財運、事業、感情、健康（吉 +、凶 −）*/
+const WT={天醫:[2,1,2,1],生氣:[1,1,1,1],延年:[1,2,0,1],伏位:[0,0,0,0],絕命:[-1,0,-1,-2],五鬼:[-1,0,-2,-1],六煞:[-1,-1,-1,-1],禍害:[-1,-1,-1,-1]};
+const AREA=['財運','事業','感情','健康'];
+
+/* 拆出相鄰兩碼：0 與 5 不單獨成星，夾在中間時 0 為「隱」、5 為「顯」 */
+function pairs(ds){
+ const core=[];for(let i=0;i<ds.length;i++)if(ds[i]!=='0'&&ds[i]!=='5')core.push(i);
+ const out=[];
+ for(let k=0;k+1<core.length;k++){
+  const p=core[k],q=core[k+1],mid=ds.slice(p+1,q);
+  const key=ds[p]+ds[q],L=LOOK[key];
+  out.push({a:p,b:q,key,raw:ds.slice(p,q+1),star:L.star,lv:L.lv,hide:mid.includes('0'),show:!mid.includes('0')&&mid.includes('5')});
+ }
+ return out;
+}
+function tail(ds){const m=ds.match(/[05]+$/);if(!m||m[0].length===ds.length)return '';
+ return m[0].includes('0')?'結尾是 0：整串號碼的力量比較內斂，成果不容易被看見，需要多主動表現。':'結尾是 5：最後一組磁場被放大，好壞都會更明顯。'}
+function mult(p){return (p.hide?0.5:p.show?1.5:1)*(0.55+0.45*p.lv/100)}
+function score(ps,wf){
+ const s=[0,0,0,0];let tw=0;
+ ps.forEach((p,i)=>{const w=mult(p)*(wf?wf(p,i):1);tw+=w;WT[p.star].forEach((v,j)=>s[j]+=v*w)});
+ return s.map(v=>tw?Math.max(5,Math.min(95,Math.round(50+v/tw*25))):50);
+}
+const lab=v=>v>=70?'旺':v>=56?'平順':v>=42?'起伏':'需留意';
+function count(ps){const c={};ps.forEach(p=>c[p.star]=(c[p.star]||0)+mult(p));return ORDER.filter(s=>c[s]).sort((a,b)=>c[b]-c[a]).map(s=>[s,c[s]])}
+const nCnt=ps=>{const c={};ps.forEach(p=>c[p.star]=(c[p.star]||0)+1);return c};
+
+const pairHtml=(p,label)=>`<div class="sz-pair ${KIND[p.star]}"><b>${p.raw}</b><strong>${p.star}${p.hide?'<span class="md h">隱</span>':p.show?'<span class="md e">顯</span>':''}</strong><small>${label?label+'・':''}能量 ${p.lv}%${p.hide?'，力量減半、較晚發揮':p.show?'，力量放大':''}<br>${INFO[p.star].k}</small></div>`;
+const strip=ds=>`<div class="sz-strip" aria-label="數字串 ${ds}">${[...ds].map(d=>`<span${d==='0'||d==='5'?' class="z"':''}>${d}</span>`).join('')}</div>`;
+const bars=sc=>`<div class="sz-bars">${sc.map((v,i)=>`<div class="sz-bar"><b>${AREA[i]}</b><i><u class="${v<45?'lo':''}" style="width:${v}%"></u></i><span>${v} ${lab(v)}</span></div>`).join('')}</div>`;
+const NOTE='數字易經屬於民俗命理文化，結果依本頁寫明的規則計算，僅供參考與娛樂，不構成投資、理財或醫療建議；健康傾向不能取代就醫。';
+
+/* 生命靈數 */
+const red=n=>{while(n>9)n=[...String(n)].reduce((a,b)=>a+ +b,0);return n};
+const LIFE={1:['開創者','獨立、有主見，適合帶頭開路，課題是學會合作。'],2:['協調者','細心體貼、擅長合作與傾聽，課題是建立自信。'],3:['表達者','有創意、會表達，帶給人快樂，課題是專注與堅持。'],4:['建構者','務實穩重、重規劃，是可靠的執行者，課題是保持彈性。'],5:['冒險者','愛自由、適應力強，喜歡新鮮事，課題是自律。'],6:['照顧者','有責任感、重家庭，樂於付出，課題是別過度操心。'],7:['探索者','愛思考、追根究柢，直覺敏銳，課題是打開心房。'],8:['實踐者','有企圖心、懂資源與經營，課題是平衡物質與心靈。'],9:['理想者','有同理心、格局大，樂於助人，課題是放下與界線。']};
+const PY={1:'新的開始：適合播種、開新計畫，主動出擊。',2:'合作等待：適合經營關係與合作，耐心等結果。',3:'表現創意：人緣與表現力好，適合學習、發表、社交。',4:'打好基礎：務實耕耘、整理財務與健康的一年。',5:'變動自由：變化與機會多，適合旅行、轉換，但要穩住。',6:'家庭責任：重心在家庭、感情與照顧他人。',7:'沉澱學習：適合進修、反思、充實自己，不宜躁進。',8:'收成權力：事業與財務的收穫期，適合爭取與投資自己。',9:'結束整理：為一個循環收尾，放下不適合的人事物。'};
+
+function renderBD(){
+ const v=z$('#sz_bdv').value,err=z$('#sz_bde'),box=z$('#sz_bdr');err.textContent='';
+ if(!/^\d{4}-\d\d-\d\d$/.test(v)){err.textContent='請選擇西元出生日期。';box.hidden=true;return}
+ const [Y,M,D]=v.split('-').map(Number);if(Y<1901||Y>2099){err.textContent='目前支援 1901 到 2099 年出生。';box.hidden=true;return}
+ let TY=+z$('#sz_y').value;if(!(TY>=1901&&TY<=2100)){TY=defYear();z$('#sz_y').value=TY}
+ const base=v.replace(/-/g,''),sum=[...base].reduce((a,b)=>a+ +b,0),life=red(sum);
+ const ds=base+String(sum);const ps=pairs(ds);
+ const stage=p=>p.b<4?'年份段':p.b<6?'月份段':p.b<8?'日期段':'總和段';
+ const STG=[['年份段','先天背景與童年','童年'],['月份段','青少年到求學期','求學期'],['日期段','成年與事業打拚期','事業期'],['總和段','中晚年與人生收成','晚年']];
+ const top=count(ps);const cn=nCnt(ps);
+ const sc=score(ps,p=>p.b>=8?1.3:1);
+ const goodMiss=['天醫','生氣','延年'].filter(s=>!cn[s]);
+ const stHtml=STG.map(([k,t])=>{const xs=ps.filter(p=>stage(p)===k);if(!xs.length)return '';
+  const g=xs.filter(p=>KIND[p.star]==='g').length,x=xs.filter(p=>KIND[p.star]==='x').length;
+  const tone=g>x?'吉星較多，這個階段比較順，容易得到資源與幫助。':x>g?'凶星較多，這個階段考驗多，但也是累積韌性的時候。':'吉凶參半，起伏都有，靠自己的選擇決定走向。';
+  return `<div><h4>${t}</h4><p>${xs.map(p=>`${p.raw}「${p.star}」`).join('、')}。${tone}</p></div>`}).join('');
+ /* 流年 */
+ const yr=y=>{const s=String(y)+base.slice(4);const pp=pairs(s);return{y,s,pp,num:red([...s].reduce((a,b)=>a+ +b,0)),sc:score(pp,(p,i)=>i===pp.length-1?1.5:1)}};
+ const cur=yr(TY);const last=cur.pp[cur.pp.length-1];
+ const years=[0,1,2,3,4].map(i=>yr(TY+i));
+ const avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length);
+ const s1=top[0]?top[0][0]:'伏位',s2=top[1]?top[1][0]:null;
+ box.innerHTML=`<h3>生日數字磁場<small>${Y}年${M}月${D}日</small></h3>
+ <p class="sub">把西元生日寫成 8 碼，後面接上各位數字的總和 ${sum}，組成你的生日數字串，再兩兩拆成八星磁場。</p>
+ ${strip(ds)}
+ <div class="sz-pairs">${ps.map(p=>pairHtml(p,STG.find(s=>s[0]===stage(p))[2])).join('')}</div>
+ <h4>先天性格</h4>
+ <p>你的生日裡最強的磁場是「${s1}」${s2?`，其次是「${s2}」`:''}。${INFO[s1].p}${s2?INFO[s2].p:''}</p>
+ ${goodMiss.length?`<p>生日數字串裡沒有${goodMiss.map(s=>`「${s}」`).join('、')}，${goodMiss.map(s=>INFO[s].k.split('・')[0]).join('、')}${goodMiss.length>1?'這幾':'這'}方面比較需要靠後天經營。</p>`:'<p>天醫、生氣、延年三顆吉星都有，先天資源算是齊全。</p>'}
+ <h4>天賦數：生命靈數 ${life}｜${LIFE[life][0]}</h4>
+ <p>生日數字總和 ${sum}，再加到個位數是 ${life}。${LIFE[life][1]}</p>
+ <h4>四大面向傾向</h4>${bars(sc)}
+ <h4>人生不同階段</h4><div class="sz-grid">${stHtml}</div>
+ <h4>${TY} 流年</h4>
+ <p>流年數字串是 ${TY} 接上你的出生月日：<b>${cur.s}</b>。流年靈數 ${cur.num}，${PY[cur.num]}</p>
+ ${last?`<p>今年最後一組是 ${last.raw}「${last.star}」，代表這一年的結果傾向：${INFO[last.star].k}。${KIND[last.star]==='g'?'整體偏順，適合主動爭取。':KIND[last.star]==='x'?'提醒多一分謹慎，先穩住再求進。':'適合沉住氣、做準備。'}</p>`:''}
+ <div class="sz-pairs">${cur.pp.map(p=>pairHtml(p)).join('')}</div>
+ <table class="sz-years"><thead><tr><th>年份</th><th>流年靈數</th><th>重點</th><th>整體</th></tr></thead><tbody>
+ ${years.map(o=>{const t=avg(o.sc);return `<tr${o.y===TY?' class="on"':''}><td>${o.y}</td><td>${o.num}</td><td>${PY[o.num].split('：')[0]}</td><td>${t} ${lab(t)}</td></tr>`}).join('')}
+ </tbody></table>
+ <p class="sz-note">${NOTE}</p>
+ <div class="sz-act"><button class="ghost" type="button" data-copy="sz_bdr">複製文字結果</button></div>`;
+ box.hidden=false;box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+
+/* 生活號碼 */
+const NT={phone:['手機號碼','手機是天天帶在身上的號碼，常被拿來看個人的財運、人際與心情。'],plate:['車牌號碼','車牌常用來看行車平安與出入順不順。'],door:['門牌號碼','門牌常用來看家運：家人相處、居住的安定與財氣。'],other:['號碼','']};
+function digitsOf(raw,useLet){let s='';for(const ch of raw.toUpperCase()){if(ch>='0'&&ch<='9')s+=ch;else if(useLet&&ch>='A'&&ch<='Z')s+=String(ch.charCodeAt(0)-64)}return s}
+function renderNum(){
+ const raw=z$('#sz_nv').value.trim(),t=z$('#sz_nt').value,err=z$('#sz_nume'),box=z$('#sz_numr');err.textContent='';
+ const useLet=t==='plate'&&z$('#sz_let').checked;
+ if(/^[A-Za-z][12489]\d{8}$/.test(raw.replace(/[\s-]/g,''))){err.textContent='這看起來像身分證或居留證號碼。基於隱私，這裡不分析這類號碼。';box.hidden=true;return}
+ const ds=digitsOf(raw,useLet);
+ if(ds.length>12){err.textContent='號碼超過 12 碼，看起來像帳號或證件號碼。基於隱私，這裡不分析。';box.hidden=true;return}
+ const core=[...ds].filter(d=>d!=='0'&&d!=='5').length;
+ if(core<2){err.textContent='請輸入至少含兩個 0 和 5 以外數字的號碼。';box.hidden=true;return}
+ const ps=pairs(ds);const n=ds.length;
+ const wf=(p,i)=>i===ps.length-1?1.5:p.b>=n-4?1.25:1;
+ const sc=score(ps,wf);const top=count(ps);const cn=nCnt(ps);
+ const last=ps[ps.length-1];const tl=tail(ds);
+ const g=ps.filter(p=>KIND[p.star]==='g').length,x=ps.filter(p=>KIND[p.star]==='x').length;
+ const extra={
+  phone:x>g?'凶星比例偏高，日常可能比較忙亂、容易分心，重要決定前多想一步。':'吉星比例不錯，適合當成主要聯絡號碼。',
+  plate:(cn['絕命']||0)+(cn['五鬼']||0)>0?'裡面有絕命或五鬼，民俗說法提醒開車別急、別搶快，保持安全距離。':'沒有絕命、五鬼這類衝動型磁場，民俗上算是比較平穩的號碼。',
+  door:cn['天醫']||cn['延年']?'有天醫或延年，民俗上象徵家中有財氣、有人能撐起家。':'吉星不多，家人之間可以多一點溝通與互相照顧。',
+  other:''}[t];
+ const T=NT[t];
+ box.innerHTML=`<h3>${T[0]}磁場評估</h3>
+ <p class="sub">${T[1]}${useLet?'英文字母已依 A=1、B=2…Z=26 換成數字。':(t==='plate'&&/[A-Za-z]/.test(raw)?'英文字母先不計，只看數字（常見做法）。':'')}</p>
+ ${strip(ds)}
+ <div class="sz-pairs">${ps.map((p,i)=>pairHtml(p,i===ps.length-1?'最後一組':p.b>=n-4?'後段':'')).join('')}</div>
+ <h4>整體傾向</h4>
+ <p>共 ${ps.length} 組磁場：吉星 ${g} 組、凶星 ${x} 組${ps.length-g-x?`、伏位 ${ps.length-g-x} 組`:''}。最多的是「${top[0][0]}」（${INFO[top[0][0]].k}）。${extra}</p>
+ <p>最後一組 ${last.raw}「${last.star}」被視為結果與後勁，分數裡加重計算：${INFO[last.star].p}</p>
+ ${tl?`<p>${tl}</p>`:''}
+ ${bars(sc)}
+ <div class="sz-grid">${['w','c','l','h'].map((k,i)=>{const ss=top.slice(0,2).map(a=>a[0]);return `<div><h4>${AREA[i]}｜${lab(sc[i])}</h4><p>${ss.map(s=>INFO[s][k]).join('')}</p></div>`}).join('')}</div>
+ <p class="sz-note">${NOTE}${t==='phone'||t==='plate'?'換號碼前，請以實際需求與相關規定為主。':''}</p>
+ <div class="sz-act"><button class="ghost" type="button" data-copy="sz_numr">複製文字結果</button></div>`;
+ box.hidden=false;box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+
+/* 梅花易數：先天八卦數 乾1 兌2 離3 震4 巽5 坎6 艮7 坤8；爻由下往上，1＝陽 */
+const TRI=[null,{n:'乾',x:'天',e:'金',b:[1,1,1]},{n:'兌',x:'澤',e:'金',b:[1,1,0]},{n:'離',x:'火',e:'火',b:[1,0,1]},{n:'震',x:'雷',e:'木',b:[1,0,0]},
+ {n:'巽',x:'風',e:'木',b:[0,1,1]},{n:'坎',x:'水',e:'水',b:[0,1,0]},{n:'艮',x:'山',e:'土',b:[0,0,1]},{n:'坤',x:'地',e:'土',b:[0,0,0]}];
+const triOf=b=>TRI.findIndex(t=>t&&t.b[0]===b[0]&&t.b[1]===b[1]&&t.b[2]===b[2]);
+/* 卦序表 KW[上卦][下卦]（先天數 1–8） */
+const KW=[null,[0,1,10,13,25,44,6,33,12],[0,43,58,49,17,28,47,31,45],[0,14,38,30,21,50,64,56,35],[0,34,54,55,51,32,40,62,16],
+ [0,9,61,37,42,57,59,53,20],[0,5,60,63,3,48,29,39,8],[0,26,41,22,27,18,4,52,23],[0,11,19,36,24,46,7,15,2]];
+const HN={1:'乾為天',2:'坤為地',3:'水雷屯',4:'山水蒙',5:'水天需',6:'天水訟',7:'地水師',8:'水地比',9:'風天小畜',10:'天澤履',11:'地天泰',12:'天地否',13:'天火同人',14:'火天大有',15:'地山謙',16:'雷地豫',17:'澤雷隨',18:'山風蠱',19:'地澤臨',20:'風地觀',21:'火雷噬嗑',22:'山火賁',23:'山地剝',24:'地雷復',25:'天雷无妄',26:'山天大畜',27:'山雷頤',28:'澤風大過',29:'坎為水',30:'離為火',31:'澤山咸',32:'雷風恆',33:'天山遯',34:'雷天大壯',35:'火地晉',36:'地火明夷',37:'風火家人',38:'火澤睽',39:'水山蹇',40:'雷水解',41:'山澤損',42:'風雷益',43:'澤天夬',44:'天風姤',45:'澤地萃',46:'地風升',47:'澤水困',48:'水風井',49:'澤火革',50:'火風鼎',51:'震為雷',52:'艮為山',53:'風山漸',54:'雷澤歸妹',55:'雷火豐',56:'火山旅',57:'巽為風',58:'兌為澤',59:'風水渙',60:'水澤節',61:'風澤中孚',62:'雷山小過',63:'水火既濟',64:'火水未濟'};
+const HM={1:'剛健向上，主動出擊會有成果，但別過度自信。',2:'柔順包容，適合配合與累積，跟著可靠的人走。',3:'萬事起頭難，先打好基礎，不宜急進。',4:'情況還不明朗，多請教、多學習再決定。',5:'時機未到，耐心等待，準備好再出手。',6:'容易起爭執，退一步、找人協調比硬碰硬好。',7:'需要紀律與團隊，有人帶頭、照計畫行事。',8:'適合合作結盟，找對夥伴就有助力。',9:'小有累積但力量還不夠，先蓄積再大動。',10:'如履薄冰，按規矩謹慎行事可保平安。',11:'上下通暢、順利亨通，好時機要把握。',12:'溝通不順、時運閉塞，先守住、等轉機。',13:'與人同心，合作與公開透明有利。',14:'收穫豐盛、運勢旺，記得分享與謙虛。',15:'謙虛低調反而得益，不搶功更順。',16:'氣氛愉快、人心振奮，但別因安逸鬆懈。',17:'順勢而為、隨機應變，跟隨對的人事。',18:'舊問題浮現，需要整頓改革，處理掉就好轉。',19:'好運正在靠近，積極面對、主動照顧他人。',20:'先觀察、看清全局，不急著表態。',21:'有阻礙卡在中間，果斷處理、講清規則。',22:'重視包裝與形象，但內容實力更重要。',23:'根基在流失，先止損、保守，不宜冒進。',24:'谷底回升、重新開始，一步步來會恢復。',25:'順其自然、真誠不投機，妄動反招麻煩。',26:'大量累積的時期，充實自己、厚積薄發。',27:'注意養生與言語，吃什麼、說什麼都要節制。',28:'負擔過重，要減量、找支撐，不宜硬撐。',29:'重重險阻，保持誠信與冷靜，一關一關過。',30:'光明顯眼，依附對的人事發光，避免急躁。',31:'感應相通，適合感情與人際，真心互動。',32:'持之以恆、守住正道，長期經營有成。',33:'適時退讓、保存實力，不必硬爭。',34:'氣勢強盛，但要守規矩，莽撞易受挫。',35:'步步高升、受到賞識，適合積極表現。',36:'光芒被遮，低調保護自己，等待時機。',37:'重視家庭與內部秩序，各守其位。',38:'意見分歧，求同存異，小事可成。',39:'前路艱難，暫停檢討、尋求援助。',40:'困難開始化解，把握時機快速處理。',41:'先付出、捨小得大，減少不必要的開銷。',42:'有增益的機會，積極行動、助人也助己。',43:'該做決斷了，態度果斷但措辭要溫和。',44:'不期而遇，留意突然出現的人事，別輕易投入。',45:'人才與資源匯聚，適合聚會與合作。',46:'穩步上升，循序漸進就能往上走。',47:'處境受困，少說多做、守住信念等轉機。',48:'資源穩定可用，持續經營、修整舊有基礎。',49:'改革變動的時機，條件成熟就大膽改變。',50:'建立新局、穩固地位，適合推出新方案。',51:'突發震動，先穩住心神，事後反而有收穫。',52:'適可而止、靜下來想清楚，不宜妄動。',53:'循序漸進，慢慢來比較快。',54:'關係或條件不對等，先看清名分再投入。',55:'盛大豐收，但盛極易衰，要居安思危。',56:'處於變動、在外奔波，謹慎低調行事。',57:'柔順深入，多溝通、反覆確認。',58:'喜悅和樂，人際溝通順利，但別只顧說好話。',59:'人心或資源渙散，需要重新凝聚。',60:'凡事要有節度，設定界線與預算。',61:'誠信為本，真心能打動人。',62:'小事可行、大事不宜，謹慎保守。',63:'事情已成，守成防變，別掉以輕心。',64:'尚未完成，還有機會，最後一步要謹慎。'};
+const YAO=['','初爻動：事情剛起步，基礎還在調整。','二爻動：在內部、執行面有變化，適合穩紮穩打。','三爻動：處在轉折口，進退要拿捏，避免冒進。','四爻動：接近核心與決策者，宜謹慎配合。','五爻動：位在關鍵位置，主導權在你手上。','上爻動：事情已到尾聲，該收則收，別過頭。'];
+const SHENG={木:'火',火:'土',土:'金',金:'水',水:'木'},KE={木:'土',土:'水',水:'火',火:'金',金:'木'};
+function rel(ti,yo){const a=TRI[ti].e,b=TRI[yo].e;
+ if(a===b)return['比和',1,'體用比和：順利、合作愉快。'];
+ if(SHENG[b]===a)return['用生體',2,'用生體：有外力幫忙，事半功倍。'];
+ if(KE[a]===b)return['體剋用',0.5,'體剋用：可以成功，但要自己花力氣主導。'];
+ if(SHENG[a]===b)return['體生用',-1,'體生用：付出多、回收少，容易被消耗。'];
+ return['用剋體',-2,'用剋體：阻力較大，宜放慢或換個方式。']}
+const SHI='子丑寅卯辰巳午未申酉戌亥';
+function hourNo(){const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));return Math.floor(((t.getHours()+1)%24)/2)+1}
+const m8=n=>((n-1)%8+8)%8+1,m6=n=>((n-1)%6+6)%6+1;
+const hexHtml=(lines,mv,title,cls)=>{const u=triOf(lines.slice(3)),l=triOf(lines.slice(0,3)),no=KW[u][l];
+ return `<div class="sz-hex ${cls||''}"><small>${title}</small><div class="yao" aria-hidden="true">${[5,4,3,2,1,0].map(i=>`<i class="${lines[i]?'y':''}${i===mv-1?' mv':''}"></i>`).join('')}</div><b>${HN[no]}</b><small>上${TRI[u].n}${TRI[u].x}・下${TRI[l].n}${TRI[l].x}</small></div>`};
+function renderGua(){
+ const raw=z$('#sz_gv').value,err=z$('#sz_guae'),box=z$('#sz_guar');err.textContent='';
+ const nums=(raw.match(/\d+/g)||[]).slice(0,3);const addH=z$('#sz_gh').checked;const h=hourNo();
+ if(!nums.length){err.textContent='請輸入當下看到的數字。';box.hidden=true;return}
+ const sumD=s=>[...s].reduce((a,b)=>a+ +b,0);
+ let up,lo,mvRaw,how;
+ if(nums.length===3){up=sumD(nums[0]);lo=sumD(nums[1]);mvRaw=sumD(nums[2]);how=`三組數字：第一組數字和 ${up} 取上卦、第二組 ${lo} 取下卦、第三組 ${mvRaw} 取動爻（三組模式不加時辰）。`}
+ else if(nums.length===2){up=sumD(nums[0]);lo=sumD(nums[1]);mvRaw=up+lo+(addH?h:0);how=`兩組數字：第一組數字和 ${up} 取上卦、第二組 ${lo} 取下卦，兩組相加${addH?`再加時辰數 ${h}（${SHI[h-1]}時）`:''}得 ${mvRaw} 取動爻。`}
+ else{const s=nums[0];
+  if(s.length===1){if(!addH){err.textContent='只有一個數字時，請勾選加上時辰，或再輸入一組數字。';box.hidden=true;return}
+   up=+s;lo=h;mvRaw=up+h;how=`一個數字 ${s} 取上卦，時辰數 ${h}（${SHI[h-1]}時）取下卦，兩者相加得 ${mvRaw} 取動爻。`}
+  else{const k=Math.floor(s.length/2),fa=s.slice(0,k),fb=s.slice(k);up=sumD(fa);lo=sumD(fb);mvRaw=up+lo+(addH?h:0);
+   how=`一串數字 ${s} 分成前後兩半（字數單數時前半少一個）：前半 ${fa} 的數字和 ${up} 取上卦，後半 ${fb} 的數字和 ${lo} 取下卦，全部相加${addH?`再加時辰數 ${h}（${SHI[h-1]}時）`:''}得 ${mvRaw} 取動爻。`}}
+ if(up<1||lo<1||mvRaw<1){err.textContent='數字全為 0 無法起卦，請換一組數字。';box.hidden=true;return}
+ const U=m8(up),L=m8(lo),MV=m6(mvRaw);
+ const lines=[...TRI[L].b,...TRI[U].b];
+ const chg=lines.slice();chg[MV-1]=1-chg[MV-1];
+ const hu=[...lines.slice(1,4),...lines.slice(2,5)];
+ const tiU=MV<=3; // 動爻在下卦 → 上卦為體
+ const ti=tiU?U:L,yo=tiU?L:U;
+ const bianYo=tiU?triOf(chg.slice(0,3)):triOf(chg.slice(3));
+ const huL=triOf(hu.slice(0,3)),huU=triOf(hu.slice(3));
+ const r1=rel(ti,yo),r2a=rel(ti,huL),r2b=rel(ti,huU),r3=rel(ti,bianYo);
+ const r2=(r2a[1]+r2b[1])/2;
+ const tot=r1[1]*0.35+r2*0.25+r3[1]*0.4;
+ const verdict=tot>=1.2?'整體偏順，可以照計畫往前走，把握時機。':tot>=0.3?'大致可行，但過程要多留意細節與溝通。':tot>=-0.5?'吉凶參半，建議先觀望、多收集資訊再決定。':'阻力偏大，建議放慢、換個做法，或先別急著答應。';
+ const bNo=KW[U][L],cNo=KW[triOf(chg.slice(3))][triOf(chg.slice(0,3))],hNo=KW[huU][huL];
+ const q=z$('#sz_gq').value.trim();
+ box.innerHTML=`<h3>梅花易數・數字起卦${q?`<small>${zesc(q)}</small>`:''}</h3>
+ <p class="sub">${how} 上卦數 ${up} 除以 8 餘 ${U%8}，得${TRI[U].n}；下卦數 ${lo} 除以 8 餘 ${L%8}，得${TRI[L].n}；動爻數 ${mvRaw} 除以 6 餘 ${MV%6}，得第 ${MV} 爻。（餘數 0 視為 8 或 6）</p>
+ <div class="sz-hexs">${hexHtml(lines,MV,'本卦｜現況','main')}${hexHtml(hu,0,'互卦｜過程')}${hexHtml(chg,0,'變卦｜結果')}</div>
+ <div class="sz-verdict">${verdict}</div>
+ <div class="sz-grid">
+  <div><h4>本卦 ${HN[bNo]}</h4><p>${HM[bNo]}</p></div>
+  <div><h4>互卦 ${HN[hNo]}</h4><p>${HM[hNo]}</p></div>
+  <div><h4>變卦 ${HN[cNo]}</h4><p>${HM[cNo]}</p></div>
+ </div>
+ <h4>體用判斷</h4>
+ <p>動爻在${tiU?'下':'上'}卦，所以${tiU?'上':'下'}卦${TRI[ti].n}（${TRI[ti].e}）是「體」，代表你自己；${tiU?'下':'上'}卦${TRI[yo].n}（${TRI[yo].e}）是「用」，代表這件事與外在環境。</p>
+ <p>現況：${r1[2]}<br>過程：互卦${TRI[huL].n}（${TRI[huL].e}）、${TRI[huU].n}（${TRI[huU].e}）對體分別是${r2a[0]}、${r2b[0]}。<br>結果：變卦的用卦變成${TRI[bianYo].n}（${TRI[bianYo].e}），${r3[2]}</p>
+ <p>${YAO[MV]}</p>
+ <p class="sz-note">起卦結果是傳統文化中的決策參考，重要的事請綜合實際情況與專業意見判斷。${NOTE}</p>
+ <div class="sz-act"><button class="ghost" type="button" data-copy="sz_guar">複製文字結果</button></div>`;
+ box.hidden=false;box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+
+/* 計算依據 */
+z$('#sz_rule').innerHTML=`<table><thead><tr><th>八星</th><th>吉凶</th><th>數字組合（能量 100%→25%）</th></tr></thead><tbody>
+${ORDER.map(s=>`<tr><td>${s}</td><td>${KIND[s]==='g'?'吉':KIND[s]==='x'?'凶':'中性'}</td><td>${[0,2,4,6].map(i=>STARS[s][i]+'/'+STARS[s][i+1]).join('、')}</td></tr>`).join('')}
+</tbody></table>
+<ul>
+<li>號碼依序兩兩相鄰拆組，例如 1368 拆成 13、36、68。</li>
+<li>0 與 5 不單獨成星：夾在兩個數字之間時，0 讓該組「隱」（力量減半、較晚發揮），5 讓該組「顯」（力量放大）；同時有 0 和 5 時以 0 為準。</li>
+<li>生日分析：西元生日 8 碼加上各位數字總和組成數字串；總和再加到個位數為生命靈數。流年數字串是「流年西元年＋出生月日」，流年靈數是它的數字和加到個位數。</li>
+<li>生活號碼：最後一組代表結果，分數加重 1.5 倍；最後四碼加重 1.25 倍。車牌預設只看數字。</li>
+<li>四大面向分數依各星的吉凶權重與能量加權平均換算成 5–95 分，屬本站的整理方式。</li>
+<li>數字起卦（梅花易數）：先天八卦數乾 1、兌 2、離 3、震 4、巽 5、坎 6、艮 7、坤 8。上、下卦數除以 8 取餘數，動爻數除以 6 取餘數（餘 0 為 8 或 6）。動爻所在的卦為「用」，另一卦為「體」，以五行生剋看吉凶；乾兌屬金、離屬火、震巽屬木、坎屬水、艮坤屬土。</li>
+</ul>`;
+
+/* 分頁 */
+const tabs=document.querySelectorAll('input[name=sztab]');
+const showTab=v=>{['bd','num','gua'].forEach(k=>z$('#sz_'+k).hidden=k!==v)};
+tabs.forEach(r=>r.addEventListener('change',()=>showTab(r.value)));
+const syncLet=()=>{z$('#sz_letw').hidden=z$('#sz_nt').value!=='plate';z$('#sz_nv').placeholder={phone:'例如：0912-345-678',plate:'例如：ABC-1368',door:'例如：168 號',other:'例如：1688'}[z$('#sz_nt').value]};
+z$('#sz_nt').addEventListener('change',syncLet);syncLet();
+function defYear(){const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));return Math.max(2027,t.getFullYear())}
+z$('#sz_y').value=defYear();
+const bdMain=z$('#bd');const pre=()=>{if(!z$('#sz_bdv').value&&bdMain&&bdMain.value)z$('#sz_bdv').value=bdMain.value};pre();
+if(bdMain)bdMain.addEventListener('change',pre);
+z$('#sz_bdf').addEventListener('submit',e=>{e.preventDefault();renderBD()});
+z$('#sz_numf').addEventListener('submit',e=>{e.preventDefault();renderNum()});
+z$('#sz_guaf').addEventListener('submit',e=>{e.preventDefault();renderGua()});
+z$('#szyj').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+ const el=z$('#'+b.dataset.copy);const txt=el.innerText.replace(/複製文字結果|已複製/g,'').replace(/\n{3,}/g,'\n\n').trim()+'\n\n— 碧玲のAI命理研究室・數字易經';
+ try{await navigator.clipboard.writeText(txt);b.textContent='已複製'}catch(_){b.textContent='無法自動複製，請手動選取'}setTimeout(()=>b.textContent='複製文字結果',2000)});
+z$('#sz_clr').addEventListener('click',()=>{['#sz_bdv','#sz_nv','#sz_gv','#sz_gq'].forEach(s=>z$(s).value='');
+ ['#sz_bdr','#sz_numr','#sz_guar'].forEach(s=>{z$(s).hidden=true;z$(s).innerHTML=''});['#sz_bde','#sz_nume','#sz_guae'].forEach(s=>z$(s).textContent='');
+ z$('#sz_let').checked=false;z$('#sz_y').value=defYear()});
+window.SZYJ={pairs,LOOK,renderBD,renderNum,renderGua,KW,TRI,triOf};
+}
+
 
 document.getElementById('clr').addEventListener('click',()=>{
  if(!confirm('要清除這台裝置上記住的姓名、生日、出生時間和所有設定嗎？清除後頁面會重新整理。'))return;
